@@ -560,6 +560,17 @@ body.helper-link #helperPdfBtn{background:var(--green);color:var(--green-ink);bo
   line-height:1.35;box-shadow:0 2px 8px rgba(30,40,20,.18);pointer-events:none}
 .thumb-cuisine.thai{color:#9a4a12}.thumb-cuisine.korean{color:#a12c2c}.thumb-cuisine.western{color:#6b4a12}
 body.density-3 .thumb-cuisine{font-size:.68rem;padding:2px 7px;top:5px;left:5px}
+/* ---------- helper language switch ---------- */
+.helper-lang{display:flex;gap:4px;background:var(--chip);border:1px solid var(--line);
+  border-radius:999px;padding:4px;margin:14px 0 4px;max-width:560px}
+.helper-lang button{flex:1 1 0;min-width:0;border:0;background:none;border-radius:999px;
+  min-height:52px;padding:10px 12px;font-weight:700;font-size:1.04rem;line-height:1.25;
+  color:var(--muted);cursor:pointer}
+.helper-lang button[aria-pressed="true"]{background:var(--green);color:var(--green-ink);
+  box-shadow:0 3px 10px rgba(37,107,58,.25)}
+.helper-lang button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+body.helper-link .helper-lang{margin-top:16px}
+@media(max-width:640px){.helper-lang button{font-size:1rem;padding:10px 8px}}
 </style>
 </head>
 
@@ -733,13 +744,17 @@ body.density-3 .thumb-cuisine{font-size:.68rem;padding:2px 7px;top:5px;left:5px}
   <!-- HELPER -->
   <section id="view-helper" hidden>
     <div class="view-head">
-      <button class="back-btn" data-back>← 返去揀餸</button>
-      <h2 id="helperTitle">姐姐煮餸 · Masak</h2>
-      <p id="helperIntro">印尼文大字步驟，姐姐跟住煮就得。揀好餸之後，撳下面個掣就會開 WhatsApp，只傳一句「Menu malam ini:」加今晚餐單連結，姐姐撳連結就見到呢版。</p>
+      <button class="back-btn" id="helperBackBtn" data-back>← Kembali pilih hidangan</button>
+      <h2 id="helperTitle">Menu malam ini · Masak</h2>
+      <div class="helper-lang" role="group" aria-label="Pilih bahasa · 揀語言">
+        <button type="button" data-helper-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-helper-lang="id" aria-pressed="true">Bahasa Indonesia</button>
+      </div>
+      <p id="helperIntro">Foto, bahan, dan langkah memasak. Ikuti urutan dari atas ke bawah: yang lama dimasak dulu, sayur terakhir. Bumbu sesedikit mungkin, cabai boleh tidak pakai.</p>
     </div>
     <div class="wa-row" id="helperActions" style="margin:12px 0 4px">
-      <a class="btn btn-whatsapp" id="waSendHelper" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="wa-send-label">用 WhatsApp 傳畀姐姐</span></a>
-        <button class="btn btn-pdf pdfBtn" id="helperPdfBtn" type="button">整 PDF 畀姐姐（圖加字）</button><a class="pdf-open" id="helperPdfOpen" href="#" target="_blank" rel="noopener" hidden>開啟／下載已整好嘅 PDF</a>
+      <a class="btn btn-whatsapp" id="waSendHelper" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="wa-send-label">Kirim menu lewat WhatsApp</span></a>
+        <button class="btn btn-pdf pdfBtn" id="helperPdfBtn" type="button">Unduh / Bagikan PDF (foto + teks)</button><a class="pdf-open" id="helperPdfOpen" href="#" target="_blank" rel="noopener" hidden>Buka / unduh PDF yang sudah dibuat</a>
     </div>
     <div id="helperContent"></div>
   </section>
@@ -1766,6 +1781,9 @@ var DISH_IMG=Object.assign.apply(null,[{}].concat(window.DISH_IMG_PARTS||[]));
 function dishImg(d){return DISH_IMG[d.id]||""}
 
 var servings=2, filter="all", query="", chosenNotes=[], sheetDish=null, sheetLang="zh";
+/* Helper menu only: Indonesian by default (sister's link), Chinese on tap.
+   In-memory only, so every fresh menu link starts in Indonesian again. */
+var helperLang="id";
 
 function $(s){return document.querySelector(s)}
 function dish(id){return DISHES.filter(function(d){return d.id===id})[0]}
@@ -2043,30 +2061,35 @@ function fmtMergedQty(n){
   var v=Math.round(n*10)/10;
   return String(v);
 }
-/* Total bahan: duplicates merged by Indonesian name + unit.
+/* Total ingredients: duplicates merged by name + unit in the chosen
+   language (Indonesian by default, which is also what the PDF uses).
    Sums the per-dish displayed quantities, so the total always matches
    the amounts listed under each dish. Basic seasonings listed apart. */
-function mergedBahan(dishes){
+function mergedBahan(dishes,lang){
+  var zh=lang==="zh";
   var main={},mainOrder=[],bumbu={},bumbuOrder=[];
   dishes.forEach(function(d){
     d.ing.forEach(function(g){
+      var name=zh?g[0]:g[1], unit=zh?g[3]:g[4];
       var bag=g[5]?bumbu:main, order=g[5]?bumbuOrder:mainOrder;
-      var spoon=(g[4]==="sdt"||g[4]==="sdm");
-      var key=g[1]+"|"+(spoon?"spoon":g[4]);
-      if(!bag[key]){bag[key]={name:g[1],unit:spoon?"spoon":g[4],qty:0};order.push(key)}
-      /* spoons merged in sdt (1 sdm = 3 sdt) so oil/kecap is one line */
-      bag[key].qty+=parseFloat(fmtQty(g[2],g[4]))*(g[4]==="sdm"?3:1);
+      var spoon=zh?(unit==="茶匙"||unit==="湯匙"):(unit==="sdt"||unit==="sdm");
+      var key=name+"|"+(spoon?"spoon":unit);
+      if(!bag[key]){bag[key]={name:name,unit:spoon?"spoon":unit,qty:0};order.push(key)}
+      /* spoons merged in the small spoon (1 large = 3 small) so
+         oil/kecap is one line in either language */
+      bag[key].qty+=parseFloat(fmtQty(g[2],unit))*((zh?unit==="湯匙":unit==="sdm")?3:1);
     });
   });
   function list(bag,order){
+    var colon=zh?"：":": ", small=zh?"茶匙":"sdt", large=zh?"湯匙":"sdm";
     return order.map(function(k){
       var m=bag[k];
-      if(m.unit!=="spoon") return "- "+m.name+": "+fmtMergedQty(m.qty)+" "+m.unit;
-      var sdm=m.qty/3;
-      if(m.qty<3) return "- "+m.name+": "+fmtMergedQty(m.qty)+" sdt";
-      if(Math.round(sdm*2)===sdm*2) return "- "+m.name+": "+fmtMergedQty(sdm)+" sdm";
-      var whole=Math.floor(sdm), rem=m.qty-whole*3;
-      return "- "+m.name+": "+whole+" sdm + "+fmtMergedQty(rem)+" sdt";
+      if(m.unit!=="spoon") return "- "+m.name+colon+fmtMergedQty(m.qty)+" "+m.unit;
+      var big=m.qty/3;
+      if(m.qty<3) return "- "+m.name+colon+fmtMergedQty(m.qty)+" "+small;
+      if(Math.round(big*2)===big*2) return "- "+m.name+colon+fmtMergedQty(big)+" "+large;
+      var whole=Math.floor(big), rem=m.qty-whole*3;
+      return "- "+m.name+colon+whole+" "+large+" + "+fmtMergedQty(rem)+" "+small;
     });
   }
   return {main:list(main,mainOrder),bumbu:list(bumbu,bumbuOrder)};
@@ -2296,15 +2319,22 @@ $("#waDeleteBtn").onclick=function(){
 /* WhatsApp message = short title + menu link only (same as copy) */
 function whatsappText(){ return shortMenuText(); }
 /* ---------- PDF for sister: A4, photos + big Indonesian text, made on-device ---------- */
-function ovenLines(d){
-  if(!d.ovenId) return [];
-  var parts=d.ovenId.split(" · ");
-  var head=parts.shift(), colon=head.indexOf(":");
+function ovenLines(d,lang){
+  var zh=lang==="zh";
+  var source=zh?(d.ovenZh||d.ovenId):(d.ovenId||d.ovenZh);
+  if(!source) return [];
+  var parts=source.split(" · ");
+  var head=parts.shift();
+  var colon=head.indexOf(":");
+  var fullColon=head.indexOf("：");
+  if(colon<0||(fullColon>=0&&fullColon<colon)) colon=fullColon;
   var out=[];
   if(colon>=0){ out.push(head.slice(0,colon+1)); out.push(head.slice(colon+1).trim()); }
   else out.push(head);
   parts.forEach(function(part){out.push(part)});
-  out.push("Pakai sarung tangan tahan panas. Hati-hati uap panas saat membuka.");
+  out.push(zh
+    ?"戴隔熱手套拎盤；開門時企側少少，小心熱蒸氣。"
+    :"Pakai sarung tangan tahan panas. Hati-hati uap panas saat membuka.");
   return out;
 }
 function pdfSafeText(s){
@@ -2626,19 +2656,25 @@ function schedulePdf(){
 function setPdfBusy(busy){
   Array.prototype.forEach.call(document.querySelectorAll(".pdfBtn"),function(b){
     b.disabled=busy;
-    if(busy) b.textContent="整緊 PDF…";
+    if(busy) b.textContent=(b.id==="helperPdfBtn"&&helperLang!=="zh")?"Membuat PDF…":"整緊 PDF…";
     else if(b.id==="floatPdfBtn") b.textContent="PDF 圖加字";
-    else if(b.id==="helperPdfBtn"&&linkMode) b.textContent="Unduh / Bagikan PDF（圖加字）";
+    else if(b.id==="helperPdfBtn") b.textContent=helperLang==="zh"
+      ?"整 PDF 畀姐姐（圖加字）":"Unduh / Bagikan PDF (foto + teks)";
     else b.textContent="整 PDF 畀姐姐（圖加字）";
   });
 }
+function helperIdActive(){return currentView==="helper"&&helperLang!=="zh"}
 function shareOrDownloadPdf(file){
   if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
     navigator.share({files:[file],title:"Menu malam ini",
       text:"Menu malam ini - "+servings+" orang"}).then(function(){
-      toast("已開分享，揀 WhatsApp 傳畀姐姐就得");
+      toast(helperIdActive()
+        ?"Menu berbagi dibuka. Pilih WhatsApp untuk mengirim PDF."
+        :"已開分享，揀 WhatsApp 傳畀姐姐就得");
     }).catch(function(err){
-      if(err&&err.name==="AbortError")toast("未傳送，PDF 已整好，可以撳下面開啟／下載");
+      if(err&&err.name==="AbortError")toast(helperIdActive()
+        ?"Belum terkirim. PDF sudah siap, tekan buka / unduh di bawah."
+        :"未傳送，PDF 已整好，可以撳下面開啟／下載");
       else downloadPdf();
     });
   } else downloadPdf();
@@ -2648,11 +2684,15 @@ function downloadPdf(){
   var a=document.createElement("a");
   a.href=pdfCache.url;a.download=pdfFilename();
   document.body.appendChild(a);a.click();document.body.removeChild(a);
-  toast("PDF 已下載，可以喺 WhatsApp 用附件傳畀姐姐");
+  toast(helperIdActive()
+    ?"PDF sudah diunduh. Kirim sebagai lampiran lewat WhatsApp."
+    :"PDF 已下載，可以喺 WhatsApp 用附件傳畀姐姐");
 }
 function onPdfClick(){
   if(!selected.length){
-    toast("未揀餸呀，先揀幾道餸先整 PDF");
+    toast(helperIdActive()
+      ?"Belum ada menu. Pilih hidangan dulu untuk membuat PDF."
+      :"未揀餸呀，先揀幾道餸先整 PDF");
     switchView("pick");
     return;
   }
@@ -2666,7 +2706,9 @@ function onPdfClick(){
     shareOrDownloadPdf(file);
   }).catch(function(){
     setPdfBusy(false);
-    toast("PDF 整唔到，請再試一次，或者用 WhatsApp 傳連結");
+    toast(helperIdActive()
+      ?"PDF tidak bisa dibuat. Coba lagi, atau kirim tautan lewat WhatsApp."
+      :"PDF 整唔到，請再試一次，或者用 WhatsApp 傳連結");
   });
 }
 Array.prototype.forEach.call(document.querySelectorAll(".pdfBtn"),function(b){
@@ -2681,9 +2723,15 @@ function renderWhatsApp(){
   ["#waSendMenu","#waSendHelper"].forEach(function(sel){
     var a=$(sel); if(!a) return;
     a.href=href;
-    a.querySelector(".wa-send-label").textContent=waPhone
-      ?"用 WhatsApp 傳畀姐姐"
-      :"用 WhatsApp 傳畀姐姐（先入姐姐電話）";
+    if(sel==="#waSendHelper"&&helperLang!=="zh"){
+      a.querySelector(".wa-send-label").textContent=waPhone
+        ?"Kirim menu lewat WhatsApp"
+        :"Kirim menu lewat WhatsApp (isi nomor dulu)";
+    }else{
+      a.querySelector(".wa-send-label").textContent=waPhone
+        ?"用 WhatsApp 傳畀姐姐"
+        :"用 WhatsApp 傳畀姐姐（先入姐姐電話）";
+    }
   });
   var floatBtn=$("#floatBar");
   if(floatBtn){
@@ -2705,13 +2753,17 @@ function renderWhatsApp(){
 function onWaSendClick(e){
   if(!selected.length){
     e.preventDefault();
-    toast("未揀餸呀，先揀幾道餸先傳畀姐姐");
+    toast(helperIdActive()
+      ?"Belum ada menu. Pilih hidangan dulu sebelum mengirim."
+      :"未揀餸呀，先揀幾道餸先傳畀姐姐");
     switchView("pick");
     return;
   }
   if(!waPhone){
     e.preventDefault();
-    toast("先入姐姐嘅 WhatsApp 電話，儲存咗先傳到連結");
+    toast(helperIdActive()
+      ?"Isi dan simpan nomor WhatsApp dulu sebelum mengirim tautan."
+      :"先入姐姐嘅 WhatsApp 電話，儲存咗先傳到連結");
     openDrawer();
     setTimeout(function(){
       $("#waSetting").scrollIntoView({block:"center"});
@@ -2719,7 +2771,9 @@ function onWaSendClick(e){
     },320);
     return;
   }
-  toast("開緊 WhatsApp，撳傳送就得");
+  toast(helperIdActive()
+    ?"Membuka WhatsApp, tekan kirim."
+    :"開緊 WhatsApp，撳傳送就得");
 }
 $("#waSendMenu").addEventListener("click",onWaSendClick);
 $("#waSendHelper").addEventListener("click",onWaSendClick);
@@ -2728,68 +2782,118 @@ $("#floatBar").addEventListener("click",onWaSendClick);
 loadWaPhone();
 
 /* ---------- helper view ---------- */
+function cuisineLabelId(d){
+  var labels={chinese:"Masakan Cina",thai:"Masakan Thailand",
+    korean:"Masakan Korea",western:"Masakan Barat"};
+  return labels[cuisineOf(d)[0]]||"";
+}
+/* Header, intro and buttons of the helper menu in the chosen language.
+   The dish content itself is rendered by renderHelper() below. */
+function renderHelperChrome(){
+  var zh=helperLang==="zh";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-helper-lang]"),function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-helper-lang")===helperLang));
+  });
+  $("#helperBackBtn").textContent=zh?"← 返去揀餸":"← Kembali pilih hidangan";
+  $("#helperTitle").textContent=zh?"今晚餐單 · 煮餸步驟":"Menu malam ini · Masak";
+  $("#helperIntro").textContent=zh
+    ?(linkMode
+      ?"相片、材料同煮食步驟（"+servings+" 人份）。跟住由上至下嘅次序煮：耐煮嘅先煮，蔬菜最後。調味盡量少，辣椒可以唔落。"
+      :"中文大字步驟，方便對照。揀好餸之後，撳下面個掣就會開 WhatsApp，只傳一句「Menu malam ini:」加今晚餐單連結；姐姐撳連結預設會見印尼文版。")
+    :(linkMode
+      ?"Foto, bahan, dan langkah memasak untuk "+servings+" orang. Ikuti urutan dari atas ke bawah: yang lama dimasak dulu, sayur terakhir. Bumbu sesedikit mungkin, cabai boleh tidak pakai."
+      :"Foto, bahan, dan langkah memasak dalam Bahasa Indonesia. Setelah menu dipilih, tekan tombol WhatsApp di bawah untuk mengirim tautan menu malam ini.");
+  $("#helperPdfBtn").textContent=zh
+    ?"整 PDF 畀姐姐（圖加字）":"Unduh / Bagikan PDF (foto + teks)";
+  $("#helperPdfOpen").textContent=zh
+    ?"開啟／下載已整好嘅 PDF":"Buka / unduh PDF yang sudah dibuat";
+  if(currentView==="helper")
+    document.documentElement.lang=zh?"zh-Hant":"id";
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-helper-lang]"),function(b){
+  b.onclick=function(){
+    helperLang=b.getAttribute("data-helper-lang")==="zh"?"zh":"id";
+    renderHelper();
+  };
+});
 function exitLinkMode(){
   linkMode=false; linkInvalid=false; linkDismissed=true;
   document.body.classList.remove("helper-link");
-  $("#helperTitle").textContent="姐姐煮餸 · Masak";
-  $("#helperIntro").textContent="印尼文大字步驟，姐姐跟住煮就得。揀好餸之後，撳下面個掣就會開 WhatsApp，只傳一句「Menu malam ini:」加今晚餐單連結，姐姐撳連結就見到呢版。";
-  $("#helperPdfBtn").textContent="整 PDF 畀姐姐（圖加字）";
-  $("#helperPdfOpen").textContent="開啟／下載已整好嘅 PDF";
   renderAll();
   switchView("pick");
 }
 function renderHelper(){
   renderWhatsApp();
+  renderHelperChrome();
   schedulePdf();
+  var zh=helperLang==="zh";
   var actions=$("#helperActions");
   if(actions) actions.hidden=linkInvalid&&!selected.length;
   var box=$("#helperContent");
   if(!selected.length){
     if(linkInvalid){
-      box.innerHTML='<div class="panel"><h2>Menu tidak ditemukan</h2>'
-        +'<p class="sub">Link menu ini tidak lengkap atau hidangannya tidak dikenal. Tolong minta link baru lewat WhatsApp.<br>'
-        +'呢條餐單連結唔完整，或者入面嘅餸搵唔到。請叫太太喺 WhatsApp 重新傳過一條新連結。</p>'
-        +'<button class="btn btn-add" id="linkFallbackPick" type="button">Lihat semua hidangan · 睇全部菜式</button></div>';
+      box.innerHTML=zh
+        ?'<div class="panel"><h2>搵唔到呢份餐單</h2>'
+          +'<p class="sub">呢條餐單連結唔完整，或者入面嘅餸搵唔到。請叫太太喺 WhatsApp 重新傳過一條新連結。</p>'
+          +'<button class="btn btn-add" id="linkFallbackPick" type="button">睇全部菜式</button></div>'
+        :'<div class="panel"><h2>Menu tidak ditemukan</h2>'
+          +'<p class="sub">Link menu ini tidak lengkap atau hidangannya tidak dikenal. Tolong minta link baru lewat WhatsApp.</p>'
+          +'<button class="btn btn-add" id="linkFallbackPick" type="button">Lihat semua hidangan</button></div>';
       var fb=$("#linkFallbackPick");
       if(fb) fb.onclick=exitLinkMode;
     }else{
-      box.innerHTML='<div class="panel"><h2>Belum ada menu</h2><p class="sub">未揀餸。太太揀好餸之後，呢度會出印尼文步驟，姐姐跟住煮就得。<br>Silakan pilih menu dulu.</p></div>';
+      box.innerHTML=zh
+        ?'<div class="panel"><h2>未有餐單</h2><p class="sub">未揀餸。揀好餸之後，呢度會出中文材料同步驟，跟住煮就得。</p></div>'
+        :'<div class="panel"><h2>Belum ada menu</h2><p class="sub">Belum ada hidangan dipilih. Setelah menu dipilih, bahan dan langkah memasak akan muncul di sini.</p></div>';
     }
     return;
   }
-  var notes=chosenNotes.map(function(i){return NOTES[i][1]});
+  var notes=chosenNotes.map(function(i){return NOTES[i][zh?0:1]});
   var custom=$("#customNote").value.trim();
   var html="";
   if(notes.length||custom){
-    html+='<div class="helper-note"><b>Catatan untuk hari ini:</b>'
+    html+='<div class="helper-note"><b>'+(zh?"今日備註：":"Catatan untuk hari ini:")+'</b>'
       +notes.map(function(n){return "• "+escHtml(n)}).join("<br>")
       +(custom?("<br>• "+escHtml(custom)):"")+'</div>';
   }
   var ordered=cookingOrder();
-  html+='<div class="helper-note" style="background:var(--surface2);color:var(--ink)"><b>Menu malam ini — '+servings+' orang</b>'
-    +ordered.map(function(d,i){return (i+1)+". "+escHtml(d.idn)}).join("<br>")
-    +'<br><span style="font-size:.95rem">Bumbu sesedikit mungkin: hanya garam, kecap asin, gula, minyak, lada hitam. Cicipi dulu sebelum tambah. Urutan masak: yang lama dulu, sayur / tumis cepat terakhir.</span></div>';
-  var total=mergedBahan(ordered);
-  html+='<div class="helper-total"><h3>Bahan total (untuk '+servings+' orang)</h3><ul>'
+  html+='<div class="helper-note" style="background:var(--surface2);color:var(--ink)"><b>'
+    +(zh?("今晚餐單 — "+servings+" 人份"):("Menu malam ini — "+servings+" orang"))+'</b>'
+    +ordered.map(function(d,i){return (i+1)+". "+escHtml(zh?d.zh:d.idn)}).join("<br>")
+    +'<br><span style="font-size:.95rem">'
+    +(zh
+      ?"調味盡量少：只用鹽、豉油、糖、油、黑椒。先試味，唔夠先再加。煮食次序：耐煮嘅先煮，蔬菜／快炒最後。"
+      :"Bumbu sesedikit mungkin: hanya garam, kecap asin, gula, minyak, lada hitam. Cicipi dulu sebelum tambah. Urutan masak: yang lama dulu, sayur / tumis cepat terakhir.")
+    +'</span></div>';
+  var total=mergedBahan(ordered,helperLang);
+  html+='<div class="helper-total"><h3>'
+    +(zh?("材料總數（"+servings+" 人份）"):("Bahan total (untuk "+servings+" orang)"))
+    +'</h3><ul>'
     +total.main.map(function(l){return "<li>"+escHtml(l.replace(/^- /,""))+"</li>"}).join("")
     +"</ul>"
-    +(total.bumbu.length?("<h4>Bumbu (sedikit saja)</h4><ul>"
+    +(total.bumbu.length?(("<h4>"+(zh?"調味料（少少就夠）":"Bumbu (sedikit saja)")+"</h4><ul>")
       +total.bumbu.map(function(l){return "<li>"+escHtml(l.replace(/^- /,""))+"</li>"}).join("")+"</ul>"):"")
     +"</div>";
   html+=ordered.map(function(d,idx){
-    var ol=ovenLines(d);
+    var ol=ovenLines(d,helperLang);
     var ovenHtml=ol.length
       ? '<div class="oven-box"><b>'+escHtml(ol[0])+'</b><ul>'
         +ol.slice(1).map(function(part){return "<li>"+escHtml(part)+"</li>"}).join("")
         +"</ul></div>"
       : "";
-    return '<article class="recipe"><img src="'+dishImg(d)+'" alt="'+escHtml(d.idn)+'"><div class="recipe-body">'
-      +'<h3>'+(idx+1)+'. '+escHtml(d.idn)+'</h3><div class="zh-sub">'+escHtml(cuisineLabel(d))+' · '+escHtml(d.zh)+' · sekitar '+d.time+' menit</div>'
+    var dishName=zh?d.zh:d.idn;
+    var sub=zh
+      ?cuisineLabel(d)+" · 約 "+d.time+" 分鐘"
+      :cuisineLabelId(d)+" · sekitar "+d.time+" menit";
+    return '<article class="recipe"><img src="'+dishImg(d)+'" alt="'+escHtml(dishName)+'"><div class="recipe-body">'
+      +'<h3>'+(idx+1)+'. '+escHtml(dishName)+'</h3><div class="zh-sub">'+escHtml(sub)+'</div>'
       +ovenHtml
       +'<ul class="ing">'+d.ing.map(function(g){
-          return "<li><span>"+escHtml(g[1])+"</span><span>"+fmtQty(g[2],g[4])+" "+escHtml(g[4])+"</span></li>";
+          return zh
+            ?"<li><span>"+escHtml(g[0])+"</span><span>"+fmtQty(g[2],g[3])+" "+escHtml(g[3])+"</span></li>"
+            :"<li><span>"+escHtml(g[1])+"</span><span>"+fmtQty(g[2],g[4])+" "+escHtml(g[4])+"</span></li>";
         }).join("")+'</ul>'
-      +'<ol class="steps">'+d.stepsId.map(function(step){return "<li><span>"+escHtml(step)+"</span></li>"}).join("")+'</ol>'
+      +'<ol class="steps">'+(zh?d.stepsZh:d.stepsId).map(function(step){return "<li><span>"+escHtml(step)+"</span></li>"}).join("")+'</ol>'
       +'</div></article>';
   }).join("");
   box.innerHTML=html;
@@ -2814,6 +2918,8 @@ function closeDrawer(){
 }
 function switchView(name,instant){
   currentView=name;
+  document.documentElement.lang=name==="helper"
+    ?(helperLang==="zh"?"zh-Hant":"id"):"zh-Hant";
   ["pantry","pick","menu","helper"].forEach(function(v){
     $("#view-"+v).hidden=v!==name;
   });
@@ -2885,14 +2991,13 @@ Array.prototype.forEach.call(document.querySelectorAll("#matchSeg button"),funct
    ?menu=... form) goes straight to the photo+text helper view
    showing only tonight's menu in Indonesian. */
 function enterLinkMode(){
+  /* A menu link always opens in Indonesian for the sister; the toggle
+     at the top switches the same menu to Chinese in place. */
+  helperLang="id";
   document.body.classList.add("helper-link");
   Array.prototype.forEach.call(document.querySelectorAll("#servingsSeg button"),function(x){
     x.setAttribute("aria-pressed",String(parseInt(x.getAttribute("data-servings"),10)===servings));
   });
-  $("#helperTitle").textContent="Menu malam ini · Masak";
-  $("#helperIntro").textContent="Foto, bahan, dan langkah memasak untuk "+servings+" orang. Ikuti urutan dari atas ke bawah: yang lama dimasak dulu, sayur terakhir. Bumbu sesedikit mungkin, cabai boleh tidak pakai.";
-  $("#helperPdfBtn").textContent="Unduh / Bagikan PDF（圖加字）";
-  $("#helperPdfOpen").textContent="Buka / unduh PDF yang sudah dibuat";
   currentView="helper";
   renderNotes(); renderAll();
   switchView("helper",true);
