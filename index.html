@@ -594,6 +594,46 @@ body.density-3 .baby-badge{margin:0 7px 8px;padding:4px 5px;font-size:.7rem}
 .baby-warn b{display:block;margin-bottom:3px}
 body.helper-link .helper-lang{margin-top:16px}
 @media(max-width:640px){.helper-lang button{font-size:1rem;padding:10px 8px}}
+
+/* ---------- whole-site language switch ---------- */
+.topbar{gap:9px;min-height:60px}
+.brand{flex:0 1 auto;min-width:0}
+.brand b{white-space:nowrap}
+.site-lang{margin-left:auto;display:flex;flex:0 0 auto;gap:3px;background:var(--chip);
+  border:1px solid var(--line);border-radius:999px;padding:3px}
+.site-lang button{border:0;background:none;border-radius:999px;min-height:42px;
+  padding:8px 11px;font-weight:700;font-size:.86rem;line-height:1.15;color:var(--muted);
+  white-space:nowrap}
+.site-lang button[aria-pressed="true"]{background:var(--green);color:var(--green-ink);
+  box-shadow:0 2px 8px rgba(37,107,58,.22)}
+.site-lang button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.filterbar{top:60px}
+.thumb-cuisine{max-width:calc(100% - 50px);white-space:normal}
+body.lang-id .thumb-name{word-break:normal;overflow-wrap:anywhere}
+body.lang-id .drawer-nav button>span:first-child,
+body.lang-id .drawer-cats button>span:first-child{min-width:0;overflow-wrap:anywhere}
+body.lang-id .menu-item small{overflow-wrap:anywhere}
+body.lang-id #floatText b{white-space:normal}
+.sheet .meta .oven{flex:1 1 100%;line-height:1.5}
+@media(max-width:640px){
+  .topbar{gap:7px;padding-left:12px;padding-right:12px;margin-left:-14px;margin-right:-14px}
+  #menuBtn{padding:8px 11px;font-size:.9rem}
+  .brand b{font-size:1rem}
+  body.lang-id .brand b{font-size:.92rem;white-space:normal;line-height:1.12;max-width:64px}
+  .site-lang button{min-height:42px;padding:7px 8px;font-size:.78rem}
+  .site-lang button[data-site-lang="id"]{padding-left:9px;padding-right:9px}
+  body.lang-id.density-3 .thumb-name{min-height:calc(3.96em + 15px)}
+  body.lang-id .thumb-cuisine{font-size:.64rem;line-height:1.2;padding:3px 7px}
+  body.lang-id .baby-badge{font-size:.68rem;line-height:1.3}
+  #floatWrap{left:12px;right:12px;justify-content:flex-end}
+  #floatBar{min-width:0}
+  #floatText{min-width:0}
+}
+@media(max-width:380px){
+  #menuBtn{padding:8px 9px}
+  body.lang-id .brand{display:none}
+  .site-lang button{font-size:.76rem;padding-left:7px;padding-right:7px}
+}
 </style>
 </head>
 
@@ -601,77 +641,81 @@ body.helper-link .helper-lang{margin-top:16px}
 <div class="wrap">
   <div class="topbar">
     <button id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="drawer" aria-label="打開 Menu">☰ Menu</button>
-    <button class="brand" id="homeBtn" aria-label="返去揀餸"><b>揀餸</b></button>
+    <button class="brand" id="homeBtn" aria-label="返去揀餸"><b id="brandName">揀餸</b></button>
+    <div class="site-lang" role="group" aria-label="揀語言 · Pilih bahasa">
+      <button type="button" data-site-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-site-lang="id" aria-pressed="false">Bahasa Indonesia</button>
+    </div>
   </div>
 
   <div class="drawer-scrim" id="drawerScrim" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
     <div class="drawer-head">
-      <div><b>Menu</b><small>所有功能喺呢度</small></div>
+      <div><b>Menu</b><small id="drawerSubtitle">所有功能喺呢度</small></div>
       <button id="drawerClose" aria-label="關閉 Menu">✕</button>
     </div>
 
     <div class="drawer-group">
-      <h3>功能</h3>
+      <h3 id="drawerFeaturesTitle">功能</h3>
       <div class="drawer-nav">
-        <button data-drawer-nav="pick"><span>揀餸</span><span class="n" id="pickCount">126 道</span></button>
-        <button class="baby-entry" id="drawerBaby"><span>BB餐單（3.5歲）</span><span class="n" id="babyCount">24 道</span></button>
+        <button data-drawer-nav="pick"><span id="drawerPickLabel">揀餸</span><span class="n" id="pickCount">126 道</span></button>
+        <button class="baby-entry" id="drawerBaby"><span id="drawerBabyLabel">BB餐單（3.5歲）</span><span class="n" id="babyCount">24 道</span></button>
         <button data-drawer-nav="menu"><span id="drawerMenuLabel">今晚餐單</span><span class="drawer-badge" id="navCount" hidden>0</span></button>
-        <button data-drawer-nav="pantry"><span>我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
-        <button id="drawerRandom"><span>幫我配一餐</span><span class="n">肉＋菜＋湯</span></button>
-        <button data-drawer-nav="helper"><span>姐姐版（印尼文）</span><span class="n">Masak</span></button>
+        <button data-drawer-nav="pantry"><span id="drawerPantryLabel">我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
+        <button id="drawerRandom"><span id="drawerRandomLabel">幫我配一餐</span><span class="n" id="drawerRandomMeta">肉＋菜＋湯</span></button>
+        <button data-drawer-nav="helper"><span id="drawerHelperLabel">姐姐版（印尼文）</span><span class="n">Masak</span></button>
       </div>
     </div>
 
     <div class="drawer-group" id="waSetting">
-      <h3>姐姐 WhatsApp</h3>
-      <p class="wa-saved" id="waSaved" hidden>已儲存：<b id="waMasked"></b></p>
+      <h3 id="waTitle">姐姐 WhatsApp</h3>
+      <p class="wa-saved" id="waSaved" hidden><span id="waSavedLabel">已儲存：</span><b id="waMasked"></b></p>
       <div class="drawer-search">
         <input id="waPhoneInput" type="tel" inputmode="tel" autocomplete="tel"
           placeholder="姐姐電話：9123 4567" aria-label="姐姐 WhatsApp 電話號碼">
         <button id="waSaveBtn">儲存</button>
       </div>
       <p class="wa-error" id="waError" role="alert" hidden></p>
-      <p class="drawer-hint">香港號碼唔使打 +852；印尼號碼打 +62 開頭。電話只會儲喺呢部裝置／瀏覽器，唔會傳去其他服務。</p>
+      <p class="drawer-hint" id="waHint">香港號碼唔使打 +852；印尼號碼打 +62 開頭。電話只會儲喺呢部裝置／瀏覽器，唔會傳去其他服務。</p>
       <a class="btn btn-whatsapp drawer-wa-send" id="waSendDrawer" href="#" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="wa-send-label">即刻 WhatsApp 傳畀姐姐</span></a>
       <div id="drawerPdf" hidden><button class="btn btn-pdf pdfBtn drawer-pdf" type="button">整 PDF 畀姐姐（圖加字）</button><a class="pdf-open" href="#" target="_blank" rel="noopener" hidden>開啟／下載已整好嘅 PDF</a></div>
       <button class="wa-delete" id="waDeleteBtn" hidden>刪除已儲存號碼</button>
     </div>
 
     <div class="drawer-group">
-      <h3>人數</h3>
+      <h3 id="servingsTitle">人數</h3>
       <div class="drawer-density" id="servingsSeg" role="group" aria-label="人數">
         <button data-servings="2" aria-pressed="true">2 人份</button>
         <button data-servings="3" aria-pressed="false">3 人</button>
         <button data-servings="4" aria-pressed="false">4 人</button>
         <button data-servings="5" aria-pressed="false">5 人</button>
       </div>
-      <p class="drawer-hint">成人菜式預設 2 人份，材料份量、買餸清單同餐單連結會跟住呢度計。BB餐固定 1 名小朋友份量，唔跟呢度變。</p>
+      <p class="drawer-hint" id="servingsHint">成人菜式預設 2 人份，材料份量、買餸清單同餐單連結會跟住呢度計。BB餐固定 1 名小朋友份量，唔跟呢度變。</p>
     </div>
 
     <div class="drawer-group">
-      <h3>搜尋餸菜</h3>
+      <h3 id="searchTitle">搜尋餸菜</h3>
       <div class="drawer-search">
         <input id="search" type="search" placeholder="搵餸：BB午餐、BB晚餐、泰式、雞、豆腐…" aria-label="搜尋菜式">
         <button id="searchBtn">搜尋</button>
       </div>
-      <p class="drawer-hint">打完撳「搜尋」，就會返去縮圖顯示結果。</p>
+      <p class="drawer-hint" id="searchHint">打完撳「搜尋」，就會返去縮圖顯示結果。</p>
     </div>
 
     <div class="drawer-group">
-      <h3>分類</h3>
+      <h3 id="catsTitle">分類</h3>
       <div class="drawer-cats" id="drawerCats"></div>
     </div>
 
     <div class="drawer-group">
-      <h3>圖卡大小</h3>
+      <h3 id="densityTitle">圖卡大小</h3>
       <div class="drawer-density" role="group" aria-label="圖卡大小">
         <button data-density="2" aria-pressed="false">大圖 · 一行兩個</button>
         <button data-density="3" aria-pressed="true">快睇 · 一行三個</button>
       </div>
     </div>
 
-    <p class="drawer-note"><b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 12 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。</p>
+    <p class="drawer-note" id="drawerNote"><b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 12 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。</p>
   </aside>
 
   <main>
@@ -679,8 +723,8 @@ body.helper-link .helper-lang{margin-top:16px}
   <section id="view-pantry" hidden>
     <div class="view-head">
       <button class="back-btn" data-back>← 返去揀餸</button>
-      <h2>屋企有咩材料？</h2>
-      <p>撳選或者打字加入屋企材料，即刻分析邊啲餸<strong>齊晒</strong>、邊啲<strong>差一樣</strong>。鹽、豉油、糖、油唔使揀；魚露、泡菜、韓式辣醬等泰韓材料都可以揀。</p>
+      <h2 id="pantryTitle">屋企有咩材料？</h2>
+      <p id="pantryIntro">撳選或者打字加入屋企材料，即刻分析邊啲餸<strong>齊晒</strong>、邊啲<strong>差一樣</strong>。鹽、豉油、糖、油唔使揀；魚露、泡菜、韓式辣醬等泰韓材料都可以揀。</p>
     </div>
     <div class="panel">
       <div class="add-row">
@@ -696,7 +740,7 @@ body.helper-link .helper-lang{margin-top:16px}
       <div id="ingGroups"></div>
     </div>
     <div class="panel">
-      <h2>分析結果</h2>
+      <h2 id="analysisTitle">分析結果</h2>
       <p class="match-summary" id="matchSummary">揀咗材料之後，呢度會按「差幾多樣材料」排好推介俾你。</p>
       <div class="seg" id="matchSeg" style="margin-bottom:18px">
         <button data-match="all" aria-pressed="true">全部推介</button>
@@ -713,8 +757,8 @@ body.helper-link .helper-lang{margin-top:16px}
   <section id="view-pick">
     <nav class="filters filterbar" id="topFilters" aria-label="菜式分類"></nav>
     <div class="baby-head" id="babyHead" hidden>
-      <h2>BB餐單 · 3.5歲小朋友</h2>
-      <p>每道係<strong>完整一餐、1 名小朋友份量</strong>：主食＋蛋白質＋蔬菜／生果。<strong>完全唔落調味料</strong>，只用天然新鮮食材。揀好照樣可以 WhatsApp 傳連結畀姐姐。</p>
+      <h2 id="babyTitle">BB餐單 · 3.5歲小朋友</h2>
+      <p id="babyIntro">每道係<strong>完整一餐、1 名小朋友份量</strong>：主食＋蛋白質＋蔬菜／生果。<strong>完全唔落調味料</strong>，只用天然新鮮食材。揀好照樣可以 WhatsApp 傳連結畀姐姐。</p>
       <div class="baby-seg" role="group" aria-label="BB午餐定晚餐">
         <button data-baby-meal="lunch" aria-pressed="true">BB午餐<small>12 道</small></button>
         <button data-baby-meal="dinner" aria-pressed="false">BB晚餐<small>12 道</small></button>
@@ -726,12 +770,12 @@ body.helper-link .helper-lang{margin-top:16px}
     </div>
     <div id="todaySection">
       <div class="today-head">
-        <h2>今日推介</h2>
+        <h2 id="todayTitle">今日推介</h2>
         <button id="shuffleToday" aria-label="換一批今日推介">↻ 換一批</button>
       </div>
       <div class="grid" id="todayGrid"></div>
     </div>
-    <div class="all-head" id="allHead"><h2>全部菜式</h2></div>
+    <div class="all-head" id="allHead"><h2 id="allTitle">全部菜式</h2></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="noResult" hidden>搵唔到呢道餸。撳上面「清除，睇全部」睇返全部菜式，或者開左邊 Menu 再搜尋過。</p>
   </section>
@@ -748,14 +792,14 @@ body.helper-link .helper-lang{margin-top:16px}
       <p class="empty" id="menuEmpty">未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「幫我配一餐」。</p>
     </div>
     <div class="panel">
-      <h2>有咩要提姐姐？</h2>
+      <h2 id="menuNoteTitle">有咩要提姐姐？</h2>
       <p class="sub" id="noteSub">撳一撳就得，會自動譯做印尼文俾佢睇。</p>
       <div class="note-chips" id="noteChips"></div>
       <textarea id="customNote" placeholder="其他備註（中文寫就得，不過呢句唔會自動翻譯，姐姐嗰版會原句顯示）"></textarea>
     </div>
     <div class="panel">
-      <h2>買餸清單</h2>
-      <p class="sub">跟餐單自動整理，相同材料會合埋一齊計；屋企已有嘅會自動扣減。</p>
+      <h2 id="shopTitle">買餸清單</h2>
+      <p class="sub" id="shopSub">跟餐單自動整理，相同材料會合埋一齊計；屋企已有嘅會自動扣減。</p>
       <ul class="shop" id="shopList"></ul>
       <p class="have-list" id="haveList"></p>
       <p class="basic" id="basicNote"></p>
@@ -792,7 +836,7 @@ body.helper-link .helper-lang{margin-top:16px}
   </section>
   </main>
 
-  <footer>份量係大約數，煮嗰陣可以邊試味邊微調。雞肉同豬肉要煮到全熟、冇粉紅色先好上碟。</footer>
+  <footer id="siteFooter">份量係大約數，煮嗰陣可以邊試味邊微調。雞肉同豬肉要煮到全熟、冇粉紅色先好上碟。</footer>
 </div>
 
 <div id="floatWrap" hidden>
@@ -819,7 +863,7 @@ body.helper-link .helper-lang{margin-top:16px}
       <div class="meta" id="sheetMeta" style="margin-top:14px"></div>
       <p id="sheetDesc" style="color:var(--muted);line-height:1.65;margin:12px 0 0"></p>
       <div class="seg lang-seg" id="langSeg">
-        <button data-lang="zh" aria-pressed="true">中文做法</button>
+        <button data-lang="zh" aria-pressed="true">中文</button>
         <button data-lang="id" aria-pressed="false">Bahasa Indonesia</button>
       </div>
       <h4 id="ingTitle">材料（2 人份）</h4>
@@ -1635,6 +1679,7 @@ var BABY_DISHES=[
 var ALL_DISHES=DISHES.concat(BABY_DISHES);
 function isBabyDish(d){return !!(d&&d.baby)}
 function babyMealLabel(d,lang){
+  if(!lang) lang=(typeof siteLang!=="undefined"&&siteLang==="id")?"id":"zh";
   if(lang==="id") return d.meal==="lunch"?"Makan siang anak":"Makan malam anak";
   return d.meal==="lunch"?"BB午餐":"BB晚餐";
 }
@@ -1648,21 +1693,60 @@ function babyMealKind(){
   return Object.keys(meals).length>1?"mixed":b[0].meal;
 }
 
-var FILTERS=[["all","全部"],["baby","BB餐單"],["chinese","中式"],["thai","泰式"],["korean","韓式"],["western","西式"],["soup","湯水"],["steamoven","蒸焗爐"],["meat","肉類"],["seafood","海鮮"],["veg","蔬菜豆腐蛋"],["main","主食"]];
-var CUISINES=[["chinese","中式"],["thai","泰式"],["korean","韓式"],["western","西式"]];
-function cuisineOf(d){
-  if(isBabyDish(d))return ["baby",babyMealLabel(d)];
-  for(var i=0;i<CUISINES.length;i++)if(d.cats.indexOf(CUISINES[i][0])>=0)return CUISINES[i];
+var FILTERS=[["all","全部","Semua"],["baby","BB餐單","Menu Anak"],["chinese","中式","Masakan Cina"],["thai","泰式","Masakan Thailand"],["korean","韓式","Masakan Korea"],["western","西式","Masakan Barat"],["soup","湯水","Sup"],["steamoven","蒸焗爐","Oven Kukus"],["meat","肉類","Daging"],["seafood","海鮮","Makanan Laut"],["veg","蔬菜豆腐蛋","Sayur, Tahu, Telur"],["main","主食","Makanan Pokok"]];
+var CUISINES=[["chinese","中式","Masakan Cina"],["thai","泰式","Masakan Thailand"],["korean","韓式","Masakan Korea"],["western","西式","Masakan Barat"]];
+function isIdLang(lang){return (lang||(typeof siteLang!=="undefined"?siteLang:"zh"))==="id"}
+function filterLabel(f,lang){return isIdLang(lang)?f[2]:f[1]}
+function cuisineOf(d,lang){
+  if(isBabyDish(d))return ["baby",babyMealLabel(d,lang)];
+  for(var i=0;i<CUISINES.length;i++)if(d.cats.indexOf(CUISINES[i][0])>=0)
+    return [CUISINES[i][0],filterLabel(CUISINES[i],lang)];
   return ["",""];
 }
-function cuisineLabel(d){return cuisineOf(d)[1]}
+function cuisineLabel(d,lang){return cuisineOf(d,lang)[1]}
+function cardCuisineLabel(d){
+  if(isBabyDish(d))return isIdLang()?(d.meal==="lunch"?"Anak · Siang":"Anak · Malam"):babyMealLabel(d);
+  if(!isIdLang())return cuisineLabel(d);
+  var short={chinese:"Cina",thai:"Thailand",korean:"Korea",western:"Barat"};
+  return short[cuisineOf(d)[0]]||"";
+}
+function dishName(d,lang){return isIdLang(lang)?d.idn:d.zh}
+function levelLabel(d,lang){
+  if(!isIdLang(lang))return d.level;
+  return d.level==="好易"?"Sangat mudah":"Mudah";
+}
+function seasonLabel(d,lang){
+  if(!isIdLang(lang))return d.season;
+  if(isBabyDish(d)||d.season==="完全唔落調味料")return "tanpa bumbu sama sekali";
+  var map={"鹽":"garam","少少鹽":"sedikit garam","豉油":"kecap asin","糖":"gula","黑椒":"lada hitam",
+    "蜜糖":"madu","魚露":"kecap ikan","青檸":"jeruk nipis","泡菜":"kimchi","麻油":"minyak wijen",
+    "韓式辣醬":"saus cabai Korea","芝麻":"wijen","蒜蓉":"bawang putih cincang","蔥花":"daun bawang",
+    "冬陰功醬":"pasta tom yum","青咖喱醬":"pasta kari hijau","紅咖喱醬":"pasta kari merah",
+    "黃咖喱醬":"pasta kari kuning","椰漿":"santan","羅望子醬":"saus asam jawa","檸檬葉":"daun jeruk",
+    "金不換":"kemangi Thailand","香茅":"serai","胡椒":"lada","蠔油":"saus tiram",
+    "韓式大醬":"pasta kedelai Korea","唔使調味":"tanpa bumbu"};
+  return d.season.split("、").map(function(part){
+    var note="";
+    if(part.indexOf("（辣椒可不落）")>=0){note=" (cabai boleh tidak pakai)";part=part.replace("（辣椒可不落）","")}
+    if(part.indexOf("（分開上）")>=0){note=" (sajikan terpisah)";part=part.replace("（分開上）","")}
+    return (map[part]||part)+note;
+  }).join(", ");
+}
+function dishDesc(d,lang){
+  if(!isIdLang(lang))return d.desc;
+  var mains=d.ing.filter(function(g){return !g[5]&&g[0]!=="水"&&g[0]!=="暖水"})
+    .slice(0,4).map(function(g){return g[1].toLowerCase()}).join(", ");
+  if(isBabyDish(d))return "Makanan lengkap untuk 1 anak usia 3,5 tahun, tanpa bumbu sama sekali, hanya bahan segar alami. Bahan utama: "+mains+".";
+  return cuisineLabel(d,"id")+", sekitar "+d.time+" menit, "+levelLabel(d,"id").toLowerCase()
+    +". Bumbu sedikit: "+seasonLabel(d,"id")+". Bahan utama: "+mains+".";
+}
 var NOTES=[
- ["少鹽","Kurang garam, jangan terlalu asin."],
- ["少油","Kurang minyak."],
- ["唔好辣","Jangan pedas sama sekali."],
- ["飯煮多啲","Masak nasi lebih banyak."],
- ["唔好煮太熟","Jangan masak terlalu lama / terlalu matang."],
- ["早啲開飯","Makan lebih awal hari ini, tolong siapkan lebih cepat."]
+ ["少鹽","Kurang garam, jangan terlalu asin.","Kurang garam"],
+ ["少油","Kurang minyak.","Kurang minyak"],
+ ["唔好辣","Jangan pedas sama sekali.","Tanpa pedas"],
+ ["飯煮多啲","Masak nasi lebih banyak.","Nasi lebih banyak"],
+ ["唔好煮太熟","Jangan masak terlalu lama / terlalu matang.","Jangan terlalu matang"],
+ ["早啲開飯","Makan lebih awal hari ini, tolong siapkan lebih cepat.","Makan lebih awal"]
 ];
 
 var selected=[]; /* dish ids, in order picked */
@@ -1712,6 +1796,51 @@ var ING_GROUPS=[
 ];
 var ING_LABEL={}, ING_SHORT={};
 ING_GROUPS.forEach(function(g){g[1].forEach(function(it){ING_LABEL[it[0]]=it[1];ING_SHORT[it[0]]=it[2]})});
+
+var ING_GROUPS_ID=["Daging, makanan laut, telur, tahu","Sayur, buah, dan rempah daun",
+  "Makanan pokok, susu, bahan kering","Bumbu Thailand dan Korea","Pelengkap (boleh tidak ada)"];
+var ING_ID={
+ chicken:["Ayam (paha / dada / fillet)","Ayam"],wings:["Sayap ayam","Sayap ayam"],
+ pork:["Daging babi (iris / steak / leher)","Babi"],porkmince:["Daging babi cincang","Babi cincang"],
+ beef:["Daging sapi (iris / potong)","Sapi"],beefmince:["Daging sapi cincang","Sapi cincang"],
+ porkbone:["Tulang babi / iga babi","Tulang babi"],fish:["Ikan","Ikan"],
+ shrimp:["Udang / udang kupas","Udang"],salmon:["Salmon","Salmon"],squid:["Cumi-cumi","Cumi-cumi"],
+ fishcake:["Fish cake Korea","Fish cake"],egg:["Telur","Telur"],saltedegg:["Telur asin","Telur asin"],
+ tofu:["Tahu","Tahu"],tomato:["Tomat","Tomat"],potato:["Kentang","Kentang"],
+ onion:["Bawang bombai","Bawang bombai"],carrot:["Wortel","Wortel"],corn:["Jagung","Jagung"],
+ broccoli:["Brokoli","Brokoli"],choysum:["Choy sum","Choy sum"],
+ cabbage:["Sawi putih / kubis","Sawi putih / kubis"],lettuce:["Selada","Selada"],
+ morningglory:["Kangkung","Kangkung"],kailan:["Kailan","Kailan"],radish:["Lobak putih","Lobak putih"],
+ cucumber:["Mentimun","Mentimun"],mushroom:["Jamur kancing / jamur merang","Jamur"],
+ shiitake:["Jamur shiitake","Jamur shiitake"],eggplant:["Terong","Terong"],greenbean:["Buncis","Buncis"],
+ pumpkin:["Labu kuning","Labu kuning"],enoki:["Jamur enoki","Jamur enoki"],
+ sweetpotato:["Ubi jalar","Ubi jalar"],spinach:["Bayam","Bayam"],wintermelon:["Kundur","Kundur"],
+ beansprout:["Tauge","Tauge"],chives:["Kucai","Kucai"],lotus:["Akar teratai","Akar teratai"],
+ watercress:["Selada air","Selada air"],chayote:["Labu siam","Labu siam"],
+ fuzzymelon:["Kundur muda","Kundur muda"],oldcucumber:["Mentimun tua","Mentimun tua"],
+ apple:["Apel","Apel"],pear:["Pir","Pir"],papaya:["Pepaya / pepaya muda","Pepaya"],
+ pineapple:["Nanas","Nanas"],lemon:["Lemon","Lemon"],lime:["Jeruk nipis","Jeruk nipis"],
+ mint:["Daun mint","Daun mint"],basil:["Kemangi Thailand","Kemangi Thailand"],lemongrass:["Serai","Serai"],
+ rice:["Nasi / beras","Nasi"],pasta:["Pasta","Pasta"],noodles:["Mi","Mi"],
+ ricenoodles:["Kwetiau beras Thailand","Kwetiau"],koreannoodles:["Soun Korea","Soun Korea"],
+ tteok:["Tteok Korea","Tteok"],flour:["Tepung / tepung pancake","Tepung"],bread:["Roti","Roti"],
+ vermicelli:["Soun","Soun"],milk:["Susu","Susu"],cheese:["Keju","Keju"],butter:["Mentega","Mentega"],
+ seaweed:["Rumput laut","Rumput laut"],seaweedsoup:["Rumput laut kering","Rumput laut kering"],
+ honey:["Madu","Madu"],peanut:["Kacang tanah","Kacang tanah"],cashew:["Kacang mete","Kacang mete"],
+ driedshrimp:["Udang kering","Udang kering"],sesame:["Wijen","Wijen"],yam:["Ubi Cina","Ubi Cina"],
+ goji:["Goji berry","Goji berry"],dates:["Kurma merah","Kurma merah"],
+ driedcabbage:["Sawi kering","Sawi kering"],oyster:["Tiram kering","Tiram kering"],
+ woodear:["Jamur kuping","Jamur kuping"],fishsauce:["Kecap ikan","Kecap ikan"],
+ coconutmilk:["Santan","Santan"],currypaste:["Pasta kari (hijau / merah / kuning)","Pasta kari"],
+ tomyumpaste:["Pasta tom yum","Pasta tom yum"],tamarind:["Saus asam jawa","Asam jawa"],
+ limeleaf:["Daun jeruk","Daun jeruk"],kimchi:["Kimchi","Kimchi"],
+ gochujang:["Saus cabai Korea","Saus cabai Korea"],doenjang:["Pasta kedelai Korea","Pasta kedelai"],
+ sesameoil:["Minyak wijen","Minyak wijen"],garlic:["Bawang putih","Bawang putih"],
+ ginger:["Jahe","Jahe"],scallion:["Daun bawang","Daun bawang"],shallot:["Bawang merah","Bawang merah"],
+ coriander:["Daun ketumbar","Daun ketumbar"],chili:["Cabai (boleh tidak pakai)","Cabai"]
+};
+function ingLabel(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][0]:(ING_LABEL[key]||key)}
+function ingShort(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][1]:(ING_SHORT[key]||key)}
 var GARNISH=["garlic","ginger","scallion","shallot","coriander","chili"];
 /* 順序重要：具體嘅行先（牛肉碎先過牛肉、三文魚先過魚） */
 var KEY_RULES=[
@@ -1793,6 +1922,48 @@ var SYNONYMS={
  "腰果":"cashew","蝦米":"driedshrimp","芝麻":"sesame","椰菜":"cabbage","包菜":"cabbage",
  "豬頸肉":"pork","青木瓜":"papaya","草菇":"mushroom"
 };
+
+/* Indonesian ingredient names for the pantry box (Chinese names above stay usable). */
+Object.keys(ING_ID).forEach(function(key){
+  ING_ID[key].forEach(function(label){
+    label.toLowerCase().split("/").forEach(function(part){
+      var clean=part.replace(/\([^)]*\)/g,"").trim();
+      if(clean&&!SYNONYMS[clean])SYNONYMS[clean]=key;
+    });
+  });
+});
+var SYNONYMS_ID={
+ "paha ayam":"chicken","dada ayam":"chicken","fillet ayam":"chicken","ayam":"chicken",
+ "sayap ayam":"wings","daging babi":"pork","babi":"pork","daging babi cincang":"porkmince",
+ "babi cincang":"porkmince","daging sapi":"beef","sapi":"beef","daging sapi cincang":"beefmince",
+ "sapi cincang":"beefmince","iga babi":"porkbone","tulang babi":"porkbone","ikan":"fish",
+ "fillet ikan":"fish","udang kupas":"shrimp","udang":"shrimp","cumi":"squid","cumi-cumi":"squid",
+ "telur asin":"saltedegg","telur":"egg","tahu":"tofu","tomat":"tomato","kentang":"potato",
+ "bawang bombai":"onion","wortel":"carrot","jagung":"corn","brokoli":"broccoli",
+ "choy sum":"choysum","sawi putih":"cabbage","kubis":"cabbage","selada":"lettuce",
+ "kangkung":"morningglory","kailan":"kailan","lobak putih":"radish","mentimun":"cucumber",
+ "jamur kancing":"mushroom","jamur merang":"mushroom","jamur shiitake":"shiitake","jamur":"mushroom",
+ "terong":"eggplant","buncis":"greenbean","labu kuning":"pumpkin","labu":"pumpkin",
+ "jamur enoki":"enoki","enoki":"enoki","ubi jalar":"sweetpotato","bayam":"spinach",
+ "kundur":"wintermelon","tauge":"beansprout","kucai":"chives","akar teratai":"lotus",
+ "selada air":"watercress","labu siam":"chayote","apel":"apple","pir":"pear",
+ "pepaya muda":"papaya","pepaya":"papaya","nanas":"pineapple","lemon":"lemon",
+ "jeruk nipis":"lime","daun mint":"mint","mint":"mint","kemangi thailand":"basil",
+ "kemangi":"basil","serai":"lemongrass","nasi":"rice","beras":"rice","pasta":"pasta",
+ "spaghetti":"pasta","mi":"noodles","mie":"noodles","kwetiau":"ricenoodles",
+ "soun korea":"koreannoodles","tteok":"tteok","tepung":"flour","roti":"bread","soun":"vermicelli",
+ "susu":"milk","keju":"cheese","mentega":"butter","rumput laut kering":"seaweedsoup",
+ "rumput laut":"seaweed","madu":"honey","kacang tanah":"peanut","kacang mete":"cashew",
+ "udang kering":"driedshrimp","wijen":"sesame","goji berry":"goji","kurma merah":"dates",
+ "sawi kering":"driedcabbage","tiram kering":"oyster","jamur kuping":"woodear",
+ "kecap ikan":"fishsauce","santan":"coconutmilk","pasta kari":"currypaste",
+ "pasta tom yum":"tomyumpaste","saus asam jawa":"tamarind","asam jawa":"tamarind",
+ "daun jeruk":"limeleaf","kimchi":"kimchi","saus cabai korea":"gochujang",
+ "gochujang":"gochujang","pasta kedelai korea":"doenjang","doenjang":"doenjang",
+ "minyak wijen":"sesameoil","bawang putih":"garlic","jahe":"ginger","daun bawang":"scallion",
+ "bawang merah":"shallot","daun ketumbar":"coriander","ketumbar":"coriander","cabai":"chili","cabe":"chili"
+};
+Object.keys(SYNONYMS_ID).forEach(function(k){SYNONYMS[k]=SYNONYMS_ID[k]});
 var have=[], unknownHave=[], matchFilter="all", showAllMatches=false;
 
 function dishNeeds(d){
@@ -1820,21 +1991,24 @@ function analyze(){
     return a.d.time-b.d.time;
   });
 }
-function labels(keys){return keys.map(function(k){return ING_SHORT[k]}).join("、")}
+function labels(keys,lang){
+  return keys.map(function(k){return ingShort(k,lang)}).join(isIdLang(lang)?", ":"、");
+}
 
 function cardHTML(d,badgeHTML){
   var added=selected.indexOf(d.id)>=0;
   var cuisine=cuisineOf(d);
+  var name=dishName(d);
   if(isBabyDish(d)&&!badgeHTML)
-    badgeHTML='<span class="baby-badge">1人份 · 冇調味</span>';
+    badgeHTML='<span class="baby-badge">'+(isIdLang()?"1 anak · tanpa bumbu":"1人份 · 冇調味")+'</span>';
   return '<article class="thumb'+(added?" selected":"")+'">'
-    +'<span class="thumb-cuisine '+cuisine[0]+'">'+cuisine[1]+'</span>'
-    +'<button class="thumb-main" data-view-dish="'+d.id+'" aria-label="睇做法：'+d.zh+'（'+cuisine[1]+'）">'
+    +'<span class="thumb-cuisine '+cuisine[0]+'">'+escHtml(cardCuisineLabel(d))+'</span>'
+    +'<button class="thumb-main" data-view-dish="'+d.id+'" aria-label="'+escHtml(isIdLang()?("Lihat cara memasak: "+name+" ("+cuisine[1]+")"):("睇做法："+name+"（"+cuisine[1]+"）"))+'">'
     +'<img src="'+dishImg(d)+'" alt="" loading="lazy" decoding="async">'
-    +'<span class="thumb-name">'+d.zh+'</span>'
+    +'<span class="thumb-name">'+escHtml(name)+'</span>'
     +(badgeHTML||"")
     +'</button>'
-    +'<button class="thumb-add" data-toggle="'+d.id+'" aria-pressed="'+added+'" aria-label="'+(added?"拎走":"加入餐單")+'：'+d.zh+'">'+(added?"✓":"＋")+'</button>'
+    +'<button class="thumb-add" data-toggle="'+d.id+'" aria-pressed="'+added+'" aria-label="'+escHtml(isIdLang()?((added?"Hapus dari menu":"Tambah ke menu")+": "+name):((added?"拎走":"加入餐單")+"："+name))+'">'+(added?"✓":"＋")+'</button>'
     +'</article>';
 }
 function bindCardButtons(root){
@@ -1847,16 +2021,18 @@ function bindCardButtons(root){
 }
 
 function renderPantry(){
+  var id=isIdLang();
   var counts={};
   DISHES.forEach(function(d){
     var n=dishNeeds(d);
     n.need.concat(n.garnish).forEach(function(k){counts[k]=(counts[k]||0)+1});
   });
-  $("#ingGroups").innerHTML=ING_GROUPS.map(function(g){
-    return '<div class="ing-group"><h3>'+g[0]+'</h3><div class="ing-chips">'
+  $("#ingGroups").innerHTML=ING_GROUPS.map(function(g,gi){
+    return '<div class="ing-group"><h3>'+escHtml(id?ING_GROUPS_ID[gi]:g[0])+'</h3><div class="ing-chips">'
       +g[1].map(function(it){
         return '<button class="ing-chip" data-ing="'+it[0]+'" aria-pressed="'+(have.indexOf(it[0])>=0)+'">'
-          +(have.indexOf(it[0])>=0?"✓ ":"")+it[1]+'<small>'+(counts[it[0]]||0)+' 道</small></button>';
+          +(have.indexOf(it[0])>=0?"✓ ":"")+escHtml(ingLabel(it[0]))
+          +'<small>'+(counts[it[0]]||0)+(id?" hidangan":" 道")+'</small></button>';
       }).join("")+'</div></div>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-ing]"),function(b){
@@ -1868,25 +2044,51 @@ function renderPantry(){
   });
   var badge=$("#haveCount"); badge.hidden=have.length===0; badge.textContent=have.length;
   $("#haveSummary").innerHTML=have.length
-    ? ("已揀 <b>"+have.length+" 樣</b>："+labels(have))
-    : "未揀材料。揀幾樣，下面就會出推介。";
+    ? (id?("Terpilih <b>"+have.length+" bahan</b>: "+escHtml(labels(have)))
+         :("已揀 <b>"+have.length+" 樣</b>："+escHtml(labels(have))))
+    : (id?"Belum ada bahan dipilih. Pilih beberapa bahan, rekomendasi akan muncul di bawah."
+         :"未揀材料。揀幾樣，下面就會出推介。");
   $("#clearHave").disabled=have.length===0&&unknownHave.length===0;
   $("#pairBtn").disabled=have.length===0;
   var un=$("#unknownNote");
   if(unknownHave.length){
     un.hidden=false;
-    un.textContent="暫時未有菜式用到：「"+unknownHave.join("、")+"」，所以唔計入推介。其他材料照樣會分析。";
+    un.textContent=id
+      ?("Belum ada hidangan yang memakai: \""+unknownHave.join(", ")+"\", jadi tidak dihitung. Bahan lain tetap dianalisis.")
+      :("暫時未有菜式用到：「"+unknownHave.join("、")+"」，所以唔計入推介。其他材料照樣會分析。");
   } else un.hidden=true;
 
   var results=analyze();
   var ready=results.filter(function(r){return r.missing.length===0});
   var almost=results.filter(function(r){return r.missing.length===1});
   var summary=$("#matchSummary"), grid=$("#matchGrid"), empty=$("#matchEmpty"), more=$("#showMoreMatches");
-  if(!have.length){
-    summary.textContent="揀咗材料之後，呢度會按「差幾多樣材料」排好推介俾你。";
-    grid.innerHTML=""; empty.hidden=false; more.hidden=true; return;
+  function showDemoEmpty(){
+    empty.hidden=false;
+    empty.innerHTML=(id
+      ?"Belum ada rekomendasi. Pilih beberapa bahan yang ada di rumah di atas,<br>atau coba contoh ini:<br>"
+      :"未有推介。喺上面撳幾樣屋企有嘅材料試下，<br>或者撳呢度試個範例：<br>")
+      +'<button class="btn btn-ghost" id="demoBtn" style="margin-top:12px">'
+      +(id?"Contoh: ayam + kentang + telur + tomat":"範例：雞肉＋薯仔＋雞蛋＋蕃茄")+'</button>';
+    var demo=$("#demoBtn");
+    if(demo)demo.onclick=function(){
+      ["chicken","potato","egg","tomato"].forEach(function(k){
+        if(have.indexOf(k)<0)have.push(k);
+      });
+      showAllMatches=false; renderAll();
+      toast(id?"Contoh bahan ditambahkan":"已加入範例材料");
+    };
   }
-  summary.innerHTML="用你屋企嘅材料：<b>"+ready.length+" 道齊晒材料</b>可以即刻煮，<b>"+almost.length+" 道差一樣</b>，合共 "+results.length+" 道用得着你啲材料。";
+  if(!have.length){
+    summary.textContent=id
+      ?"Setelah bahan dipilih, rekomendasi akan diurutkan menurut bahan yang masih kurang."
+      :"揀咗材料之後，呢度會按「差幾多樣材料」排好推介俾你。";
+    grid.innerHTML=""; showDemoEmpty(); more.hidden=true; return;
+  }
+  summary.innerHTML=id
+    ?("Dari bahan di rumah: <b>"+ready.length+" hidangan bahannya lengkap</b> dan bisa langsung dimasak, <b>"
+      +almost.length+" hidangan kurang satu bahan</b>. Total "+results.length+" hidangan memakai bahan Anda.")
+    :("用你屋企嘅材料：<b>"+ready.length+" 道齊晒材料</b>可以即刻煮，<b>"+almost.length
+      +" 道差一樣</b>，合共 "+results.length+" 道用得着你啲材料。");
   var shown=results.filter(function(r){
     if(matchFilter==="ready") return r.missing.length===0;
     if(matchFilter==="almost") return r.missing.length===1;
@@ -1895,45 +2097,78 @@ function renderPantry(){
   if(!shown.length){
     grid.innerHTML="";
     empty.hidden=false;
-    empty.innerHTML=matchFilter==="ready"
-      ? "暫時冇一道齊晒材料。撳上面「差一樣就得」，買多一樣就煮到，或者再加多幾樣屋企有嘅材料。"
-      : "呢個分類暫時冇推介，試下撳「全部推介」。";
+    empty.textContent=matchFilter==="ready"
+      ?(id?"Belum ada hidangan yang bahannya lengkap. Tekan \"Kurang satu bahan\" di atas, beli satu bahan lagi, atau tambahkan bahan lain yang ada di rumah."
+          :"暫時冇一道齊晒材料。撳上面「差一樣就得」，買多一樣就煮到，或者再加多幾樣屋企有嘅材料。")
+      :(id?"Belum ada rekomendasi di kategori ini. Coba tekan \"Semua rekomendasi\"."
+          :"呢個分類暫時冇推介，試下撳「全部推介」。");
     more.hidden=true; return;
   }
   empty.hidden=true;
   var limit=showAllMatches?shown.length:12;
   grid.innerHTML=shown.slice(0,limit).map(function(r){
     var badge, cls;
-    if(r.missing.length===0){cls="ready";badge="✓ 齊晒材料"}
-    else if(r.missing.length===1){cls="almost";badge="差一樣："+labels(r.missing)}
-    else{cls="part";badge="差："+labels(r.missing)}
-    return cardHTML(r.d,'<span class="match-badge '+cls+'">'+badge+'</span>');
+    if(r.missing.length===0){cls="ready";badge=id?"✓ Bahan lengkap":"✓ 齊晒材料"}
+    else if(r.missing.length===1){cls="almost";badge=(id?"Kurang satu: ":"差一樣：")+labels(r.missing)}
+    else{cls="part";badge=(id?"Kurang: ":"差：")+labels(r.missing)}
+    return cardHTML(r.d,'<span class="match-badge '+cls+'">'+escHtml(badge)+'</span>');
   }).join("");
   bindCardButtons(grid);
   more.hidden=shown.length<=limit;
-  more.textContent="顯示全部 "+shown.length+" 道推介";
+  more.textContent=id?("Tampilkan semua "+shown.length+" rekomendasi"):("顯示全部 "+shown.length+" 道推介");
 }
 function addIngredientText(text){
-  var parts=text.split(/[、,，;；\s]+/).filter(function(x){return x});
+  var chunks=String(text||"").split(/[、,，;；\n]+/).map(function(x){return x.trim()}).filter(function(x){return x});
   var added=[], unknown=[];
-  parts.forEach(function(p){
-    var k=SYNONYMS[p.toLowerCase()]||SYNONYMS[p];
-    if(!k){
-      /* 包含關鍵字都試下，例如「新鮮雞髀」 */
-      var keys=Object.keys(SYNONYMS).sort(function(a,b){return b.length-a.length});
-      for(var i=0;i<keys.length;i++){ if(p.indexOf(keys[i])>=0){k=SYNONYMS[keys[i]];break} }
+  var synonymKeys=Object.keys(SYNONYMS).sort(function(a,b){return b.length-a.length});
+  function keyAt(chunk,word){
+    var lower=chunk.toLowerCase(), w=word.toLowerCase(), from=0;
+    while(from<lower.length){
+      var at=lower.indexOf(w,from);
+      if(at<0)return -1;
+      if(!/^[a-z0-9 -]+$/.test(w))return at;
+      var before=at===0?"":lower.charAt(at-1);
+      var after=at+w.length>=lower.length?"":lower.charAt(at+w.length);
+      if(!/[a-z0-9]/.test(before)&&!/[a-z0-9]/.test(after))return at;
+      from=at+1;
     }
-    if(k){ if(have.indexOf(k)<0){have.push(k);added.push(ING_SHORT[k])} }
-    else if(unknownHave.indexOf(p)<0){unknownHave.push(p);unknown.push(p)}
+    return -1;
+  }
+  chunks.forEach(function(chunk){
+    var exact=SYNONYMS[chunk.toLowerCase()]||SYNONYMS[chunk];
+    var found=[];
+    if(exact)found.push(exact);
+    else{
+      var claimed=[];
+      synonymKeys.forEach(function(word){
+        var at=keyAt(chunk,word);
+        if(at<0)return;
+        var end=at+word.length;
+        var overlaps=claimed.some(function(span){return at<span[1]&&end>span[0]});
+        if(overlaps)return;
+        claimed.push([at,end]);
+        var k=SYNONYMS[word];
+        if(found.indexOf(k)<0)found.push(k);
+      });
+    }
+    if(found.length){
+      found.forEach(function(k){
+        if(have.indexOf(k)<0){have.push(k);added.push(ingShort(k))}
+      });
+    }else if(unknownHave.indexOf(chunk)<0){unknownHave.push(chunk);unknown.push(chunk)}
   });
   showAllMatches=false; renderAll();
-  if(added.length) toast("已加入："+added.join("、")+"，下面已更新推介");
-  else if(unknown.length) toast("未識「"+unknown.join("、")+"」，試下撳下面啲材料掣");
-  else toast("呢啲材料已經揀咗啦");
+  if(added.length) toast(isIdLang()
+    ?("Ditambahkan: "+added.join(", ")+". Rekomendasi di bawah sudah diperbarui.")
+    :("已加入："+added.join("、")+"，下面已更新推介"));
+  else if(unknown.length) toast(isIdLang()
+    ?("Belum dikenal: \""+unknown.join(", ")+"\". Coba tekan tombol bahan di bawah.")
+    :("未識「"+unknown.join("、")+"」，試下撳下面啲材料掣"));
+  else toast(isIdLang()?"Bahan ini sudah dipilih.":"呢啲材料已經揀咗啦");
 }
 function pairMeal(){
   var results=analyze().filter(function(r){return r.missing.length<=1});
-  if(!results.length){toast("材料未夠配一餐，加多幾樣或者睇下差一樣嘅推介");return}
+  if(!results.length){toast(isIdLang()?"Bahan belum cukup untuk satu menu. Tambahkan bahan atau lihat hidangan yang kurang satu bahan.":"材料未夠配一餐，加多幾樣或者睇下差一樣嘅推介");return}
   function best(pred,exclude){
     var pool=results.filter(function(r){return exclude.indexOf(r.d.id)<0&&pred(r.d)});
     return pool[0]||null;
@@ -1954,8 +2189,11 @@ function pairMeal(){
     var r=results.filter(function(x){return x.d.id===id})[0];
     if(r)r.missing.forEach(function(k){if(missingAll.indexOf(k)<0)missingAll.push(k)});
   });
-  toast("配好一餐："+selected.map(function(id){return dish(id).zh}).join("、")
-    +(missingAll.length?("（仲要買："+labels(missingAll)+"）"):"（材料齊晒）"));
+  toast(isIdLang()
+    ?("Menu siap: "+selected.map(function(id){return dishName(dish(id))}).join(", ")
+      +(missingAll.length?(" (perlu beli: "+labels(missingAll)+")"):" (bahan lengkap)"))
+    :("配好一餐："+selected.map(function(id){return dish(id).zh}).join("、")
+      +(missingAll.length?("（仲要買："+labels(missingAll)+"）"):"（材料齊晒）")));
   switchView("pick");
 }
 
@@ -1965,10 +2203,197 @@ function pairMeal(){
 var DISH_IMG={};(window.DISH_IMG_PARTS||[]).forEach(function(part){Object.assign(DISH_IMG,part)});
 function dishImg(d){return DISH_IMG[d.id]||""}
 
-var servings=2, filter="all", query="", chosenNotes=[], sheetDish=null, sheetLang="zh";
-/* Helper menu only: Indonesian by default (sister's link), Chinese on tap.
-   In-memory only, so every fresh menu link starts in Indonesian again. */
-var helperLang="id";
+var servings=2, filter="all", query="", chosenNotes=[], sheetDish=null;
+/* Whole-site language: Chinese by default, remembered on this device.
+   A helper menu link always starts in Indonesian without overwriting
+   the stored preference; an explicit tap on any language switch saves. */
+var LANG_KEY="meal-picker-language-v1";
+function storedSiteLanguage(){
+  try{
+    var v=window.localStorage.getItem(LANG_KEY);
+    return (v==="id"||v==="zh")?v:"";
+  }catch(e){return ""}
+}
+function hasHelperLinkParam(){
+  try{return !!findMenuParams()}catch(e){return false}
+}
+var siteLang=hasHelperLinkParam()?"id":(storedSiteLanguage()||"zh");
+var helperLang=siteLang, sheetLang=siteLang;
+var waErrorKey="", pdfBusy=false;
+var STRINGS={
+ zh:{
+  title:"揀嘢食網站",brand:"揀餸",openMenu:"打開 Menu",home:"返去揀餸",closeMenu:"關閉 Menu",
+  drawerSubtitle:"所有功能喺呢度",features:"功能",pick:"揀餸",babyMenuAge:"BB餐單（3.5歲）",
+  pantry:"我有咩材料",randomMeal:"幫我配一餐",randomMeta:"肉＋菜＋湯",helperPage:"姐姐版（印尼文）",
+  waTitle:"姐姐 WhatsApp",waSaved:"已儲存：",waHint:"香港號碼唔使打 +852；印尼號碼打 +62 開頭。電話只會儲喺呢部裝置／瀏覽器，唔會傳去其他服務。",
+  waPhonePlaceholder:"姐姐電話：9123 4567",waPhoneChangePlaceholder:"輸入新號碼可以更改",waPhoneAria:"姐姐 WhatsApp 電話號碼",
+  save:"儲存",change:"更改",deletePhone:"刪除已儲存號碼",
+  servingsTitle:"人數",servingsHint:"成人菜式預設 2 人份，材料份量、買餸清單同餐單連結會跟住呢度計。BB餐固定 1 名小朋友份量，唔跟呢度變。",
+  searchTitle:"搜尋餸菜",searchPlaceholder:"搵餸：BB午餐、BB晚餐、泰式、雞、豆腐…",searchAria:"搜尋菜式",search:"搜尋",
+  searchHint:"打完撳「搜尋」，就會返去縮圖顯示結果。",catsTitle:"分類",densityTitle:"圖卡大小",
+  density2:"大圖 · 一行兩個",density3:"快睇 · 一行三個",
+  drawerNote:"<b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 12 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。",
+  back:"← 返去揀餸",pantryTitle:"屋企有咩材料？",
+  pantryIntro:"撳選或者打字加入屋企材料，即刻分析邊啲餸<strong>齊晒</strong>、邊啲<strong>差一樣</strong>。鹽、豉油、糖、油唔使揀；魚露、泡菜、韓式辣醬等泰韓材料都可以揀。",
+  ingPlaceholder:"打材料名：雞髀、魚露、泡菜、青檸、薯仔…",ingAria:"輸入屋企有嘅材料",addIngredient:"加入材料",
+  clearAll:"清除全部",pairWithHave:"用呢啲材料配一餐",analysisTitle:"分析結果",
+  matchAll:"全部推介",matchReady:"齊晒材料",matchAlmost:"差一樣就得",
+  filtersAria:"菜式分類",babyTitle:"BB餐單 · 3.5歲小朋友",
+  babyIntro:"每道係<strong>完整一餐、1 名小朋友份量</strong>：主食＋蛋白質＋蔬菜／生果。<strong>完全唔落調味料</strong>，只用天然新鮮食材。揀好照樣可以 WhatsApp 傳連結畀姐姐。",
+  babySegAria:"BB午餐定晚餐",babyLunch:"BB午餐",babyDinner:"BB晚餐",dishCount:"道",
+  clearFilter:"清除，睇全部",today:"今日推介",shuffle:"↻ 換一批",shuffleAria:"換一批今日推介",allDishes:"全部菜式",
+  noResult:"搵唔到呢道餸。撳上面「清除，睇全部」睇返全部菜式，或者開左邊 Menu 再搜尋過。",
+  menuEmpty:"未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「幫我配一餐」。",
+  noteTitle:"有咩要提姐姐？",customNotePlaceholder:"其他備註（中文寫就得，不過呢句唔會自動翻譯，姐姐嗰版會原句顯示）",
+  shopTitle:"買餸清單",shopSub:"跟餐單自動整理，相同材料會合埋一齊計；屋企已有嘅會自動扣減。",
+  copyShop:"複製買餸清單",copyHelper:"複製餐單連結俾姐姐",goHelper:"去姐姐版睇步驟 →",
+  footer:"份量係大約數，煮嗰陣可以邊試味邊微調。雞肉同豬肉要煮到全熟、冇粉紅色先好上碟。",
+  close:"關閉",pdfMake:"整 PDF 畀姐姐（圖加字）",pdfFloat:"PDF 圖加字",pdfOpen:"開啟／下載已整好嘅 PDF",
+  pdfBusy:"整緊 PDF…",waSend:"用 WhatsApp 傳畀姐姐",waSendNoPhone:"用 WhatsApp 傳畀姐姐（先入姐姐電話）",
+  waSendDrawer:"即刻 WhatsApp 傳畀姐姐",waHelper:"用 WhatsApp 傳餐單",waHelperNoPhone:"用 WhatsApp 傳餐單（先入姐姐電話）",
+  copyFail:"複製唔到，請長按文字自己複製",
+  phoneRequired:"請輸入姐姐嘅電話號碼。",phoneLetters:"電話號碼唔應該有英文字，請只打數字同區號。",
+  phoneHkFirst:"香港號碼第一個數字應該係 2 至 9，請檢查再打過。",
+  phoneTooShort:"號碼太短。香港號碼請打 8 位數字，例如 9123 4567。",
+  phoneLength9:"號碼長度唔啱。香港打 8 位數字；印尼或其他地區請加區號，例如 +62…。",
+  phoneHkLength:"香港號碼應該係 +852 加 8 位數字，請檢查再打過。",
+  phoneIdLength:"印尼號碼長度唔啱，請檢查 +62 後面嘅數字。",
+  phoneLength:"號碼長度唔啱，請用 +852、+62 呢種連區號格式再試。",
+  phoneSessionOnly:"今次用住先：呢個瀏覽器唔容許長期儲存，閂咗個網站之後可能要再入過號碼。"
+ },
+ id:{
+  title:"Pilih Hidangan",brand:"Pilih Menu",openMenu:"Buka Menu",home:"Kembali pilih hidangan",closeMenu:"Tutup Menu",
+  drawerSubtitle:"Semua fitur ada di sini",features:"Fitur",pick:"Pilih Hidangan",babyMenuAge:"Menu Anak (3,5 tahun)",
+  pantry:"Bahan yang Saya Punya",randomMeal:"Buatkan Satu Menu",randomMeta:"Daging + sayur + sup",helperPage:"Menu Masak",
+  waTitle:"WhatsApp Penerima Menu",waSaved:"Tersimpan: ",waHint:"Nomor Hong Kong tidak perlu +852. Nomor Indonesia mulai dengan +62. Nomor hanya disimpan di perangkat / browser ini dan tidak dikirim ke layanan lain.",
+  waPhonePlaceholder:"Nomor WhatsApp: 9123 4567",waPhoneChangePlaceholder:"Masukkan nomor baru untuk mengganti",waPhoneAria:"Nomor WhatsApp penerima menu",
+  save:"Simpan",change:"Ganti",deletePhone:"Hapus nomor tersimpan",
+  servingsTitle:"Jumlah Orang",servingsHint:"Hidangan dewasa awalnya untuk 2 orang. Jumlah bahan, daftar belanja, dan tautan menu mengikuti pilihan ini. Makanan anak tetap untuk 1 anak.",
+  searchTitle:"Cari Hidangan",searchPlaceholder:"Cari: makan siang anak, masakan Thailand, ayam, tahu…",searchAria:"Cari hidangan",search:"Cari",
+  searchHint:"Setelah mengetik, tekan \"Cari\" untuk melihat hasil dalam bentuk foto.",catsTitle:"Kategori",densityTitle:"Ukuran Kartu Foto",
+  density2:"Foto besar · 2 per baris",density3:"Cepat lihat · 3 per baris",
+  drawerNote:"<b>Menu Anak (3,5 tahun)</b><br>Makan siang anak dan makan malam anak, masing-masing 12 menu lengkap. Tiap hidangan untuk 1 anak, <b>tanpa bumbu sama sekali</b>, hanya bahan segar alami. Makanan anak tidak muncul di \"Semua / Rekomendasi Hari Ini\" untuk dewasa.<br><b>Masakan Cina / Thailand / Korea / Barat</b><br>Tekan kategori di atas atau di sini untuk melihat hidangannya. Masakan Thailand dan Korea dibuat sedikit pedas; cabai boleh tidak dipakai atau disajikan terpisah.<br><b>Bumbu sesedikit mungkin</b><br>Kecap ikan, kimchi, dan saus cabai Korea dipakai sedikit. Jangan tambah garam lagi. Cicipi sup sebelum menambah bumbu.<br><b>Oven kukus</b>: tekan \"Oven Kukus\". Tiap hidangan mencantumkan mode kukus atau panggang, suhu, waktu, perlu air atau tidak, dan rak yang dipakai.",
+  back:"← Kembali pilih hidangan",pantryTitle:"Bahan apa yang ada di rumah?",
+  pantryIntro:"Pilih atau ketik bahan yang ada di rumah untuk melihat hidangan yang <strong>bahannya lengkap</strong> dan yang <strong>kurang satu bahan</strong>. Garam, kecap asin, gula, dan minyak tidak perlu dipilih. Kecap ikan, kimchi, saus cabai Korea, dan bumbu Thailand/Korea lain boleh dipilih.",
+  ingPlaceholder:"Ketik bahan: paha ayam, kecap ikan, kimchi, jeruk nipis, kentang…",ingAria:"Masukkan bahan yang ada di rumah",addIngredient:"Tambah Bahan",
+  clearAll:"Hapus Semua",pairWithHave:"Buat Menu dari Bahan Ini",analysisTitle:"Hasil Analisis",
+  matchAll:"Semua rekomendasi",matchReady:"Bahan lengkap",matchAlmost:"Kurang satu bahan",
+  filtersAria:"Kategori hidangan",babyTitle:"Menu Anak · Usia 3,5 Tahun",
+  babyIntro:"Tiap hidangan adalah <strong>makanan lengkap untuk 1 anak</strong>: makanan pokok + protein + sayur / buah. <strong>Tanpa bumbu sama sekali</strong>, hanya bahan segar alami. Setelah dipilih, tautan menu tetap bisa dikirim lewat WhatsApp.",
+  babySegAria:"Makan siang atau makan malam anak",babyLunch:"Makan Siang Anak",babyDinner:"Makan Malam Anak",dishCount:"hidangan",
+  clearFilter:"Hapus, lihat semua",today:"Rekomendasi Hari Ini",shuffle:"↻ Ganti",shuffleAria:"Ganti rekomendasi hari ini",allDishes:"Semua Hidangan",
+  noResult:"Hidangan tidak ditemukan. Tekan \"Hapus, lihat semua\" di atas untuk melihat semua hidangan, atau buka Menu di kiri dan cari lagi.",
+  menuEmpty:"Belum ada hidangan dipilih. Tekan \"Kembali pilih hidangan\" di atas, lalu tekan \"+\" di kanan atas foto. Atau buka Menu di kiri dan tekan \"Buatkan Satu Menu\".",
+  noteTitle:"Catatan untuk yang memasak?",customNotePlaceholder:"Catatan lain (ditulis apa adanya dan tidak diterjemahkan otomatis)",
+  shopTitle:"Daftar Belanja",shopSub:"Disusun otomatis dari menu. Bahan yang sama digabungkan, dan bahan yang sudah ada di rumah dikurangi.",
+  copyShop:"Salin Daftar Belanja",copyHelper:"Salin Tautan Menu",goHelper:"Lihat Langkah Memasak →",
+  footer:"Jumlah bahan adalah perkiraan. Cicipi dan sesuaikan saat memasak. Ayam dan babi harus matang sepenuhnya, tidak ada warna pink, sebelum disajikan.",
+  close:"Tutup",pdfMake:"Buat PDF (foto + teks)",pdfFloat:"PDF foto+teks",pdfOpen:"Buka / unduh PDF yang sudah dibuat",
+  pdfBusy:"Membuat PDF…",waSend:"Kirim menu lewat WhatsApp",waSendNoPhone:"Kirim menu lewat WhatsApp (isi nomor dulu)",
+  waSendDrawer:"Kirim sekarang lewat WhatsApp",waHelper:"Kirim menu lewat WhatsApp",waHelperNoPhone:"Kirim menu lewat WhatsApp (isi nomor dulu)",
+  copyFail:"Tidak bisa menyalin. Tekan lama teks untuk menyalin sendiri.",
+  phoneRequired:"Masukkan nomor WhatsApp.",phoneLetters:"Nomor telepon tidak boleh mengandung huruf. Ketik hanya angka dan kode negara.",
+  phoneHkFirst:"Angka pertama nomor Hong Kong harus 2 sampai 9. Periksa dan ketik lagi.",
+  phoneTooShort:"Nomor terlalu pendek. Nomor Hong Kong harus 8 angka, misalnya 9123 4567.",
+  phoneLength9:"Panjang nomor tidak tepat. Hong Kong 8 angka. Indonesia atau negara lain tambahkan kode negara, misalnya +62….",
+  phoneHkLength:"Nomor Hong Kong harus +852 ditambah 8 angka. Periksa dan ketik lagi.",
+  phoneIdLength:"Panjang nomor Indonesia tidak tepat. Periksa angka setelah +62.",
+  phoneLength:"Panjang nomor tidak tepat. Gunakan format kode negara seperti +852 atau +62.",
+  phoneSessionOnly:"Untuk kali ini saja: browser ini tidak mengizinkan penyimpanan jangka panjang, jadi nomor mungkin perlu dimasukkan lagi setelah situs ditutup."
+ }
+};
+function t(key){return (STRINGS[siteLang]&&STRINGS[siteLang][key])||STRINGS.zh[key]||key}
+function setText(sel,key){var el=$(sel);if(el)el.textContent=t(key)}
+function setHtml(sel,key){var el=$(sel);if(el)el.innerHTML=t(key)}
+function renderChrome(){
+  document.documentElement.lang=siteLang==="id"?"id":"zh-Hant";
+  document.title=t("title");
+  document.body.classList.toggle("lang-id",siteLang==="id");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-site-lang]"),function(b){
+    b.setAttribute("aria-pressed",String(b.getAttribute("data-site-lang")===siteLang));
+  });
+  var menuBtn=$("#menuBtn");
+  menuBtn.innerHTML="☰ Menu"; menuBtn.setAttribute("aria-label",t("openMenu"));
+  $("#homeBtn").setAttribute("aria-label",t("home"));
+  setText("#brandName","brand");
+  $("#drawer").setAttribute("aria-label","Menu");
+  $("#drawerClose").setAttribute("aria-label",t("closeMenu"));
+  setText("#drawerSubtitle","drawerSubtitle"); setText("#drawerFeaturesTitle","features");
+  setText("#drawerPickLabel","pick"); setText("#drawerBabyLabel","babyMenuAge");
+  setText("#drawerPantryLabel","pantry"); setText("#drawerRandomLabel","randomMeal");
+  setText("#drawerRandomMeta","randomMeta"); setText("#drawerHelperLabel","helperPage");
+  setText("#waTitle","waTitle"); setText("#waSavedLabel","waSaved"); setText("#waHint","waHint");
+  $("#waPhoneInput").setAttribute("aria-label",t("waPhoneAria"));
+  setText("#waDeleteBtn","deletePhone");
+  setText("#servingsTitle","servingsTitle"); setText("#servingsHint","servingsHint");
+  $("#servingsSeg").setAttribute("aria-label",t("servingsTitle"));
+  Array.prototype.forEach.call(document.querySelectorAll("#servingsSeg button"),function(b){
+    var n=b.getAttribute("data-servings");
+    b.textContent=siteLang==="id"?(n+" orang"):(n==="2"?"2 人份":n+" 人");
+  });
+  setText("#searchTitle","searchTitle"); setText("#searchHint","searchHint");
+  $("#search").placeholder=t("searchPlaceholder");
+  $("#search").setAttribute("aria-label",t("searchAria"));
+  setText("#searchBtn","search"); setText("#catsTitle","catsTitle");
+  setText("#densityTitle","densityTitle");
+  document.querySelector("[data-density='2']").textContent=t("density2");
+  document.querySelector("[data-density='3']").textContent=t("density3");
+  document.querySelector("[data-density='2']").parentNode.setAttribute("aria-label",t("densityTitle"));
+  setHtml("#drawerNote","drawerNote");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"),function(b){
+    if(b.id!=="helperBackBtn")b.textContent=t("back");
+  });
+  setText("#pantryTitle","pantryTitle"); setHtml("#pantryIntro","pantryIntro");
+  $("#ingInput").placeholder=t("ingPlaceholder");
+  $("#ingInput").setAttribute("aria-label",t("ingAria"));
+  setText("#ingAddBtn","addIngredient"); setText("#clearHave","clearAll");
+  setText("#pairBtn","pairWithHave"); setText("#analysisTitle","analysisTitle");
+  Array.prototype.forEach.call(document.querySelectorAll("#matchSeg button"),function(b){
+    var k=b.getAttribute("data-match");
+    b.textContent=t(k==="ready"?"matchReady":k==="almost"?"matchAlmost":"matchAll");
+  });
+  $("#topFilters").setAttribute("aria-label",t("filtersAria"));
+  setText("#babyTitle","babyTitle"); setHtml("#babyIntro","babyIntro");
+  document.querySelector(".baby-seg").setAttribute("aria-label",t("babySegAria"));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-baby-meal]"),function(b){
+    var lunch=b.getAttribute("data-baby-meal")==="lunch";
+    b.innerHTML=escHtml(t(lunch?"babyLunch":"babyDinner"))+"<small>12 "+escHtml(t("dishCount"))+"</small>";
+  });
+  setText("#clearFilter","clearFilter"); setText("#todayTitle","today");
+  $("#shuffleToday").textContent=t("shuffle");
+  $("#shuffleToday").setAttribute("aria-label",t("shuffleAria"));
+  setText("#allTitle","allDishes"); setText("#noResult","noResult");
+  setText("#menuEmpty","menuEmpty"); setText("#menuNoteTitle","noteTitle");
+  $("#customNote").placeholder=t("customNotePlaceholder");
+  setText("#shopTitle","shopTitle"); setText("#shopSub","shopSub");
+  setText("#copyShop","copyShop"); setText("#copyHelper","copyHelper"); setText("#goHelperBtn","goHelper");
+  setText("#siteFooter","footer"); $("#sheetClose").setAttribute("aria-label",t("close"));
+  Array.prototype.forEach.call(document.querySelectorAll(".pdf-open"),function(a){a.textContent=t("pdfOpen")});
+  $("#floatPdfBtn").setAttribute("aria-label",t("pdfMake"));
+  $("#floatBar").setAttribute("aria-label",t("waSend"));
+  if(typeof renderWaSetting==="function")renderWaSetting();
+  if(waErrorKey)waShowError(waErrorKey);
+  if(typeof setPdfBusy==="function")setPdfBusy(pdfBusy);
+}
+function setSiteLanguage(lang,persist){
+  if(lang!=="id"&&lang!=="zh")return;
+  var y=window.scrollY||0;
+  var sheet=document.querySelector(".sheet"), sheetY=sheet?sheet.scrollTop:0;
+  var drawer=$("#drawer"), drawerY=drawer?drawer.scrollTop:0;
+  siteLang=helperLang=sheetLang=lang;
+  if(persist!==false){
+    try{window.localStorage.setItem(LANG_KEY,lang)}catch(e){}
+  }
+  var toastEl=$("#toast"); if(toastEl)toastEl.classList.remove("show");
+  renderAll();
+  if(sheetDish&&$("#overlay").classList.contains("open"))renderSheet();
+  if(sheet)sheet.scrollTop=sheetY;
+  if(drawer)drawer.scrollTop=drawerY;
+  window.scrollTo(0,y);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-site-lang]"),function(b){
+  b.onclick=function(){setSiteLanguage(b.getAttribute("data-site-lang"),true)};
+});
 
 function $(s){return document.querySelector(s)}
 function dish(id){return ALL_DISHES.filter(function(d){return d.id===id})[0]}
@@ -2005,7 +2430,7 @@ function copyText(text,msg){
   function fallback(){
     var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
     document.body.appendChild(ta); ta.select();
-    try{document.execCommand("copy");done()}catch(e){toast("複製唔到，請長按文字自己複製")}
+    try{document.execCommand("copy");done()}catch(e){toast(t("copyFail"))}
     document.body.removeChild(ta);
   }
 }
@@ -2049,12 +2474,12 @@ function setFilter(f){
   renderFilters(); renderGrid();
 }
 function renderFilters(){
-  $("#pickCount").textContent=DISHES.length+" 道";
-  var bc=$("#babyCount"); if(bc)bc.textContent=BABY_DISHES.length+" 道";
+  $("#pickCount").textContent=DISHES.length+" "+t("dishCount");
+  var bc=$("#babyCount"); if(bc)bc.textContent=BABY_DISHES.length+" "+t("dishCount");
   var bar=$("#topFilters"), prevScroll=bar.scrollLeft;
   bar.innerHTML=FILTERS.map(function(f){
     var pressed=f[0]==="baby"?isBabyFilter():(filter===f[0]);
-    return '<button class="chip'+(f[0]==="baby"?" baby-chip":"")+'" data-top-filter="'+f[0]+'" aria-pressed="'+(pressed&&!query)+'">'+f[1]+'</button>';
+    return '<button class="chip'+(f[0]==="baby"?" baby-chip":"")+'" data-top-filter="'+f[0]+'" aria-pressed="'+(pressed&&!query)+'">'+escHtml(filterLabel(f))+'</button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-top-filter]"),function(b){
     b.onclick=function(){
@@ -2072,8 +2497,8 @@ function renderFilters(){
   FILTERS.forEach(function(f){
     drawerList.push(f);
     if(f[0]==="baby"){
-      drawerList.push(["baby-lunch","BB午餐"]);
-      drawerList.push(["baby-dinner","BB晚餐"]);
+      drawerList.push(["baby-lunch",t("babyLunch")]);
+      drawerList.push(["baby-dinner",t("babyDinner")]);
     }
   });
   $("#drawerCats").innerHTML=drawerList.map(function(f){
@@ -2084,7 +2509,7 @@ function renderFilters(){
       n=BABY_DISHES.filter(function(d){return d.cats.indexOf(f[0])>=0}).length;
     else n=DISHES.filter(function(d){return d.cats.indexOf(f[0])>=0}).length;
     var sub=(f[0]==="baby-lunch"||f[0]==="baby-dinner")?' class="baby-sub"':"";
-    return '<button'+sub+' data-drawer-filter="'+f[0]+'" aria-pressed="'+(filter===f[0]&&!query)+'"><span>'+f[1]+'</span><span class="n">'+n+' 道</span></button>';
+    return '<button'+sub+' data-drawer-filter="'+f[0]+'" aria-pressed="'+(filter===f[0]&&!query)+'"><span>'+escHtml(f.length>2?filterLabel(f):f[1])+'</span><span class="n">'+n+' '+escHtml(t("dishCount"))+'</span></button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-drawer-filter]"),function(b){
     b.onclick=function(){
@@ -2110,21 +2535,35 @@ function renderGrid(){
   var list=source.filter(function(d){
     if(!query&&!babyMode&&filter!=="all"&&d.cats.indexOf(filter)<0) return false;
     if(query){
-      var catWords=FILTERS.filter(function(f){return d.cats.indexOf(f[0])>=0}).map(function(f){return f[1]}).join("");
-      var babyWords=isBabyDish(d)?("BB餐單"+babyMealLabel(d)+"小朋友冇調味無調味天然食材"):"";
-      var hay=d.zh+d.idn+d.desc+cuisineLabel(d)+catWords+babyWords+(d.ovenZh||"")+(d.ovenId||"")
-        +d.ing.map(function(g){return g[0]+g[1]}).join("");
-      if(hay.toLowerCase().indexOf(query.toLowerCase())<0) return false;
+      var catWords=FILTERS.filter(function(f){return d.cats.indexOf(f[0])>=0})
+        .map(function(f){return f[1]+" "+f[2]}).join(" ");
+      var babyWords=isBabyDish(d)
+        ?("BB餐單 BB午餐 BB晚餐 小朋友 冇調味 無調味 天然食材 menu anak makan siang anak makan malam anak tanpa bumbu bahan segar alami "+babyMealLabel(d,"zh")+" "+babyMealLabel(d,"id"))
+        :"";
+      var hay=[d.zh,d.idn,d.desc,dishDesc(d,"id"),cuisineLabel(d,"zh"),cuisineLabel(d,"id"),
+        catWords,babyWords,d.ovenZh||"",d.ovenId||"",d.level,levelLabel(d,"id"),
+        d.season,seasonLabel(d,"id"),
+        d.ing.map(function(g){return g[0]+" "+g[1]}).join(" ")].join(" ").toLowerCase();
+      var terms=query.toLowerCase().split(/\s+/).filter(function(x){return x});
+      if(!terms.every(function(term){
+        if(!/^[a-z0-9-]+$/.test(term))return hay.indexOf(term)>=0;
+        var esc=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+        return new RegExp("(^|[^a-z0-9])"+esc+"([^a-z0-9]|$)").test(hay);
+      })) return false;
     }
     return true;
   });
   $("#babyHead").hidden=!babyMode;
   var bar=$("#activeBar");
-  if(query){ bar.hidden=false; $("#activeText").textContent="搜尋「"+query+"」· "+list.length+" 道"; }
+  if(query){ bar.hidden=false; $("#activeText").textContent=isIdLang()
+    ?("Pencarian \""+query+"\" · "+list.length+" "+t("dishCount"))
+    :("搜尋「"+query+"」· "+list.length+" 道"); }
   else if(babyMode){ bar.hidden=true; }
   else if(filter!=="all"){
-    var catLabel=FILTERS.filter(function(f){return f[0]===filter})[0][1];
-    bar.hidden=false; $("#activeText").textContent="分類："+catLabel+" · "+list.length+" 道";
+    var catLabel=filterLabel(FILTERS.filter(function(f){return f[0]===filter})[0]);
+    bar.hidden=false; $("#activeText").textContent=isIdLang()
+      ?("Kategori: "+catLabel+" · "+list.length+" "+t("dishCount"))
+      :("分類："+catLabel+" · "+list.length+" 道");
   }
   else bar.hidden=true;
   /* 今日推介只喺成人「全部」出現；BB餐唔入今日推介 */
@@ -2146,17 +2585,20 @@ $("#shuffleToday").onclick=function(){
     if(todayIds.slice().sort().join(",")!==prev) break;
   }
   renderGrid();
-  toast("換咗一批今日推介");
+  toast(isIdLang()?"Rekomendasi hari ini sudah diganti.":"換咗一批今日推介");
 };
 function toggleDish(id){
-  var i=selected.indexOf(id);
-  if(i>=0){selected.splice(i,1);toast("已拎走「"+dish(id).zh+"」")}
-  else{
+  var i=selected.indexOf(id), d=dish(id);
+  if(i>=0){
+    selected.splice(i,1);
+    toast(isIdLang()?("Dihapus: "+dishName(d)):("已拎走「"+d.zh+"」"));
+  }else{
     selected.push(id);
-    var d=dish(id);
-    toast(isBabyDish(d)
-      ?"已加入"+babyMealLabel(d)+"「"+d.zh+"」，共 "+selected.length+" 道"
-      :"已加入「"+d.zh+"」，共 "+selected.length+" 道");
+    toast(isIdLang()
+      ?("Ditambahkan"+(isBabyDish(d)?" ("+babyMealLabel(d)+")":"")+": "+dishName(d)+". Total "+selected.length+" hidangan.")
+      :(isBabyDish(d)
+        ?"已加入"+babyMealLabel(d)+"「"+d.zh+"」，共 "+selected.length+" 道"
+        :"已加入「"+d.zh+"」，共 "+selected.length+" 道"));
   }
   renderAll();
 }
@@ -2177,52 +2619,64 @@ function randomMeal(){
   }
   var a=pick("meat",[]), b=pick("veg",[a.id]), c=pick(Math.random()<0.5?"soup":"main",[a.id,b.id]);
   selected=[a.id,b.id,c.id];
-  renderAll(); toast("幫你揀咗："+a.zh+"、"+b.zh+"、"+c.zh);
+  renderAll(); toast(isIdLang()
+    ?("Menu dipilih: "+dishName(a)+", "+dishName(b)+", "+dishName(c))
+    :("幫你揀咗："+a.zh+"、"+b.zh+"、"+c.zh));
   switchView("pick");
 }
 
 /* ---------- sheet ---------- */
 function openSheet(id){
-  sheetDish=dish(id); sheetLang="zh"; renderSheet();
+  sheetDish=dish(id); sheetLang=siteLang; renderSheet();
   $("#overlay").classList.add("open");
 }
 function renderSheet(){
   var d=sheetDish; if(!d) return;
-  $("#sheetImg").src=dishImg(d); $("#sheetImg").alt=d.zh;
-  $("#sheetTitle").textContent=d.zh;
-  $("#sheetIdName").textContent=d.idn;
-  $("#sheetDesc").textContent=d.desc;
+  var id=isIdLang();
+  $("#sheetImg").src=dishImg(d); $("#sheetImg").alt=dishName(d);
+  $("#sheetTitle").textContent=dishName(d);
+  $("#sheetIdName").textContent=id?"":d.idn;
+  $("#sheetIdName").hidden=id;
+  $("#sheetDesc").textContent=dishDesc(d);
   var metaHTML=isBabyDish(d)
-    ?"<span>"+babyMealLabel(d)+"</span><span>1 名小朋友份量</span><span>約 "+d.time+" 分鐘</span><span class='season'>完全唔落調味料</span>"
-    :"<span>"+cuisineLabel(d)+"</span><span>約 "+d.time+" 分鐘</span><span>"+d.level+"</span><span class='season'>調味："+d.season+"</span>";
-  if(d.ovenZh) metaHTML+="<span class='oven'>"+(sheetLang==="zh"?d.ovenZh:d.ovenId)+"</span>";
+    ?(id
+      ?"<span>"+escHtml(babyMealLabel(d))+"</span><span>Untuk 1 anak</span><span>Sekitar "+d.time+" menit</span><span class='season'>Tanpa bumbu sama sekali</span>"
+      :"<span>"+babyMealLabel(d)+"</span><span>1 名小朋友份量</span><span>約 "+d.time+" 分鐘</span><span class='season'>完全唔落調味料</span>")
+    :(id
+      ?"<span>"+escHtml(cuisineLabel(d))+"</span><span>Sekitar "+d.time+" menit</span><span>"+escHtml(levelLabel(d))+"</span><span class='season'>Bumbu sedikit: "+escHtml(seasonLabel(d))+"</span>"
+      :"<span>"+cuisineLabel(d)+"</span><span>約 "+d.time+" 分鐘</span><span>"+d.level+"</span><span class='season'>調味："+d.season+"</span>");
+  if(d.ovenZh) metaHTML+="<span class='oven'>"+escHtml(id?d.ovenId:d.ovenZh)+"</span>";
   if(have.length){
     var miss=dishNeeds(d).need.filter(function(k){return have.indexOf(k)<0});
-    metaHTML+=miss.length?("<span>用屋企材料仲差："+labels(miss)+"</span>"):"<span>✓ 屋企材料齊晒</span>";
+    metaHTML+=miss.length
+      ?"<span>"+escHtml(id?("Bahan di rumah masih kurang: "+labels(miss)):("用屋企材料仲差："+labels(miss)))+"</span>"
+      :"<span>"+(id?"✓ Bahan di rumah lengkap":"✓ 屋企材料齊晒")+"</span>";
   }
   $("#sheetMeta").innerHTML=metaHTML;
   Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"),function(b){
     b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===sheetLang));
   });
   $("#ingTitle").textContent=isBabyDish(d)
-    ?(sheetLang==="zh"?"材料（BB餐 · 1 人份）":"Bahan (makanan anak · 1 anak)")
-    :(sheetLang==="zh"?("材料（"+servings+" 人份）"):("Bahan ("+servings+" orang)"));
-  $("#stepTitle").textContent=sheetLang==="zh"?"做法":"Cara memasak";
+    ?(id?"Bahan (makanan anak · 1 anak)":"材料（BB餐 · 1 人份）")
+    :(id?("Bahan ("+servings+" orang)"):("材料（"+servings+" 人份）"));
+  $("#stepTitle").textContent=id?"Cara memasak":"做法";
   $("#sheetIng").innerHTML=d.ing.map(function(g){
-    var name=sheetLang==="zh"?g[0]:g[1], unit=sheetLang==="zh"?g[3]:g[4];
-    return "<li><span>"+name+"</span><span>"+fmtDishQty(d,g[2],unit)+" "+unit+"</span></li>";
+    var name=id?g[1]:g[0], unit=id?g[4]:g[3];
+    return "<li><span>"+escHtml(name)+"</span><span>"+fmtDishQty(d,g[2],unit)+" "+escHtml(unit)+"</span></li>";
   }).join("");
-  var steps=sheetLang==="zh"?d.stepsZh:d.stepsId;
-  $("#sheetSteps").innerHTML=steps.map(function(s){return "<li><span>"+s+"</span></li>"}).join("");
+  var steps=id?d.stepsId:d.stepsZh;
+  $("#sheetSteps").innerHTML=steps.map(function(s){return "<li><span>"+escHtml(s)+"</span></li>"}).join("");
   var added=selected.indexOf(d.id)>=0;
   var btn=$("#sheetAdd");
-  btn.textContent=added?"✓ 已揀（撳一下拎走）":(isBabyDish(d)?"揀呢道BB餐":"揀呢道餸");
+  btn.textContent=id
+    ?(added?"✓ Terpilih (tekan untuk menghapus)":(isBabyDish(d)?"Pilih makanan anak ini":"Pilih hidangan ini"))
+    :(added?"✓ 已揀（撳一下拎走）":(isBabyDish(d)?"揀呢道BB餐":"揀呢道餸"));
   btn.className="btn "+(added?"btn-ghost":"btn-add");
   btn.style.width="100%"; btn.style.marginTop="20px";
   btn.onclick=function(){toggleDish(d.id);renderSheet()};
 }
 Array.prototype.forEach.call(document.querySelectorAll("#langSeg button"),function(b){
-  b.onclick=function(){sheetLang=b.getAttribute("data-lang");renderSheet()};
+  b.onclick=function(){setSiteLanguage(b.getAttribute("data-lang"),true)};
 });
 $("#sheetClose").onclick=function(){$("#overlay").classList.remove("open")};
 $("#overlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
@@ -2230,6 +2684,11 @@ $("#overlay").addEventListener("click",function(e){if(e.target===this)this.class
 /* ---------- menu view ---------- */
 function menuTitleText(){
   var kind=babyMealKind(), adult=selectedAdult().length;
+  if(isIdLang()){
+    if(babyOnly())return kind==="lunch"?"Menu Makan Siang Anak":kind==="dinner"?"Menu Makan Malam Anak":"Menu Anak (Siang + Malam)";
+    if(kind&&adult)return "Menu (Dewasa + Anak)";
+    return "Menu Malam Ini";
+  }
   if(babyOnly()) return kind==="lunch"?"BB午餐餐單":kind==="dinner"?"BB晚餐餐單":"BB餐單（午餐＋晚餐）";
   if(kind&&adult) return "餐單（成人＋BB）";
   return "今晚餐單";
@@ -2237,23 +2696,38 @@ function menuTitleText(){
 function renderMenu(){
   var list=$("#menuList");
   $("#menuTitle").textContent=menuTitleText();
-  $("#menuDesc").textContent=babyOnly()
-    ?"每道係 1 名 3.5 歲小朋友份量，完全唔落調味料。揀完可以直接 WhatsApp 傳連結畀姐姐，唔使入嚟確認。"
-    :(selectedBaby().length
-      ?"成人菜式跟左邊 Menu 嘅人數計；BB餐固定 1 名小朋友份量，完全唔落調味料。"
-      :"預設 2 人份（人數喺左邊 Menu 改）。呢版係可選嘅，揀完餸可以直接 WhatsApp，唔使入嚟確認。");
+  $("#menuDesc").textContent=isIdLang()
+    ?(babyOnly()
+      ?"Tiap hidangan untuk 1 anak usia 3,5 tahun, tanpa bumbu sama sekali. Setelah dipilih, tautan menu bisa langsung dikirim lewat WhatsApp."
+      :(selectedBaby().length
+        ?"Hidangan dewasa mengikuti jumlah orang di Menu kiri. Makanan anak tetap untuk 1 anak, tanpa bumbu sama sekali."
+        :"Awalnya untuk 2 orang (jumlah orang bisa diubah di Menu kiri). Halaman ini opsional; setelah memilih hidangan, tautan bisa langsung dikirim lewat WhatsApp."))
+    :(babyOnly()
+      ?"每道係 1 名 3.5 歲小朋友份量，完全唔落調味料。揀完可以直接 WhatsApp 傳連結畀姐姐，唔使入嚟確認。"
+      :(selectedBaby().length
+        ?"成人菜式跟左邊 Menu 嘅人數計；BB餐固定 1 名小朋友份量，完全唔落調味料。"
+        :"預設 2 人份（人數喺左邊 Menu 改）。呢版係可選嘅，揀完餸可以直接 WhatsApp，唔使入嚟確認。"));
   $("#noteChips").style.display=babyOnly()?"none":"";
-  $("#noteSub").textContent=babyOnly()
-    ?"BB餐已經標明完全唔落調味料。有其他要提姐姐嘅，寫喺下面就得。"
-    :"撳一撳就得，會自動譯做印尼文俾佢睇。";
+  $("#noteSub").textContent=isIdLang()
+    ?(babyOnly()
+      ?"Makanan anak sudah ditandai tanpa bumbu sama sekali. Catatan lain bisa ditulis di bawah."
+      :"Tekan pilihan catatan. Catatan akan ditampilkan dalam Bahasa Indonesia untuk yang memasak.")
+    :(babyOnly()
+      ?"BB餐已經標明完全唔落調味料。有其他要提姐姐嘅，寫喺下面就得。"
+      :"撳一撳就得，會自動譯做印尼文俾佢睇。");
   $("#menuEmpty").hidden=selected.length>0;
   list.innerHTML=selected.map(function(id){
-    var d=dish(id);
-    return '<div class="menu-item"><img src="'+dishImg(d)+'" alt="'+d.zh+'">'
-      +'<div class="grow"><b>'+d.zh+'</b><small>'+(isBabyDish(d)
+    var d=dish(id), name=dishName(d);
+    var small=isIdLang()
+      ?(isBabyDish(d)
+        ?babyMealLabel(d)+' · 1 anak · tanpa bumbu · sekitar '+d.time+' menit'
+        :cuisineLabel(d)+' · sekitar '+d.time+' menit · bumbu sedikit: '+seasonLabel(d))
+      :(isBabyDish(d)
         ?babyMealLabel(d)+' · 1人份 · 完全冇調味 · '+d.idn+' · 約 '+d.time+' 分鐘'
-        :cuisineLabel(d)+' · '+d.idn+' · 約 '+d.time+' 分鐘 · 調味：'+d.season)+'</small></div>'
-      +'<button class="remove" data-remove="'+d.id+'">拎走</button></div>';
+        :cuisineLabel(d)+' · '+d.idn+' · 約 '+d.time+' 分鐘 · 調味：'+d.season);
+    return '<div class="menu-item"><img src="'+dishImg(d)+'" alt="'+escHtml(name)+'">'
+      +'<div class="grow"><b>'+escHtml(name)+'</b><small>'+escHtml(small)+'</small></div>'
+      +'<button class="remove" data-remove="'+d.id+'">'+(isIdLang()?"Hapus":"拎走")+'</button></div>';
   }).join("");
   Array.prototype.forEach.call(list.querySelectorAll("[data-remove]"),function(b){
     b.onclick=function(){toggleDish(b.getAttribute("data-remove"))};
@@ -2264,7 +2738,7 @@ function renderMenu(){
     var d=dish(id);
     d.ing.forEach(function(g){
       if(g[0]==="水"||g[0]==="暖水")return;
-      if(g[5]){basics[g[0]]=1;return}
+      if(g[5]){basics[g[0]]={zh:g[0],idn:g[1]};return}
       var key=g[0]+"|"+g[3];
       if(!merged[key]){merged[key]={zh:g[0],idn:g[1],qty:0,unit:g[3],unitId:g[4]};order.push(key)}
       merged[key].qty+=parseFloat(fmtDishQty(d,g[2],g[3]));
@@ -2274,16 +2748,32 @@ function renderMenu(){
   var haveKeys=order.filter(function(k){var key=ingredientKey(merged[k].zh);return key&&have.indexOf(key)>=0});
   $("#shopList").innerHTML=buyKeys.length?buyKeys.map(function(k){
     var m=merged[k];
-    return "<li>"+m.zh+" — "+fmtMergedQty(m.qty)+" "+m.unit+"</li>";
-  }).join(""):(order.length?'<li style="list-style:none;margin-left:-20px;color:var(--muted)">材料屋企全部都有，唔使買餸。</li>':'<li style="list-style:none;margin-left:-20px;color:var(--muted)">揀咗餸之後，呢度會自動出清單。</li>');
-  $("#haveList").textContent=haveKeys.length?("屋企已有（唔使買）："+haveKeys.map(function(k){return merged[k].zh}).join("、")+"。"):"";
-  var basicNames=Object.keys(basics);
-  $("#basicNote").textContent=babyOnly()
-    ?"BB餐完全唔落調味料，買餸清單唔會自動加任何調味料。"
-    :(basicNames.length
-      ?("屋企基本調味（唔使買，check 下夠唔夠）："+basicNames.join("、")+"。"
-        +(selectedBaby().length?" BB餐嗰份完全唔落調味料。":""))
-      :(selectedBaby().length?"BB餐完全唔落調味料。":""));
+    return "<li>"+escHtml(isIdLang()?m.idn:m.zh)+" — "+fmtMergedQty(m.qty)+" "
+      +escHtml(isIdLang()?m.unitId:m.unit)+"</li>";
+  }).join(""):(order.length
+    ?'<li style="list-style:none;margin-left:-20px;color:var(--muted)">'
+      +(isIdLang()?"Semua bahan sudah ada di rumah, tidak perlu belanja.":"材料屋企全部都有，唔使買餸。")+'</li>'
+    :'<li style="list-style:none;margin-left:-20px;color:var(--muted)">'
+      +(isIdLang()?"Setelah hidangan dipilih, daftar belanja akan muncul otomatis di sini.":"揀咗餸之後，呢度會自動出清單。")+'</li>');
+  $("#haveList").textContent=haveKeys.length
+    ?(isIdLang()
+      ?("Sudah ada di rumah (tidak perlu beli): "+haveKeys.map(function(k){return merged[k].idn}).join(", ")+".")
+      :("屋企已有（唔使買）："+haveKeys.map(function(k){return merged[k].zh}).join("、")+"。"))
+    :"";
+  var basicNames=Object.keys(basics).map(function(k){return isIdLang()?basics[k].idn:basics[k].zh});
+  $("#basicNote").textContent=isIdLang()
+    ?(babyOnly()
+      ?"Makanan anak tanpa bumbu sama sekali. Daftar belanja tidak menambahkan bumbu apa pun."
+      :(basicNames.length
+        ?("Bumbu dasar di rumah (tidak perlu beli, periksa apakah cukup): "+basicNames.join(", ")+"."
+          +(selectedBaby().length?" Bagian makanan anak tanpa bumbu sama sekali.":""))
+        :(selectedBaby().length?"Makanan anak tanpa bumbu sama sekali.":"")))
+    :(babyOnly()
+      ?"BB餐完全唔落調味料，買餸清單唔會自動加任何調味料。"
+      :(basicNames.length
+        ?("屋企基本調味（唔使買，check 下夠唔夠）："+basicNames.join("、")+"。"
+          +(selectedBaby().length?" BB餐嗰份完全唔落調味料。":""))
+        :(selectedBaby().length?"BB餐完全唔落調味料。":"")));
 }
 Array.prototype.forEach.call(document.querySelectorAll("#servingsSeg button"),function(b){
   b.onclick=function(){
@@ -2296,7 +2786,7 @@ Array.prototype.forEach.call(document.querySelectorAll("#servingsSeg button"),fu
 });
 function renderNotes(){
   $("#noteChips").innerHTML=NOTES.map(function(n,i){
-    return '<button data-note="'+i+'" aria-pressed="'+(chosenNotes.indexOf(i)>=0)+'">'+n[0]+'</button>';
+    return '<button data-note="'+i+'" aria-pressed="'+(chosenNotes.indexOf(i)>=0)+'">'+escHtml(isIdLang()?n[2]:n[0])+'</button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-note]"),function(b){
     b.onclick=function(){
@@ -2493,28 +2983,45 @@ function shortMenuText(){
   return title+"\n"+menuLink();
 }
 $("#copyHelper").onclick=function(){
-  if(!selected.length){toast("未揀餸呀，先揀幾道先");return}
-  copyText(shortMenuText(),"已複製餐單連結，貼去 WhatsApp 傳俾姐姐就得");
+  if(!selected.length){toast(isIdLang()?"Belum ada hidangan dipilih. Pilih beberapa hidangan dulu.":"未揀餸呀，先揀幾道先");return}
+  copyText(shortMenuText(),isIdLang()?"Tautan menu sudah disalin. Tempel di WhatsApp untuk mengirim.":"已複製餐單連結，貼去 WhatsApp 傳俾姐姐就得");
 };
 $("#copyShop").onclick=function(){
-  if(!selected.length){toast("未揀餸呀，先揀幾道先");return}
+  if(!selected.length){toast(isIdLang()?"Belum ada hidangan dipilih. Pilih beberapa hidangan dulu.":"未揀餸呀，先揀幾道先");return}
   var merged={},order=[];
   var haveNames=[];
   selected.forEach(function(id){var d=dish(id);d.ing.forEach(function(g){
     if(g[5]||g[0]==="水"||g[0]==="暖水")return;
     var key=ingredientKey(g[0]);
-    if(key&&have.indexOf(key)>=0){if(haveNames.indexOf(g[0])<0)haveNames.push(g[0]);return}
+    if(key&&have.indexOf(key)>=0){
+      var haveName=isIdLang()?g[1]:g[0];
+      if(haveNames.indexOf(haveName)<0)haveNames.push(haveName);
+      return;
+    }
     var k=g[0]+"|"+g[3];
-    if(!merged[k]){merged[k]={zh:g[0],qty:0,unit:g[3]};order.push(k)}
+    if(!merged[k]){merged[k]={zh:g[0],idn:g[1],qty:0,unit:g[3],unitId:g[4]};order.push(k)}
     merged[k].qty+=parseFloat(fmtDishQty(d,g[2],g[3]));
   })});
-  var head=babyOnly()?("買餸清單（"+menuTitleText()+" · 每道1人份 · 完全冇調味）")
-    :("買餸清單（成人 "+servings+" 人份"+(selectedBaby().length?"＋BB餐1人份":"")+"）");
+  var head=isIdLang()
+    ?(babyOnly()?("Daftar Belanja ("+menuTitleText()+" · tiap hidangan 1 anak · tanpa bumbu)")
+      :("Daftar Belanja (dewasa "+servings+" orang"+(selectedBaby().length?" + makanan anak 1 anak":"")+")"))
+    :(babyOnly()?("買餸清單（"+menuTitleText()+" · 每道1人份 · 完全冇調味）")
+      :("買餸清單（成人 "+servings+" 人份"+(selectedBaby().length?"＋BB餐1人份":"")+"）"));
   var text=head+"\n"+order.map(function(k){
-    var m=merged[k]; return "- "+m.zh+" "+fmtMergedQty(m.qty)+" "+m.unit;
-  }).join("\n")+(haveNames.length?("\n\n屋企已有，唔使買："+haveNames.join("、")):"")
-    +"\n\n餐單："+selected.map(function(id){var d=dish(id);return (isBabyDish(d)?babyMealLabel(d)+" ":"")+d.zh}).join("、");
-  copyText(text,"買餸清單已複製");
+    var m=merged[k];
+    return isIdLang()
+      ?("- "+m.idn+" "+fmtMergedQty(m.qty)+" "+m.unitId)
+      :("- "+m.zh+" "+fmtMergedQty(m.qty)+" "+m.unit);
+  }).join("\n")+(haveNames.length
+    ?(isIdLang()?("\n\nSudah ada di rumah, tidak perlu beli: "+haveNames.join(", "))
+                :("\n\n屋企已有，唔使買："+haveNames.join("、")))
+    :"")
+    +(isIdLang()?"\n\nMenu: ":"\n\n餐單：")
+    +selected.map(function(id){
+      var d=dish(id);
+      return (isBabyDish(d)?babyMealLabel(d)+" ":"")+dishName(d);
+    }).join(isIdLang()?", ":"、");
+  copyText(text,isIdLang()?"Daftar belanja sudah disalin.":"買餸清單已複製");
 };
 
 /* ---------- sister WhatsApp: phone saved on this device only ---------- */
@@ -2522,31 +3029,31 @@ var WA_KEY="helper-whatsapp-phone-v1";
 var waPhone="";
 function normalizePhone(raw){
   var s=(raw||"").trim();
-  if(!s) return {error:"請輸入姐姐嘅電話號碼。"};
-  if(/[A-Za-z]/.test(s)) return {error:"電話號碼唔應該有英文字，請只打數字同區號。"};
+  if(!s) return {error:"phoneRequired"};
+  if(/[A-Za-z]/.test(s)) return {error:"phoneLetters"};
   var hasPlus=s.charAt(0)==="+";
   var d=s.replace(/[^0-9]/g,"");
-  if(!d) return {error:"請輸入姐姐嘅電話號碼。"};
+  if(!d) return {error:"phoneRequired"};
   if(hasPlus){
     /* d already includes the country code */
   } else if(d.indexOf("00")===0){
     d=d.slice(2);
   } else if(d.length===8){
-    if(!/^[2-9]/.test(d)) return {error:"香港號碼第一個數字應該係 2 至 9，請檢查再打過。"};
+    if(!/^[2-9]/.test(d)) return {error:"phoneHkFirst"};
     d="852"+d;
   } else if(d.charAt(0)==="0"&&d.length>=10&&d.length<=13){
     d="62"+d.slice(1); /* Indonesian local format, e.g. 0812… */
   } else if(d.length<8){
-    return {error:"號碼太短。香港號碼請打 8 位數字，例如 9123 4567。"};
+    return {error:"phoneTooShort"};
   } else if(d.length===9){
-    return {error:"號碼長度唔啱。香港打 8 位數字；印尼或其他地區請加區號，例如 +62…。"};
+    return {error:"phoneLength9"};
   }
   if(d.indexOf("852")===0&&d.length!==11)
-    return {error:"香港號碼應該係 +852 加 8 位數字，請檢查再打過。"};
+    return {error:"phoneHkLength"};
   if(d.indexOf("62")===0&&(d.length<11||d.length>15))
-    return {error:"印尼號碼長度唔啱，請檢查 +62 後面嘅數字。"};
+    return {error:"phoneIdLength"};
   if(d.length<10||d.length>15||d.charAt(0)==="0")
-    return {error:"號碼長度唔啱，請用 +852、+62 呢種連區號格式再試。"};
+    return {error:"phoneLength"};
   return {digits:d};
 }
 function maskPhone(d){
@@ -2554,16 +3061,18 @@ function maskPhone(d){
   if(d.indexOf("62")===0) return "+62 "+d.slice(2,5)+"••• ••"+d.slice(-2);
   return "+"+d.slice(0,3)+" •••• ••"+d.slice(-2);
 }
-function waShowError(msg){
+function waShowError(key){
+  waErrorKey=key||"";
   var e=$("#waError");
-  e.textContent=msg||""; e.hidden=!msg;
+  e.textContent=waErrorKey?t(waErrorKey):""; e.hidden=!waErrorKey;
 }
 function renderWaSetting(){
   $("#waSaved").hidden=!waPhone;
   $("#waDeleteBtn").hidden=!waPhone;
   if(waPhone) $("#waMasked").textContent=maskPhone(waPhone);
-  $("#waPhoneInput").placeholder=waPhone?"輸入新號碼可以更改":"姐姐電話：9123 4567";
-  $("#waSaveBtn").textContent=waPhone?"更改":"儲存";
+  $("#waSavedLabel").textContent=t("waSaved");
+  $("#waPhoneInput").placeholder=t(waPhone?"waPhoneChangePlaceholder":"waPhonePlaceholder");
+  $("#waSaveBtn").textContent=t(waPhone?"change":"save");
 }
 function loadWaPhone(){
   try{
@@ -2585,10 +3094,10 @@ function saveWaPhone(){
   renderWaSetting(); renderWhatsApp();
   if(persisted){
     waShowError("");
-    toast("已儲存姐姐電話："+maskPhone(waPhone));
+    toast(isIdLang()?("Nomor WhatsApp tersimpan: "+maskPhone(waPhone)):("已儲存姐姐電話："+maskPhone(waPhone)));
   } else {
-    waShowError("今次用住先：呢個瀏覽器唔容許長期儲存，閂咗個網站之後可能要再入過號碼。");
-    toast("已記住號碼（今次使用）");
+    waShowError("phoneSessionOnly");
+    toast(isIdLang()?"Nomor diingat untuk kali ini.":"已記住號碼（今次使用）");
   }
 }
 $("#waSaveBtn").onclick=saveWaPhone;
@@ -2599,7 +3108,7 @@ $("#waDeleteBtn").onclick=function(){
   $("#waPhoneInput").value="";
   waShowError("");
   renderWaSetting(); renderWhatsApp();
-  toast("已刪除姐姐電話");
+  toast(isIdLang()?"Nomor WhatsApp sudah dihapus.":"已刪除姐姐電話");
 };
 /* WhatsApp message = short title + menu link only (same as copy) */
 function whatsappText(){ return shortMenuText(); }
@@ -2963,16 +3472,17 @@ function schedulePdf(){
   pdfScheduleTimer=setTimeout(function(){ensurePdf().catch(function(){})},700);
 }
 function setPdfBusy(busy){
+  pdfBusy=!!busy;
   Array.prototype.forEach.call(document.querySelectorAll(".pdfBtn"),function(b){
-    b.disabled=busy;
-    if(busy) b.textContent=(b.id==="helperPdfBtn"&&helperLang!=="zh")?"Membuat PDF…":"整緊 PDF…";
-    else if(b.id==="floatPdfBtn") b.textContent="PDF 圖加字";
-    else if(b.id==="helperPdfBtn") b.textContent=helperLang==="zh"
-      ?"整 PDF 畀姐姐（圖加字）":"Unduh / Bagikan PDF (foto + teks)";
-    else b.textContent="整 PDF 畀姐姐（圖加字）";
+    b.disabled=pdfBusy;
+    if(pdfBusy) b.textContent=t("pdfBusy");
+    else if(b.id==="floatPdfBtn") b.textContent=t("pdfFloat");
+    else if(b.id==="helperPdfBtn") b.textContent=isIdLang()
+      ?"Unduh / Bagikan PDF (foto + teks)":t("pdfMake");
+    else b.textContent=t("pdfMake");
   });
 }
-function helperIdActive(){return currentView==="helper"&&helperLang!=="zh"}
+function helperIdActive(){return isIdLang()}
 function shareOrDownloadPdf(file){
   if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
     navigator.share({files:[file],title:babyOnly()?"Menu anak":"Menu malam ini",
@@ -3032,22 +3542,18 @@ function renderWhatsApp(){
   ["#waSendMenu","#waSendHelper"].forEach(function(sel){
     var a=$(sel); if(!a) return;
     a.href=href;
-    if(sel==="#waSendHelper"&&helperLang!=="zh"){
-      a.querySelector(".wa-send-label").textContent=waPhone
-        ?"Kirim menu lewat WhatsApp"
-        :"Kirim menu lewat WhatsApp (isi nomor dulu)";
-    }else{
-      a.querySelector(".wa-send-label").textContent=waPhone
-        ?"用 WhatsApp 傳畀姐姐"
-        :"用 WhatsApp 傳畀姐姐（先入姐姐電話）";
-    }
+    a.querySelector(".wa-send-label").textContent=waPhone
+      ?t(sel==="#waSendHelper"?"waHelper":"waSend")
+      :t(sel==="#waSendHelper"?"waHelperNoPhone":"waSendNoPhone");
   });
   var floatBtn=$("#floatBar");
   if(floatBtn){
     floatBtn.href=href;
-    $("#floatTitle").textContent=waPhone
-      ?"已揀 "+selected.length+" 道 · WhatsApp 傳連結"
-      :"已揀 "+selected.length+" 道 · 先入姐姐電話";
+    $("#floatTitle").textContent=isIdLang()
+      ?(selected.length+" terpilih · "+(waPhone?"WhatsApp":"Isi nomor"))
+      :(waPhone
+        ?"已揀 "+selected.length+" 道 · WhatsApp 傳連結"
+        :"已揀 "+selected.length+" 道 · 先入姐姐電話");
   }
   var drawerPdf=$("#drawerPdf");
   if(drawerPdf)drawerPdf.hidden=!selected.length;
@@ -3055,8 +3561,7 @@ function renderWhatsApp(){
   if(drawerBtn){
     drawerBtn.href=href;
     drawerBtn.hidden=!ready;
-    drawerBtn.querySelector(".wa-send-label").textContent=
-      "即刻 WhatsApp 傳畀姐姐";
+    drawerBtn.querySelector(".wa-send-label").textContent=t("waSendDrawer");
   }
 }
 function onWaSendClick(e){
@@ -3132,17 +3637,14 @@ function renderHelperChrome(){
     :(babyIntroId||(linkMode
       ?"Foto, bahan, dan langkah memasak untuk "+servings+" orang. Ikuti urutan dari atas ke bawah: yang lama dimasak dulu, sayur terakhir. Bumbu sesedikit mungkin, cabai boleh tidak pakai."
       :"Foto, bahan, dan langkah memasak dalam Bahasa Indonesia. Setelah menu dipilih, tekan tombol WhatsApp di bawah untuk mengirim tautan menu."));
-  $("#helperPdfBtn").textContent=zh
+  if(!pdfBusy)$("#helperPdfBtn").textContent=zh
     ?"整 PDF 畀姐姐（圖加字）":"Unduh / Bagikan PDF (foto + teks)";
-  $("#helperPdfOpen").textContent=zh
-    ?"開啟／下載已整好嘅 PDF":"Buka / unduh PDF yang sudah dibuat";
-  if(currentView==="helper")
-    document.documentElement.lang=zh?"zh-Hant":"id";
+  $("#helperPdfOpen").textContent=t("pdfOpen");
+  document.documentElement.lang=siteLang==="id"?"id":"zh-Hant";
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-helper-lang]"),function(b){
   b.onclick=function(){
-    helperLang=b.getAttribute("data-helper-lang")==="zh"?"zh":"id";
-    renderHelper();
+    setSiteLanguage(b.getAttribute("data-helper-lang")==="zh"?"zh":"id",true);
   };
 });
 function exitLinkMode(){
@@ -3275,8 +3777,7 @@ function closeDrawer(){
 }
 function switchView(name,instant){
   currentView=name;
-  document.documentElement.lang=name==="helper"
-    ?(helperLang==="zh"?"zh-Hant":"id"):"zh-Hant";
+  document.documentElement.lang=siteLang==="id"?"id":"zh-Hant";
   ["pantry","pick","menu","helper"].forEach(function(v){
     $("#view-"+v).hidden=v!==name;
   });
@@ -3321,20 +3822,24 @@ function renderBar(){
   var showFloat=n>0&&currentView!=="menu"&&currentView!=="helper"&&!linkMode;
   $("#floatWrap").hidden=!showFloat;
   document.body.classList.toggle("has-float",showFloat);
-  $("#floatTitle").textContent="已揀 "+n+" 道 · WhatsApp";
+  $("#floatTitle").textContent=isIdLang()?(n+" terpilih · WhatsApp"):("已揀 "+n+" 道 · WhatsApp");
   renderWhatsApp();
 }
-function renderAll(){renderGrid();renderMenu();renderHelper();renderBar();renderPantry()}
+function renderAll(){renderChrome();renderFilters();renderNotes();renderGrid();renderMenu();renderHelper();renderBar();renderPantry()}
 
 $("#ingAddBtn").onclick=function(){
   var v=$("#ingInput").value.trim();
-  if(!v){toast("打一樣材料先，例如：雞髀");return}
+  if(!v){toast(isIdLang()?"Ketik satu bahan dulu, misalnya: paha ayam.":"打一樣材料先，例如：雞髀");return}
   $("#ingInput").value=""; addIngredientText(v);
 };
 $("#ingInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("#ingAddBtn").click()});
-$("#clearHave").onclick=function(){have=[];unknownHave=[];showAllMatches=false;renderAll();toast("已清除揀咗嘅材料")};
+$("#clearHave").onclick=function(){have=[];unknownHave=[];showAllMatches=false;renderAll();toast(isIdLang()?"Bahan terpilih sudah dihapus.":"已清除揀咗嘅材料")};
 $("#pairBtn").onclick=pairMeal;
-$("#demoBtn").onclick=function(){addIngredientText("雞肉、薯仔、雞蛋、蕃茄")};
+var initialDemo=$("#demoBtn");
+if(initialDemo)initialDemo.onclick=function(){
+  ["chicken","potato","egg","tomato"].forEach(function(k){if(have.indexOf(k)<0)have.push(k)});
+  showAllMatches=false; renderAll();
+};
 $("#showMoreMatches").onclick=function(){showAllMatches=true;renderPantry()};
 Array.prototype.forEach.call(document.querySelectorAll("#matchSeg button"),function(b){
   b.onclick=function(){
@@ -3351,14 +3856,14 @@ Array.prototype.forEach.call(document.querySelectorAll("#matchSeg button"),funct
    showing only tonight's menu in Indonesian. */
 function enterLinkMode(){
   /* A menu link always opens in Indonesian for the sister; the toggle
-     at the top switches the same menu to Chinese in place. */
-  helperLang="id";
+     switches the whole site in place. Forcing Indonesian here does not
+     overwrite the language remembered on this device. */
   document.body.classList.add("helper-link");
   Array.prototype.forEach.call(document.querySelectorAll("#servingsSeg button"),function(x){
     x.setAttribute("aria-pressed",String(parseInt(x.getAttribute("data-servings"),10)===servings));
   });
   currentView="helper";
-  renderNotes(); renderAll();
+  setSiteLanguage("id",false);
   switchView("helper",true);
 }
 parseMenuLink();
