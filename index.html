@@ -685,6 +685,41 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
   body.lang-id .missing-btn{font-size:.8rem;padding-left:8px;padding-right:8px}
   .ing-qty{font-size:.94rem}
 }
+
+/* ---------- collapsible main search: magnifier first, bar on tap ---------- */
+#menuBtn{flex:0 0 auto}
+.brand{min-width:0}
+#searchToggle{position:relative;flex:0 0 auto;margin-left:auto;width:44px;height:44px;min-height:44px;
+  border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--green);
+  display:flex;align-items:center;justify-content:center;padding:0;box-shadow:var(--shadow)}
+#searchToggle svg{width:22px;height:22px;display:block}
+#searchToggle:active{background:var(--surface2)}
+#searchToggle[aria-expanded="true"]{background:var(--surface2);border-color:var(--green)}
+#searchToggle.has-query{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+#searchToggle.has-query::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;
+  border-radius:50%;background:var(--orange);border:2px solid var(--bg)}
+.site-lang{margin-left:0}
+.main-search-wrap{margin-top:10px}
+.main-search-wrap.open{animation:search-in .22s ease}
+@keyframes search-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.main-search-foot{display:flex;align-items:flex-start;gap:10px}
+.main-search-foot .main-search-hint{flex:1 1 0;min-width:0}
+#mainSearchCollapse{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--green);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;
+  min-height:38px;margin-top:5px}
+#mainSearchCollapse:active{background:var(--surface2)}
+@media(max-width:640px){
+  #searchToggle{width:42px;height:42px;min-height:42px}
+  #searchToggle svg{width:21px;height:21px}
+  .site-lang button{padding-left:7px;padding-right:7px}
+  body.lang-id .brand{display:none}
+}
+@media(max-width:380px){
+  .brand{display:none}
+  #menuBtn{padding:8px 9px}
+  #searchToggle{width:40px;height:40px;min-height:40px}
+  .site-lang button{font-size:.74rem;padding-left:6px;padding-right:6px}
+}
 </style>
 </head>
 
@@ -693,6 +728,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
   <div class="topbar">
     <button id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="drawer" aria-label="打開 Menu">☰ Menu</button>
     <button class="brand" id="homeBtn" aria-label="返去揀餸"><b id="brandName">揀餸</b></button>
+    <button type="button" id="searchToggle" aria-expanded="false" aria-controls="mainSearchForm" aria-label="搜尋材料或菜式" title="搜尋材料或菜式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>
     <div class="site-lang" role="group" aria-label="揀語言 · Pilih bahasa">
       <button type="button" data-site-lang="zh" aria-pressed="true">中文</button>
       <button type="button" data-site-lang="id" aria-pressed="false">Bahasa Indonesia</button>
@@ -806,7 +842,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
 
   <!-- PICK: thumbnail + name, straight away -->
   <section id="view-pick">
-    <form class="main-search-wrap" id="mainSearchForm" role="search">
+    <form class="main-search-wrap" id="mainSearchForm" role="search" hidden>
       <div class="main-search">
         <div class="main-search-box">
           <input id="mainSearch" type="search" enterkeyhint="search" autocomplete="off"
@@ -815,7 +851,10 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
         </div>
         <button type="submit" id="mainSearchBtn">搜尋</button>
       </div>
-      <p class="main-search-hint" id="mainSearchHint">打屋企有嘅材料，用空格或者逗號分隔；用到最多材料嘅餸排最前。亦可以打菜名。</p>
+      <div class="main-search-foot">
+        <p class="main-search-hint" id="mainSearchHint">打屋企有嘅材料，用空格或者逗號分隔；用到最多材料嘅餸排最前。亦可以打菜名。</p>
+        <button type="button" id="mainSearchCollapse" aria-label="收起搜尋欄">收起 ⌃</button>
+      </div>
     </form>
     <nav class="filters filterbar" id="topFilters" aria-label="菜式分類"></nav>
     <div class="baby-head" id="babyHead" hidden>
@@ -2423,6 +2462,8 @@ var STRINGS={
   searchTitle:"搜尋材料／菜式",searchPlaceholder:"搜尋材料：雞肉 蕃茄 雞蛋",searchAria:"搜尋材料或菜式",search:"搜尋",
   searchHint:"可以用空格、逗號或者頓號分隔多樣材料，例如：雞肉，蕃茄、雞蛋。",
   mainSearchHint:"打屋企有嘅材料，用空格或者逗號分隔；用到最多材料嘅餸排最前。亦可以打菜名。",
+  searchToggle:"搜尋材料或菜式",searchToggleActive:"搜尋緊，撳嚟改搜尋",
+  collapseSearch:"收起 ⌃",collapseSearchAria:"收起搜尋欄",
   clearSearch:"清除搜尋",clearSearchText:"清除輸入",catsTitle:"分類",densityTitle:"圖卡大小",
   density2:"大圖 · 一行兩個",density3:"快睇 · 一行三個",
   drawerNote:"<b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。",
@@ -2465,6 +2506,8 @@ var STRINGS={
   searchTitle:"Cari Bahan / Hidangan",searchPlaceholder:"Cari bahan: ayam tomat telur",searchAria:"Cari bahan atau hidangan",search:"Cari",
   searchHint:"Pisahkan beberapa bahan dengan spasi atau koma, misalnya: ayam, tomat, telur.",
   mainSearchHint:"Ketik bahan yang ada di rumah, pisahkan dengan spasi atau koma. Hidangan yang memakai bahan terbanyak tampil dulu. Nama hidangan juga bisa dicari.",
+  searchToggle:"Cari bahan atau hidangan",searchToggleActive:"Sedang mencari, tekan untuk mengubah pencarian",
+  collapseSearch:"Tutup ⌃",collapseSearchAria:"Tutup kolom pencarian",
   clearSearch:"Hapus pencarian",clearSearchText:"Hapus teks pencarian",catsTitle:"Kategori",densityTitle:"Ukuran Kartu Foto",
   density2:"Foto besar · 2 per baris",density3:"Cepat lihat · 3 per baris",
   drawerNote:"<b>Menu Anak (3,5 tahun)</b><br>Makan siang anak dan makan malam anak, masing-masing 24 menu lengkap. Tiap hidangan untuk 1 anak, <b>tanpa bumbu sama sekali</b>, hanya bahan segar alami. Makanan anak tidak muncul di \"Semua / Rekomendasi Hari Ini\" untuk dewasa.<br><b>Masakan Cina / Thailand / Korea / Barat</b><br>Tekan kategori di atas atau di sini untuk melihat hidangannya. Masakan Thailand dan Korea dibuat sedikit pedas; cabai boleh tidak dipakai atau disajikan terpisah.<br><b>Bumbu sesedikit mungkin</b><br>Kecap ikan, kimchi, dan saus cabai Korea dipakai sedikit. Jangan tambah garam lagi. Cicipi sup sebelum menambah bumbu.<br><b>Oven kukus</b>: tekan \"Oven Kukus\". Tiap hidangan mencantumkan mode kukus atau panggang, suhu, waktu, perlu air atau tidak, dan rak yang dipakai.",
@@ -2534,6 +2577,9 @@ function renderChrome(){
   $("#mainSearch").setAttribute("aria-label",t("searchAria"));
   setText("#mainSearchBtn","search"); setText("#mainSearchHint","mainSearchHint");
   $("#mainSearchClear").setAttribute("aria-label",t("clearSearchText"));
+  setText("#mainSearchCollapse","collapseSearch");
+  $("#mainSearchCollapse").setAttribute("aria-label",t("collapseSearchAria"));
+  if(typeof updateSearchToggle==="function")updateSearchToggle();
   setText("#densityTitle","densityTitle");
   document.querySelector("[data-density='2']").textContent=t("density2");
   document.querySelector("[data-density='3']").textContent=t("density3");
@@ -3673,6 +3719,38 @@ function syncSearchInputs(){
   if(drawer&&document.activeElement!==drawer)drawer.value=query;
   var clear=$("#mainSearchClear");
   if(clear)clear.hidden=!(query||(main&&main.value));
+  updateSearchToggle();
+}
+/* 主頁搜尋欄平時收起，只留頂欄放大鏡；有搜尋字時放大鏡變綠加橙點 */
+var searchBarOpen=false;
+function updateSearchToggle(){
+  var btn=$("#searchToggle"), form=$("#mainSearchForm");
+  if(!btn||!form)return;
+  btn.classList.toggle("has-query",!!query);
+  btn.setAttribute("aria-expanded",String(searchBarOpen));
+  var label=t(query?"searchToggleActive":"searchToggle");
+  btn.setAttribute("aria-label",label); btn.title=label;
+  form.hidden=!searchBarOpen;
+  form.classList.toggle("open",searchBarOpen);
+}
+function openSearchBar(){
+  searchBarOpen=true;
+  if(typeof currentView!=="undefined"&&currentView!=="pick")switchView("pick");
+  updateSearchToggle();
+  try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}
+  var input=$("#mainSearch");
+  try{input.focus({preventScroll:true})}catch(e){input.focus()}
+  if(input.value){
+    try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}
+  }
+}
+function closeSearchBar(returnFocus){
+  searchBarOpen=false;
+  updateSearchToggle();
+  if(returnFocus){
+    var btn=$("#searchToggle");
+    try{btn.focus({preventScroll:true})}catch(e){btn.focus()}
+  }
 }
 function searchScopeLabel(){
   if(isBabyFilter())return babyMealLabel({meal:babyMeal});
@@ -3769,8 +3847,16 @@ function clearSearch(){
 }
 $("#searchBtn").onclick=function(){doSearch($("#search"))};
 $("#search").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch($("#search"))});
+$("#searchToggle").onclick=function(){
+  if(searchBarOpen&&currentView==="pick")closeSearchBar(false);
+  else openSearchBar();
+};
+$("#mainSearchCollapse").onclick=function(){closeSearchBar(true)};
+$("#mainSearch").addEventListener("keydown",function(e){
+  if(e.key==="Escape"){e.stopPropagation();closeSearchBar(true)}
+});
 $("#mainSearchForm").addEventListener("submit",function(e){
-  e.preventDefault(); doSearch($("#mainSearch"));
+  e.preventDefault(); doSearch($("#mainSearch")); /* 保留搜尋欄，等用戶自己清除／收起 */
 });
 [$("#mainSearch"),$("#search")].forEach(function(input){
   input.addEventListener("input",function(){
