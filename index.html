@@ -634,6 +634,33 @@ body.lang-id #floatText b{white-space:normal}
   body.lang-id .brand{display:none}
   .site-lang button{font-size:.76rem;padding-left:7px;padding-right:7px}
 }
+
+/* ---------- 「冇呢樣材料」代替建議 ---------- */
+.ing li{display:block}
+.ing-main{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px}
+.ing-name{min-width:0;overflow-wrap:anywhere}
+.ing-qty{font-weight:700;white-space:nowrap;text-align:right}
+.missing-btn{flex:0 0 auto;min-height:42px;border:1px solid #e5b98f;background:var(--surface);
+  color:#9a4a12;border-radius:999px;padding:8px 12px;font-weight:700;font-size:.88rem;line-height:1.2;
+  white-space:nowrap;box-shadow:none}
+.missing-btn.open{background:var(--warm);border-color:var(--orange)}
+.missing-btn:active{background:#ffe3d3}
+.missing-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sub-advice{background:var(--warm);border:1px solid #f3d9bd;border-radius:16px;
+  padding:13px 15px;margin:10px 0 4px;color:var(--ink);font-size:.97rem;line-height:1.65}
+.sub-advice b{display:block;color:#9a4a12;font-size:1.02rem;margin-bottom:5px}
+.sub-advice p{margin:0 0 8px}
+.sub-advice p:last-child{margin-bottom:0}
+.missing-hint{color:var(--muted);line-height:1.55;margin:6px 0 10px;font-size:.92rem}
+.recipe .missing-hint{margin-top:0}
+body.helper-link .missing-btn{min-height:46px;font-size:.94rem;padding:9px 13px}
+body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
+@media(max-width:420px){
+  .ing-main{gap:6px}
+  .missing-btn{padding:8px 9px;font-size:.84rem}
+  body.lang-id .missing-btn{font-size:.8rem;padding-left:8px;padding-right:8px}
+  .ing-qty{font-size:.94rem}
+}
 </style>
 </head>
 
@@ -867,6 +894,7 @@ body.lang-id #floatText b{white-space:normal}
         <button data-lang="id" aria-pressed="false">Bahasa Indonesia</button>
       </div>
       <h4 id="ingTitle">材料（2 人份）</h4>
+      <p class="missing-hint" id="sheetMissingHint"></p>
       <ul class="ing" id="sheetIng"></ul>
       <h4 id="stepTitle">做法</h4>
       <ol class="steps" id="sheetSteps"></ol>
@@ -2418,6 +2446,752 @@ function fmtDishQty(d,q,unit){
   }
   return fmtQty(q,unit);
 }
+
+/* ---------- 「冇呢樣材料」代替建議 ----------
+   Advice only: tapping a button never removes an ingredient, changes the
+   selected menu, or changes the shopping list. Rules are keyed by the
+   ingredient and adjusted by dish / use; baby dishes use a separate
+   no-seasoning rule set. Unknown future ingredients fall back to a
+   conservative category suggestion instead of an invented pairing. */
+var missingOpen={};
+function subKey(name){
+  var n=String(name||"");
+  var exact={
+    "暖水":"warmwater","水":"water","油":"oil","鹽":"salt","糖":"sugar","豉油":"soy",
+    "黑椒":"blackpepper","胡椒粉":"pepper","蠔油":"oystersauce","豆豉":"blackbean",
+    "腐乳":"fermentedtofu","蜜糖":"honey","魚露":"fishsauce","羅望子醬":"tamarind",
+    "冬陰功醬":"tomyum","青咖喱醬":"currygreen","紅咖喱醬":"curryred","黃咖喱醬":"curryyellow",
+    "咖喱醬":"curry","韓式辣醬":"gochujang","韓式大醬":"doenjang","大醬":"doenjang",
+    "麻油":"sesameoil","椰漿":"coconut","忌廉":"cream","麵包糠":"breadcrumbs","香草":"herbs"
+  };
+  if(exact[n])return exact[n];
+  var rules=[
+    ["limeleaf",["檸檬葉"]],["basil",["金不換","九層塔"]],["lemongrass",["香茅"]],
+    ["mint",["薄荷"]],["coriander",["芫荽"]],["chili",["辣椒"]],["shallot",["乾蔥"]],
+    ["garlic",["蒜頭"]],["ginger",["薑"]],["onion",["洋蔥"]],["scallion",["蔥"]],
+    ["kimchi",["泡菜"]],["seaweedsoup",["乾海帶","海帶"]],["seaweed",["紫菜"]],
+    ["koreannoodles",["韓式粉絲"]],["ricenoodles",["金邊粉","河粉"]],["tteok",["年糕"]],
+    ["vermicelli",["粉絲"]],["pasta",["意粉"]],["breadcrumbs",["麵包糠"]],["bread",["麵包"]],
+    ["flour",["麵粉","煎餅粉"]],["millet",["小米"]],["rawrice",["白米"]],["cookedrice",["白飯"]],
+    ["noodles",["麵"]],["cheese",["芝士"]],["avocado",["牛油果"]],["milk",["牛奶"]],
+    ["butter",["牛油"]],["shiitake",["冬菇"]],["woodear",["木耳"]],["driedcabbage",["菜乾"]],
+    ["driedoyster",["蠔豉"]],["goji",["杞子"]],["dates",["紅棗"]],["yam",["淮山"]],
+    ["lotus",["蓮藕"]],["saltedegg",["鹹蛋"]],["egg",["雞蛋"]],
+    ["tofu",["豆腐"]],["lentil",["紅扁豆","扁豆"]],["edamame",["毛豆"]],
+    ["peas",["青豆"]],["greenbean",["豆角"]],["peanut",["花生"]],["cashew",["腰果"]],
+    ["driedshrimp",["蝦米"]],["sesame",["芝麻"]],
+    ["wings",["雞翼"]],["chickenbreast",["雞胸"]],["chickensteak",["雞髀扒"]],
+    ["chickenthigh",["雞髀","雞肉"]],["porkneck",["豬頸肉"]],["porkbone",["豬骨"]],
+    ["ribs",["排骨"]],["porkchop",["豬扒"]],["porkmince",["豬肉碎"]],
+    ["porkslice",["豬肉","瘦肉"]],["beefmince",["牛肉碎"]],["beefsteak",["牛肉扒","牛扒"]],
+    ["beefcube",["牛肉（切粒）"]],["beefslice",["牛肉","瘦牛肉"]],
+    ["salmon",["三文魚"]],["fishmince",["鯪魚肉","魚肉碎"]],["fishcake",["魚糕"]],
+    ["fishfillet",["魚片","魚柳"]],["fishmeat",["魚肉"]],["wholefish",["鮮魚","魚"]],
+    ["shrimp",["蝦"]],["squid",["魷魚"]],
+    ["cherrytomato",["蕃茄仔","車厘茄"]],["tomato",["蕃茄","番茄"]],
+    ["greenpapaya",["青木瓜"]],["papaya",["木瓜"]],["cauliflower",["椰菜花"]],
+    ["cabbage",["白菜","椰菜","包菜"]],["lettuce",["生菜"]],["morningglory",["通菜"]],
+    ["kailan",["芥蘭"]],["choysum",["菜心"]],["watercress",["西洋菜"]],
+    ["chayote",["合掌瓜"]],["fuzzymelon",["節瓜"]],["oldcucumber",["老黃瓜"]],
+    ["wintermelon",["冬瓜"]],["radish",["白蘿蔔"]],["carrot",["紅蘿蔔"]],
+    ["cornkernels",["粟米粒"]],["corn",["粟米"]],["broccoli",["西蘭花"]],
+    ["spinach",["菠菜"]],["beansprout",["芽菜"]],["chives",["韭菜"]],
+    ["eggplant",["茄子"]],["cucumber",["青瓜"]],["enoki",["金針菇","金菇"]],
+    ["mushroom",["蘑菇","草菇"]],["sweetpotato",["番薯"]],["potato",["薯仔"]],
+    ["pumpkin",["南瓜"]],["apple",["蘋果"]],["pear",["雪梨"]],["pineapple",["菠蘿"]],
+    ["lime",["青檸"]],["lemon",["檸檬"]]
+  ];
+  for(var i=0;i<rules.length;i++){
+    for(var j=0;j<rules[i][1].length;j++)
+      if(n.indexOf(rules[i][1][j])>=0)return rules[i][0];
+  }
+  return null;
+}
+function subFmtNum(v,lang){
+  var s=String(Math.round(v*100)/100);
+  return lang==="id"?s.replace(".",","):s;
+}
+function subQty(d,g,lang,factor,unitZh,unitId){
+  var base=parseFloat(fmtDishQty(d,g[2],g[3]));
+  var v=base*(factor||1);
+  var unit=lang==="id"?(unitId||g[4]):(unitZh||g[3]);
+  if(unit==="克"||unit==="gram"){
+    v=v>=50?Math.round(v/5)*5:Math.round(v);
+  }else if(unit==="毫升"||unit==="ml"){
+    v=Math.round(v/10)*10;
+  }else{
+    v=Math.round(v*4)/4;
+  }
+  return subFmtNum(v,lang)+" "+unit;
+}
+function subSpoon(baseForTwo,lang,unitZh,unitId){
+  var v=baseForTwo*servings/2;
+  v=Math.round(v*4)/4;
+  return subFmtNum(v,lang)+" "+(lang==="id"?unitId:unitZh);
+}
+function subResult(zh,id,kind,allergen){
+  return {zh:zh,id:id,kind:kind||"specific",allergen:!!allergen};
+}
+function subHasCat(d,cat){return d.cats.indexOf(cat)>=0}
+function subOtherKeys(d,exceptIndex){
+  return d.ing.map(function(g,i){return i===exceptIndex?null:subKey(g[0])})
+    .filter(function(k){return !!k});
+}
+
+function subLocalizeQty(text,lang,g){
+  var out=String(text);
+  if(lang==="id"){
+    var map=[["克","gram"],["毫升","ml"],["湯匙","sdm"],["茶匙","sdt"],["個","buah"],
+      ["隻",g&&g[4]?g[4]:"butir"],["塊","potong"],["條",g&&g[4]?g[4]:"buah"],
+      ["瓣","siung"],["棵","batang"],["支","batang"],["盒","kotak"],["磚","buah"],["片","iris"],["粒","buah"],["件","potong"],["碗","mangkuk"]];
+    map.forEach(function(pair){out=out.split(" "+pair[0]).join(" "+pair[1])});
+    out=out.replace(/(\d+)\.(\d+)(?=\s+(?:gram|ml|sdm|sdt|buah|butir|ekor|potong|siung|batang|kotak|iris)\b)/g,"$1,$2");
+  }else{
+    var rmap=[["gram","克"],["ml","毫升"],["sdm","湯匙"],["sdt","茶匙"],["buah","個"],
+      ["butir","隻"],["ekor","隻"],["potong","塊"],["siung","瓣"],["batang","棵"],["kotak","盒"],["iris","片"],["lembar","片"],["mangkuk","碗"]];
+    rmap.forEach(function(pair){out=out.split(" "+pair[0]).join(" "+pair[1])});
+    out=out.replace(/(\d+),(\d+)(?=\s+(?:克|毫升|湯匙|茶匙|個|隻|塊|瓣|棵|盒|片))/g,"$1.$2");
+  }
+  return out;
+}
+function babySubAdvice(d,g,idx,key,lang){
+  var q=subQty(d,g,lang,1);
+  var others=subOtherKeys(d,idx);
+  var proteinKeys=["chickenthigh","chickenbreast","porkslice","porkmince","beefslice","beefmince",
+    "wholefish","fishfillet","fishmeat","salmon","shrimp","egg","tofu","lentil","edamame"];
+  var hasOtherProtein=others.some(function(k){return proteinKeys.indexOf(k)>=0});
+  var zh=[],id=[],allergen=false;
+  function pair(z,i){zh.push(subLocalizeQty(z,"zh",g));id.push(subLocalizeQty(i,"id",g))}
+  if(key==="water"){
+    pair("第一選擇：用乾淨飲用水 "+q+"，份量照舊。唔好用果汁代替，水先係呢道BB餐需要嘅液體。",
+      "Pilihan pertama: pakai air minum bersih "+q+", jumlahnya sama. Jangan ganti dengan jus; hidangan anak ini memang perlu air.");
+  }else if(key==="milk"){
+    pair("第一選擇：用水 "+q+" 代替，再加薯仔或南瓜蓉約30克一齊煮腍，令汁身杰少少。味道會清淡啲，唔好加任何調味料或現成醬料。",
+      "Pilihan pertama: ganti dengan air "+q+", lalu tambahkan kentang atau labu kuning tumbuk sekitar 30 gram dan masak sampai lunak supaya kuahnya lebih kental. Rasanya lebih ringan. Jangan tambah bumbu atau saus apa pun.");
+  }else if(proteinKeys.indexOf(key)>=0){
+    var swapZh="雞肉、豬肉或新鮮豆腐",swapId="ayam, daging babi, atau tahu segar";
+    if(key==="egg"){swapZh="新鮮豆腐或雞肉";swapId="tahu segar atau ayam"}
+    else if(key==="tofu"){swapZh="雞蛋或雞肉";swapId="telur atau ayam"}
+    else if(key==="shrimp"){swapZh="雞肉、新鮮豆腐或去骨去刺魚柳";swapId="ayam, tahu segar, atau fillet ikan tanpa tulang dan duri"}
+    else if(key==="salmon"||key==="fishfillet"||key==="wholefish"||key==="fishmeat"){
+      swapZh="雞肉、新鮮豆腐或雞蛋";swapId="ayam, tahu segar, atau telur";
+    }else if(key==="lentil"){swapZh="新鮮豆腐或雞肉";swapId="tahu segar atau ayam"}
+    else if(key==="edamame"){swapZh="新鮮豆腐、雞肉或煮腍青豆";swapId="tahu segar, ayam, atau kacang polong lunak"}
+    var amountZh=q,amountId=q;
+    if(key==="egg"){amountZh="豆腐60克或雞肉50克";amountId="tahu 60 gram atau ayam 50 gram"}
+    if(key==="lentil"){amountZh="豆腐60克或雞肉50克";amountId="tahu 60 gram atau ayam 50 gram"}
+    pair("第一選擇：用"+swapZh+" "+amountZh+" 代替，全部切細粒同煮到全熟。魚要去骨去刺並再檢查；蝦要去殼去腸、切細。",
+      "Pilihan pertama: ganti dengan "+swapId+" "+amountId+". Potong kecil-kecil dan masak sampai matang. Ikan buang tulang dan duri lalu periksa lagi; udang kupas, buang kotoran, dan potong kecil.");
+    if(hasOtherProtein){
+      pair("呢道BB餐本身仲有另一樣蛋白質；如果只係差少少，可以唔加代替品，但份量會少啲。唔肯定夠唔夠一餐，就改揀另一道BB餐。",
+        "Hidangan anak ini masih punya protein lain. Kalau hanya kurang sedikit, pengganti boleh tidak ditambah, tetapi porsinya lebih kecil. Kalau ragu cukup untuk satu kali makan, pilih menu anak lain.");
+    }else{
+      pair("呢樣係主要蛋白質，唔建議直接省略；冇合適天然代替就改揀另一道BB餐。",
+        "Ini protein utamanya, jadi tidak disarankan dihilangkan begitu saja. Kalau tidak ada pengganti alami yang cocok, pilih menu anak lain.");
+    }
+    allergen=true;
+  }else if(["rawrice","millet","pasta","potato","sweetpotato"].indexOf(key)>=0){
+    var stapleZh="",stapleId="";
+    if(key==="rawrice"){stapleZh="小米同等克數，或意粉40克，或薯仔／番薯120克";stapleId="millet dengan gram yang sama, pasta 40 gram, atau kentang / ubi jalar 120 gram"}
+    else if(key==="millet"){stapleZh="白米同等克數，或薯仔／番薯110至120克";stapleId="beras putih dengan gram yang sama, atau kentang / ubi jalar 110–120 gram"}
+    else if(key==="pasta"){stapleZh="白米或小米40克，或薯仔／番薯120克";stapleId="beras putih atau millet 40 gram, atau kentang / ubi jalar 120 gram"}
+    else if(key==="potato"){stapleZh="番薯或南瓜同等克數；如果想飽肚啲，再配白米35至40克";stapleId="ubi jalar atau labu kuning dengan gram yang sama; kalau ingin lebih mengenyangkan, tambah beras putih 35–40 gram"}
+    else{stapleZh="薯仔或南瓜同等克數；如果想飽肚啲，再配白米35至40克";stapleId="kentang atau labu kuning dengan gram yang sama; kalau ingin lebih mengenyangkan, tambah beras putih 35–40 gram"}
+    pair("第一選擇：用"+stapleZh+" 代替。意粉要煮腍再剪短；薯仔、番薯、南瓜要蒸或煮到腍再切細／壓蓉。",
+      "Pilihan pertama: ganti dengan "+stapleId+". Pasta rebus sampai lunak lalu gunting pendek. Kentang, ubi jalar, dan labu kuning kukus atau rebus sampai lunak, lalu potong kecil atau tumbuk.");
+    pair("主食唔建議省略，否則唔係完整一餐；冇代替就改揀另一道BB餐。",
+      "Makanan pokok tidak disarankan dihilangkan, karena nanti bukan makanan lengkap. Kalau tidak ada pengganti, pilih menu anak lain.");
+  }else if(key==="avocado"){
+    pair("第一選擇：用南瓜或番薯蓉 "+q+" 代替，蒸腍壓蓉拌意粉。口感冇牛油果咁滑，但有天然甜味；唔好加任何醬料。",
+      "Pilihan pertama: ganti dengan labu kuning atau ubi jalar tumbuk "+q+", kukus sampai lunak lalu campur ke pasta. Teksturnya tidak selembut alpukat, tetapi manis alaminya cukup. Jangan tambah saus apa pun.");
+  }else if(key==="apple"||key==="pear"){
+    pair("第一選擇：用另一種生果（蘋果或雪梨）"+q+" 代替，去皮去芯、切薄片並蒸到軟。亦可以用南瓜 "+q+"，味道會甜啲、口感腍啲。",
+      "Pilihan pertama: ganti dengan buah lain (apel atau pir) "+q+", kupas, buang bagian tengah, iris tipis, dan kukus sampai lunak. Bisa juga labu kuning "+q+"; rasanya lebih manis dan teksturnya lebih lunak.");
+    pair("生果唔係核心時可以唔落，但餐入面蔬菜同主食要照舊，唔好用硬生果代替。",
+      "Buah boleh tidak dipakai kalau bukan bahan utama, tetapi sayur dan makanan pokok tetap sama. Jangan ganti dengan buah keras mentah.");
+  }else{
+    var vegSwap={
+      tomato:["南瓜或紅蘿蔔蓉","labu kuning atau wortel tumbuk"],
+      carrot:["南瓜、番薯或粟米粒","labu kuning, ubi jalar, atau jagung pipil"],
+      onion:["紅蘿蔔細粒，或者直接唔落","wortel potong kecil, atau tidak usah dipakai"],
+      broccoli:["椰菜花、菜心或菠菜","kembang kol, choy sum, atau bayam"],
+      cauliflower:["西蘭花、白菜或菠菜","brokoli, sawi putih, atau bayam"],
+      cabbage:["菠菜、菜心或椰菜花","bayam, choy sum, atau kembang kol"],
+      choysum:["菠菜、白菜或西蘭花","bayam, sawi putih, atau brokoli"],
+      spinach:["菜心、白菜或西蘭花","choy sum, sawi putih, atau brokoli"],
+      pumpkin:["番薯、紅蘿蔔或薯仔","ubi jalar, wortel, atau kentang"],
+      cornkernels:["青豆或紅蘿蔔細粒","kacang polong atau wortel potong kecil"],
+      peas:["粟米粒或紅蘿蔔細粒","jagung pipil atau wortel potong kecil"],
+      mushroom:["椰菜花、紅蘿蔔或南瓜","kembang kol, wortel, atau labu kuning"],
+      wintermelon:["白菜、椰菜花或南瓜","sawi putih, kembang kol, atau labu kuning"],
+      greenbean:["椰菜花、紅蘿蔔或西蘭花","kembang kol, wortel, atau brokoli"],
+      cucumber:["煮腍椰菜花、紅蘿蔔或南瓜","kembang kol lunak, wortel, atau labu kuning"]
+    };
+    var sw=vegSwap[key];
+    if(sw){
+      pair("第一選擇：用"+sw[0]+" "+q+" 代替，切細並煮到腍。青豆同粟米要煮腍，青豆輕輕壓扁；唔好用硬生蔬菜。",
+        "Pilihan pertama: ganti dengan "+sw[1]+" "+q+", potong kecil dan masak sampai lunak. Kacang polong dan jagung harus lunak; pipihkan kacang polong pelan-pelan. Jangan pakai sayur keras mentah.");
+      pair("如果呢樣只係配菜，可以唔落，但最好補返同等份量軟蔬菜，餐先完整。",
+        "Kalau ini hanya sayur pelengkap, boleh tidak dipakai, tetapi lebih baik ganti dengan sayur lunak dalam jumlah yang sama supaya makanannya tetap lengkap.");
+    }else{
+      pair("呢樣材料未有安全嘅天然代替建議。唔好加調味料或加工食品；如果係非核心蔬菜可以唔落，否則改揀另一道BB餐。",
+        "Bahan ini belum ada pengganti alami yang aman untuk disarankan. Jangan tambah bumbu atau makanan olahan. Kalau hanya sayur pelengkap boleh tidak dipakai; kalau bahan utama, pilih menu anak lain.");
+    }
+  }
+  pair("BB安全：只用天然新鮮食材同水，完全唔落調味料。食材切細、煮腍；肉同蛋全熟；魚去骨去刺再檢查；放暖先食。",
+    "Keamanan anak: hanya bahan segar alami dan air, tanpa bumbu sama sekali. Potong kecil-kecil dan masak sampai lunak. Daging dan telur harus matang; ikan buang tulang dan duri lalu periksa lagi. Sajikan hangat.");
+  if(allergen){
+    pair("致敏提示：只在確定小朋友冇相關食物敏感先用呢個代替；唔肯定就改揀另一道BB餐。",
+      "Peringatan alergi: pakai pengganti ini hanya kalau yakin anak tidak alergi bahan terkait. Kalau ragu, pilih menu anak lain.");
+  }
+  return subResult(zh,id,"specific",allergen);
+}
+function adultSubAdvice(d,g,idx,key,lang){
+  var name=g[0],q=subQty(d,g,lang,1),qHalf=subQty(d,g,lang,0.5),qDouble=subQty(d,g,lang,2);
+  var cuisine=cuisineOf(d)[0],isSoup=subHasCat(d,"soup"),isMain=subHasCat(d,"main");
+  var zh=[],id=[],kind="specific",allergen=false;
+  function pair(z,i){zh.push(subLocalizeQty(z,"zh",g));id.push(subLocalizeQty(i,"id",g))}
+  function core(z,i){pair(z,i);kind="specific"}
+  if(d.id==="pad-thai"&&key==="tamarind"){
+    pair("第一選擇（"+servings+"人份）：用青檸汁 "+subSpoon(1.5,lang,"湯匙","sdm")+" 代替羅望子醬嘅酸味。魚露維持食譜份量約 "+subSpoon(1,lang,"湯匙","sdm")+"，糖總量約 "+subSpoon(2,lang,"茶匙","sdt")+"，加水 "+subSpoon(3,lang,"湯匙","sdm")+" 拌汁。",
+      "Pilihan pertama (untuk "+servings+" orang): pakai air jeruk nipis "+subSpoon(1.5,lang,"湯匙","sdm")+" untuk mengganti rasa asam saus asam jawa. Kecap ikan tetap sekitar "+subSpoon(1,lang,"湯匙","sdm")+" sesuai resep, gula total sekitar "+subSpoon(2,lang,"茶匙","sdt")+", dan tambahkan air "+subSpoon(3,lang,"湯匙","sdm")+" untuk membuat saus.");
+    pair("可選擇加茄汁 "+subSpoon(1,lang,"茶匙","sdt")+" 補果酸同顏色，但可以唔落。味道會清爽啲，冇羅望子嗰種圓潤酸甜果香。",
+      "Boleh tambah saus tomat "+subSpoon(1,lang,"茶匙","sdt")+" untuk rasa asam buah dan warna, tetapi boleh juga tidak pakai. Rasanya akan lebih segar, tanpa asam-manis buah yang bulat dari asam jawa.");
+    pair("先試味，唔夠酸先逐少加青檸；唔好一次過加太多魚露，免得太鹹。",
+      "Cicipi dulu. Kalau kurang asam, tambah jeruk nipis sedikit demi sedikit. Jangan langsung tambah banyak kecap ikan supaya tidak terlalu asin.");
+    return subResult(zh,id,"specific",false);
+  }
+  switch(key){
+    case "water": case "warmwater":
+      if(key==="warmwater"||d.id.indexOf("steamed-egg")>=0){
+        pair("第一選擇：用乾淨飲用水 "+q+"，份量照舊；室溫水都可以，蒸蛋口感會冇暖水咁滑。唔好用鹹高湯代替，否則好易太鹹。",
+          "Pilihan pertama: pakai air minum bersih "+q+", jumlahnya sama. Air suhu ruang boleh dipakai, tetapi telur kukus tidak selembut memakai air hangat. Jangan ganti kaldu asin karena mudah terlalu asin.");
+      }else{
+        pair("第一選擇：用乾淨飲用水 "+q+"，份量照舊。唔好用鹹高湯代替，否則好易太鹹；湯太濃就逐少加水試味。",
+          "Pilihan pertama: pakai air minum bersih "+q+", jumlahnya sama. Jangan ganti kaldu asin karena mudah terlalu asin. Kalau sup terlalu pekat, tambah air sedikit demi sedikit lalu cicipi.");
+      }
+      break;
+    case "oil":
+      if(isSoup||subHasCat(d,"steamoven")){
+        pair("湯／蒸菜入面嘅油可以直接唔落，味道清淡啲、冇咁香滑。唔使加牛油或其他脂肪補返。",
+          "Minyak di sup / kukusan boleh langsung tidak dipakai. Rasanya lebih ringan dan kurang harum lembut. Tidak perlu tambah mentega atau lemak lain.");
+      }else{
+        pair("第一選擇：用不黏鑊細火煮，炒菜時逐少加水1至2湯匙防黏。香味同脆口感會少啲，但唔使加其他脂肪；煎肉要抹乾表面先落鑊。",
+          "Pilihan pertama: masak api kecil di wajan anti lengket. Saat menumis, tambahkan air 1–2 sdm sedikit demi sedikit supaya tidak lengket. Aroma dan rasa renyahnya berkurang, tetapi tidak perlu tambah lemak lain. Untuk daging goreng, keringkan permukaannya dulu.");
+      }
+      break;
+    case "salt":
+      if(d.id==="steamed-corn"||d.id==="steamed-sweet-potato"){
+        pair("可以完全唔落鹽，食材本身有天然甜味。唔好用豉油或魚露代替，會遮住原味。",
+          "Boleh tanpa garam sama sekali karena bahannya punya manis alami. Jangan ganti kecap asin atau kecap ikan karena akan menutupi rasa aslinya.");
+      }else{
+        pair("可以先唔落鹽，煮好試味。真係淡，先加豉油或魚露半茶匙（"+servings+"人份）再試，唔好一次加太多；味道會冇咁鹹，香草同檸檬／青檸可以補清香。",
+          "Boleh masak tanpa garam dulu, lalu cicipi. Kalau benar-benar hambar, tambah kecap asin atau kecap ikan ½ sdt untuk "+servings+" orang, lalu cicipi lagi. Jangan tambah terlalu banyak sekaligus. Rasanya lebih ringan; rempah daun dan lemon / jeruk nipis bisa menambah aroma segar.");
+        allergen=true;
+      }
+      break;
+    case "sugar":
+      pair("第一選擇：用蜜糖同等茶匙數代替，或者直接唔落。唔落會少啲圓潤甜味，酸／鹹味會突出啲；泰式沙律同醬汁最好保留少少甜味平衡。",
+        "Pilihan pertama: ganti dengan madu dalam jumlah sendok teh yang sama, atau tidak usah pakai. Tanpa gula, rasa manisnya berkurang dan asam / asin lebih terasa. Untuk salad dan saus Thailand, sedikit manis tetap membantu menyeimbangkan rasa.");
+      break;
+    case "soy":
+      if(d.id==="soy-chicken"){
+        core("豉油係呢道菜主要味道，冇安全代替可以做到豉油炆雞。唔建議硬代替；買返豉油，或者改揀薑蔥蒸雞髀。只用鹽水炆會變成鹹雞，唔係同一道菜。",
+          "Kecap asin adalah rasa utama hidangan ini. Tidak ada pengganti aman yang bisa membuat ayam semur kecap yang sama. Jangan dipaksakan; beli kecap asin atau pilih ayam kukus jahe daun bawang. Air garam saja akan jadi ayam asin, bukan hidangan yang sama.");
+      }else{
+        pair("第一選擇：每1湯匙豉油改用鹽約四分一茶匙加水2茶匙，先落一半試味。顏色會淡啲、豆香少啲；唔好用魚露同等份量代替，會太鹹同有海鮮味。",
+          "Pilihan pertama: untuk tiap 1 sdm kecap asin, pakai garam sekitar ¼ sdt ditambah air 2 sdt. Masukkan separuh dulu lalu cicipi. Warnanya lebih pucat dan aroma kedelainya berkurang. Jangan ganti kecap ikan dengan jumlah yang sama karena terlalu asin dan beraroma makanan laut.");
+      }
+      break;
+    case "blackpepper": case "pepper":
+      pair("可以唔落，辣香會少啲。想補香，用另一種胡椒粉約一半份量（"+qHalf+"）就夠，唔好加辣椒粉扮黑椒，味道唔同。",
+        "Boleh tidak pakai; aroma pedasnya berkurang. Kalau ingin tetap harum, pakai lada jenis lain sekitar separuhnya ("+qHalf+"). Jangan ganti bubuk cabai karena rasanya berbeda.");
+      break;
+    case "oystersauce":
+      pair("第一選擇：用豉油2茶匙、糖半茶匙、水1茶匙代替1湯匙蠔油（"+servings+"人份按比例）。會鹹啲、冇咁濃稠，所以其他鹽要減少，先試味。",
+        "Pilihan pertama: ganti 1 sdm saus tiram dengan kecap asin 2 sdt, gula ½ sdt, dan air 1 sdt (sesuaikan untuk "+servings+" orang). Rasanya lebih asin dan tidak sekental saus tiram, jadi kurangi garam lain dan cicipi dulu.");
+      allergen=true;break;
+    case "blackbean":
+      core("豆豉係主要鹹香，冇豆豉唔建議用豉油硬代替成同一味道。可以改做蒜蓉蒸法：蒜蓉1湯匙、豉油2茶匙、糖半茶匙；味道會清啲。想食豆豉味就買返或改揀另一道。",
+        "Tauco hitam adalah aroma asin utamanya. Tanpa itu, kecap asin tidak bisa membuat rasa yang sama. Bisa diubah jadi kukus bawang putih: bawang putih cincang 1 sdm, kecap asin 2 sdt, gula ½ sdt; rasanya lebih ringan. Kalau ingin rasa tauco, beli bahannya atau pilih hidangan lain.");
+      allergen=true;break;
+    case "fermentedtofu":
+      core("腐乳係核心味道，冇安全代替。唔建議用芝士、味噌或豉油亂配；買返腐乳，或者改揀蒜蓉／薑蔥做法。",
+        "Tahu fermentasi adalah rasa intinya dan tidak ada pengganti aman. Jangan ganti keju, miso, atau kecap asin sembarangan. Beli tahu fermentasi atau pilih cara masak bawang putih / jahe daun bawang.");
+      allergen=true;break;
+    case "honey":
+      pair("第一選擇：每1湯匙蜜糖改用糖2茶匙加水1茶匙，煮到溶先淋面。甜味差唔多，但少咗花香同光澤；唔落都可以，表面冇咁焦香。",
+        "Pilihan pertama: tiap 1 sdm madu ganti gula 2 sdt ditambah air 1 sdt, masak sampai larut lalu siramkan. Manisnya mirip, tetapi aroma bunga dan kilapnya berkurang. Boleh juga tidak pakai; permukaan tidak seharum karamel.");
+      break;
+    case "fishsauce":
+      if(cuisine==="thai"&&(d.id.indexOf("salad")>=0||d.id==="lettuce-pork-wraps"||d.id==="thai-steamed-fish"||d.id==="thai-pork-neck")){
+        pair("第一選擇：用豉油約魚露份量三分二（約 "+subQty(d,g,lang,0.67)+"）加青檸汁1茶匙，先試味。鹹鮮會少啲、豆香多啲；唔好再加鹽。",
+          "Pilihan pertama: pakai kecap asin sekitar dua pertiga jumlah kecap ikan (sekitar "+subQty(d,g,lang,0.67)+") ditambah air jeruk nipis 1 sdt, lalu cicipi. Rasa gurih lautnya berkurang dan aroma kedelainya lebih terasa. Jangan tambah garam lagi.");
+      }else if(isSoup||d.id.indexOf("curry")>=0){
+        pair("第一選擇：先唔落魚露，煮好試味；淡先加鹽四分一茶匙或豉油1茶匙（"+servings+"人份），逐少加。湯／咖喱會少啲海鮮鮮味，但唔會太鹹。",
+          "Pilihan pertama: masak tanpa kecap ikan dulu, lalu cicipi. Kalau hambar, tambah garam ¼ sdt atau kecap asin 1 sdt untuk "+servings+" orang, sedikit demi sedikit. Sup / kari akan kurang gurih laut, tetapi tidak terlalu asin.");
+      }else{
+        pair("第一選擇：用豉油約魚露份量三分二（約 "+subQty(d,g,lang,0.67)+"）代替，糖照舊。味道會變得似中式炒法，泰式鮮味少啲；唔好額外加鹽。",
+          "Pilihan pertama: ganti dengan kecap asin sekitar dua pertiga jumlah kecap ikan (sekitar "+subQty(d,g,lang,0.67)+"), gula tetap sama. Rasanya jadi lebih seperti tumisan Cina dan gurih Thailand-nya berkurang. Jangan tambah garam lagi.");
+      }
+      allergen=true;break;
+    case "lime":
+      pair("第一選擇：用檸檬汁同等份量代替（約 "+q+" 檸檬，逐少加）。酸味接近，但冇青檸咁清香。唔好用白醋同等份量，會太嗆；真係冇檸檬，先用白醋一半份量加水稀釋。",
+        "Pilihan pertama: ganti dengan air lemon dalam jumlah yang sama (sekitar "+q+" lemon, tambahkan sedikit demi sedikit). Asamnya mirip, tetapi aromanya tidak sesegar jeruk nipis. Jangan pakai cuka putih dengan jumlah yang sama karena terlalu tajam. Kalau tidak ada lemon, pakai cuka separuhnya dan encerkan dengan air.");
+      if(isMain)pair("炒飯／炒粉最後唧青檸嗰部分可以唔落，味道冇咁清爽，但唔影響煮熟。",
+        "Untuk nasi / mi goreng, jeruk nipis yang diperas di akhir boleh tidak pakai. Rasanya kurang segar, tetapi tidak memengaruhi kematangan.");
+      break;
+    case "lemon":
+      pair("第一選擇：用青檸同等份量代替，逐少加。酸香會強啲；焗雞翼／魚上面嘅檸檬片可以唔落，表面少啲清香。",
+        "Pilihan pertama: ganti dengan jeruk nipis dalam jumlah yang sama, tambahkan sedikit demi sedikit. Aroma asamnya lebih kuat. Irisan lemon di atas sayap ayam / ikan boleh tidak dipakai; aroma segarnya berkurang.");
+      break;
+    case "lemongrass":
+      pair("第一選擇：可以唔落，再加青檸皮碎半茶匙同芫荽莖2條（如果有）補清香。唔好用薑代替香茅，味道會變中式。湯／醃肉會少啲檸檬草香，但仍然煮得。",
+        "Pilihan pertama: boleh tidak pakai, lalu tambahkan parutan kulit jeruk nipis ½ sdt dan 2 batang ketumbar kalau ada untuk aroma segar. Jangan ganti jahe karena rasanya jadi masakan Cina. Sup / marinasi akan kurang aroma serai, tetapi tetap bisa dimasak.");
+      break;
+    case "limeleaf":
+      pair("第一選擇：用青檸皮碎半茶匙代替2片檸檬葉，最後先落。香氣冇咁濃；亦可以直接唔落，唔好用月桂葉代替，味道唔同。",
+        "Pilihan pertama: ganti 2 lembar daun jeruk dengan parutan kulit jeruk nipis ½ sdt, masukkan di akhir. Aromanya tidak sekuat daun jeruk. Boleh juga tidak pakai. Jangan ganti daun salam karena rasanya berbeda.");
+      break;
+    case "basil":
+      if(d.id.indexOf("basil")>=0){
+        core("金不換係呢道菜主要香氣，冇就唔係同一道菜。唔建議用菠菜扮金不換；買返金不換，或者改揀蒜蓉炒牛肉／雞。真係要煮，可以唔落，變成蒜香炒肉，味道會平淡啲。",
+          "Kemangi Thailand adalah aroma utama hidangan ini. Tanpa itu, hidangannya tidak sama. Jangan ganti bayam untuk meniru kemangi. Beli kemangi Thailand atau pilih tumis sapi / ayam bawang putih. Kalau tetap dimasak, boleh tanpa kemangi dan jadi tumis daging bawang putih yang lebih sederhana.");
+      }else{
+        pair("咖喱入面嘅金不換可以唔落，最後灑少少芫荽葉補清香就得。唔好用菠菜代替，菠菜冇金不換香氣，只會多咗菜味。",
+          "Kemangi Thailand di dalam kari boleh tidak dipakai. Taburi sedikit daun ketumbar di akhir untuk aroma segar. Jangan ganti bayam karena bayam tidak punya aroma kemangi dan hanya menambah rasa sayur.");
+      }
+      break;
+    case "coconut":
+      pair("第一選擇：用牛奶約椰漿份量三分二加水三分一代替（總量約 "+q+"），細火煮，唔好大滾。會少咗椰香、奶味多啲；唔想用奶，就用水加南瓜／薯仔蓉令湯杰啲，味道會清淡好多。",
+        "Pilihan pertama: ganti dengan susu sekitar dua pertiga jumlah santan ditambah air sepertiganya (total sekitar "+q+"), masak api kecil dan jangan sampai mendidih besar. Aroma kelapanya berkurang dan rasa susunya lebih terasa. Kalau tidak ingin susu, pakai air ditambah labu / kentang tumbuk supaya lebih kental; rasanya jauh lebih ringan.");
+      allergen=true;break;
+    case "currygreen": case "curryred": case "curryyellow": case "curry":
+      core("咖喱醬係核心味道。第一選擇係用另一種泰式咖喱醬同等份量（"+q+"），但辣度同香氣會唔同：青咖喱最清香、紅咖喱較濃、黃咖喱較溫和。冇任何咖喱醬就唔建議用冬陰功醬或辣椒粉硬代替，買返或改揀另一道。",
+        "Pasta kari adalah rasa intinya. Pilihan pertama adalah pasta kari Thailand warna lain dengan jumlah yang sama ("+q+"), tetapi pedas dan aromanya berbeda: hijau paling segar, merah lebih pekat, kuning lebih lembut. Kalau tidak ada pasta kari sama sekali, jangan paksa ganti pasta tom yum atau bubuk cabai. Beli bahannya atau pilih hidangan lain.");
+      break;
+    case "tomyum":
+      core("冬陰功醬係呢煲湯核心，冇安全代替可以做到同一味道。唔建議硬代替；買返冬陰功醬，或者改揀泰式椰汁雞湯。真係要煮現有材料，可以保留香茅、檸檬葉、青檸同魚露，做清湯版泰式蝦湯，但唔好再加多魚露，味道會淡啲。",
+        "Pasta tom yum adalah inti sup ini. Tidak ada pengganti aman yang rasanya sama. Jangan dipaksakan; beli pasta tom yum atau pilih sup ayam santan Thailand. Kalau tetap memakai bahan yang ada, pertahankan serai, daun jeruk, jeruk nipis, dan kecap ikan untuk sup udang Thailand versi bening, tetapi jangan tambah kecap ikan lagi. Rasanya akan lebih ringan.");
+      break;
+    case "tamarind":
+      pair("第一選擇：用青檸汁約羅望子醬份量（"+q+"）代替酸味，糖照舊，先試味再逐少加青檸。味道清爽啲，冇羅望子圓潤果香；唔好加多魚露補味。",
+        "Pilihan pertama: ganti rasa asamnya dengan air jeruk nipis sekitar jumlah saus asam jawa ("+q+"), gula tetap sama. Cicipi dulu lalu tambah jeruk nipis sedikit demi sedikit. Rasanya lebih segar tanpa aroma buah asam jawa yang bulat. Jangan tambah kecap ikan untuk menutupi rasa.");
+      break;
+    case "kimchi":
+      if(d.id==="korean-beef-rice"){
+        pair("泡菜喺呢道飯主要係配菜，可以唔落，或者用青瓜片加少少醋同糖拌5分鐘做清爽配菜。味道唔係泡菜發酵酸辣，但唔影響牛肉飯。",
+          "Kimchi di nasi ini terutama pelengkap, jadi boleh tidak dipakai. Bisa juga pakai irisan mentimun dicampur sedikit cuka dan gula selama 5 menit sebagai pelengkap segar. Rasanya bukan asam pedas fermentasi kimchi, tetapi tidak mengganggu nasi sapi.");
+      }else{
+        core("泡菜係呢道菜核心酸辣味，冇安全代替。唔建議用新鮮白菜加辣醬扮泡菜；買返泡菜，或者改揀韓式炒豬肉／嫩豆腐鍋。真係要煮，可以用白菜同等份量加韓式辣醬1湯匙、醋1茶匙、糖1茶匙，變成辣炒白菜，唔係泡菜味。",
+          "Kimchi adalah rasa asam pedas inti hidangan ini dan tidak ada pengganti aman. Jangan meniru kimchi dengan sawi segar dan saus cabai. Beli kimchi atau pilih tumis babi Korea / sup tahu lembut. Kalau tetap dimasak, pakai sawi putih jumlah yang sama ditambah saus cabai Korea 1 sdm, cuka 1 sdt, dan gula 1 sdt; hasilnya tumis sawi pedas, bukan rasa kimchi.");
+      }
+      break;
+    case "gochujang":
+      if(d.id==="bibimbap"){
+        pair("拌飯可以唔落韓式辣醬，改用豉油2茶匙、麻油1茶匙、糖半茶匙拌飯。味道鹹香清淡啲，冇辣甜醬香；唔好加茄汁扮辣醬。",
+          "Bibimbap boleh tanpa saus cabai Korea. Ganti saus campurannya dengan kecap asin 2 sdt, minyak wijen 1 sdt, dan gula ½ sdt. Rasanya gurih ringan tanpa manis pedas saus cabai. Jangan ganti saus tomat.");
+        allergen=true;
+      }else if(d.id==="korean-chicken-wings"){
+        pair("第一選擇：改做蒜香醬油雞翼，用豉油1湯匙、糖2茶匙、蒜蓉1茶匙、水1湯匙收汁。冇辣味同發酵甜香，但仍然好食；唔好加辣椒粉扮韓式辣醬。",
+          "Pilihan pertama: ubah jadi sayap ayam kecap bawang putih dengan kecap asin 1 sdm, gula 2 sdt, bawang putih cincang 1 sdt, dan air 1 sdm, masak sampai saus mengental. Tidak pedas dan tanpa aroma fermentasi manis, tetapi tetap enak. Jangan ganti bubuk cabai.");
+        allergen=true;
+      }else{
+        pair("第一選擇：每1湯匙韓式辣醬用辣椒粉／辣椒碎1茶匙、糖2茶匙、豉油1茶匙、水1湯匙拌勻，先落一半試味。辣甜接近，但冇發酵豆香，顏色淡啲；唔食辣就直接唔落，改蒜蓉豉油味。",
+          "Pilihan pertama: tiap 1 sdm saus cabai Korea ganti bubuk / serpihan cabai 1 sdt, gula 2 sdt, kecap asin 1 sdt, dan air 1 sdm. Masukkan separuh dulu lalu cicipi. Manis pedasnya mirip, tetapi tanpa aroma fermentasi kedelai dan warnanya lebih pucat. Kalau tidak makan pedas, tidak usah pakai dan buat rasa kecap bawang putih.");
+        allergen=true;
+      }
+      break;
+    case "doenjang":
+      core("韓式大醬係呢煲湯核心。第一選擇係日式味噌同等份量（"+q+"），先落三分二試味，因為鹹度唔同。冇味噌就唔建議用豉油或韓式辣醬代替，買返大醬或者改揀白菜豆腐湯。",
+        "Pasta kedelai Korea adalah inti sup ini. Pilihan pertama adalah miso Jepang dengan jumlah yang sama ("+q+"), masukkan dua pertiga dulu lalu cicipi karena asinnya berbeda. Kalau tidak ada miso, jangan ganti kecap asin atau saus cabai Korea. Beli pasta kedelai atau pilih sup sawi tahu.");
+      allergen=true;break;
+    case "sesameoil":
+      pair("可以唔落，或者用普通油同等份量煮，起碟灑芝麻1茶匙補香。唔好加多普通油扮麻油，會油膩；涼拌菜唔落麻油會清淡啲。",
+        "Boleh tidak pakai, atau masak dengan minyak biasa dalam jumlah yang sama lalu taburi wijen 1 sdt saat disajikan. Jangan tambah banyak minyak biasa untuk meniru minyak wijen karena jadi berminyak. Sayur dingin tanpa minyak wijen rasanya lebih ringan.");
+      allergen=true;break;
+    case "sesame":
+      pair("芝麻多數係裝飾同增香，可以唔落，味道影響好少。唔好用花生碎代替所有韓式菜，味道會變；真係想有脆口，先少量灑花生碎。",
+        "Wijen biasanya hanya taburan dan aroma, jadi boleh tidak pakai. Pengaruh rasanya kecil. Jangan ganti kacang tanah cincang untuk semua masakan Korea karena rasanya berubah. Kalau memang ingin renyah, taburi sedikit saja.");
+      allergen=true;break;
+    case "cheese":
+      if(d.id.indexOf("cheese-baked")>=0){
+        core("芝士係呢道焗菜主要味道。可以用另一種芝士同等份量（"+q+"）；冇芝士就唔建議用牛奶扮芝士面。可以唔落芝士，改蒜蓉焗蔬菜，表面冇拉絲同奶香，味道清淡啲。",
+          "Keju adalah rasa utama panggangan ini. Bisa pakai keju jenis lain dengan jumlah yang sama ("+q+"). Kalau tidak ada keju, jangan meniru lapisan keju dengan susu. Boleh panggang sayur dengan bawang putih tanpa keju; tidak ada lelehan keju dan aroma susunya berkurang.");
+      }else{
+        pair("芝士面可以唔落，或者用另一種芝士同等份量（"+q+"）。唔落表面冇咁香濃，但蕃茄／肉汁味道仍然夠；唔好加多鹽補芝士鹹味。",
+          "Lapisan keju boleh tidak dipakai, atau pakai keju jenis lain dengan jumlah yang sama ("+q+"). Tanpa keju, permukaannya kurang gurih, tetapi rasa tomat / saus daging tetap cukup. Jangan tambah garam untuk mengganti asin keju.");
+      }
+      allergen=true;break;
+    case "milk":
+      if(d.id==="mashed-potato"){
+        pair("第一選擇：用水或烚薯仔水 "+q+" 代替，趁熱壓蓉。口感冇咁滑同少奶香；想滑啲可以加牛油多5克，但唔好加太多油脂。",
+          "Pilihan pertama: ganti dengan air atau air rebusan kentang "+q+", tumbuk selagi panas. Teksturnya kurang lembut dan aroma susunya berkurang. Kalau ingin lebih lembut, tambah mentega 5 gram, tetapi jangan tambah terlalu banyak lemak.");
+        allergen=true;
+      }else if(d.id==="hamburger-steak"){
+        pair("牛奶係浸麵包用，可以用水 "+q+" 代替。肉餅冇咁軟香，但唔影響成形；麵包要浸軟再揸乾少少。",
+          "Susu dipakai untuk merendam roti, jadi bisa diganti air "+q+". Steak dagingnya kurang lembut dan harum, tetapi tetap bisa dibentuk. Roti rendam sampai lunak lalu peras sedikit.");
+      }else{
+        pair("第一選擇：用水 "+q+" 代替，再將部分蘑菇／南瓜壓蓉令湯杰啲。味道冇咁 creamy；唔好用椰漿同等份量代替西式湯，會變泰式椰香。",
+          "Pilihan pertama: ganti dengan air "+q+", lalu tumbuk sebagian jamur / labu supaya sup lebih kental. Rasanya kurang creamy. Jangan ganti santan dengan jumlah yang sama untuk sup Barat karena jadi beraroma kelapa Thailand.");
+      }
+      break;
+    case "cream":
+      pair("第一選擇：每200毫升忌廉用牛奶180毫升加牛油10克代替，細火煮，唔好大滾。冇咁濃滑；想杰啲，將部分材料壓蓉，唔好加多鹽糖。",
+        "Pilihan pertama: tiap 200 ml krim ganti susu 180 ml ditambah mentega 10 gram, masak api kecil dan jangan mendidih besar. Rasanya kurang kental dan lembut. Kalau ingin lebih kental, tumbuk sebagian bahan. Jangan tambah garam atau gula.");
+      allergen=true;break;
+    case "butter":
+      if(d.id==="garlic-bread"){
+        pair("第一選擇：用油約牛油份量三分二（約 "+subQty(d,g,lang,0.67)+"）拌蒜蓉搽麵包。會變蒜香油多士，冇牛油奶香；唔好搽太多油，會淋。",
+          "Pilihan pertama: pakai minyak sekitar dua pertiga jumlah mentega (sekitar "+subQty(d,g,lang,0.67)+") dicampur bawang putih untuk dioles ke roti. Hasilnya roti bawang putih berminyak tanpa aroma susu mentega. Jangan oles terlalu banyak supaya tidak lembek.");
+      }else if(isSoup||d.id==="mashed-potato"){
+        pair("第一選擇：用油約牛油份量三分二（約 "+subQty(d,g,lang,0.67)+"）起鑊／拌蓉，或者直接唔落。香味同滑口感少啲，但唔使加其他奶製品。",
+          "Pilihan pertama: pakai minyak sekitar dua pertiga jumlah mentega (sekitar "+subQty(d,g,lang,0.67)+") untuk menumis / mencampur tumbukan, atau tidak usah pakai. Aroma dan kelembutannya berkurang, tetapi tidak perlu produk susu lain.");
+      }else{
+        pair("第一選擇：用油約牛油份量三分二（約 "+subQty(d,g,lang,0.67)+"）煎煮，最後唧檸檬補清香。冇牛油奶香，表面冇咁金黃；唔好加多油。",
+          "Pilihan pertama: masak dengan minyak sekitar dua pertiga jumlah mentega (sekitar "+subQty(d,g,lang,0.67)+"), lalu peras lemon di akhir untuk aroma segar. Tidak ada aroma susu mentega dan warnanya kurang keemasan. Jangan tambah minyak terlalu banyak.");
+      }
+      break;
+    case "breadcrumbs":
+      pair("第一選擇：用方包烘乾壓碎同等份量（"+q+"）代替。脆口接近，但冇麵包糠咁均勻；唔落都可以，表面冇咁脆。",
+        "Pilihan pertama: ganti dengan roti tawar yang dipanggang kering lalu dihancurkan, jumlahnya sama ("+q+"). Renyahnya mirip, tetapi tidak serata tepung roti. Boleh juga tidak pakai; permukaannya kurang renyah.");
+      break;
+    case "herbs": case "coriander": case "mint":
+      pair("香草多數係最後增香，可以唔落。想補清香，用蔥花或芫荽少量（約1湯匙）按菜式揀；唔好用薄荷代替金不換，亦唔好用芫荽代替薄荷，味道差好遠。",
+        "Rempah daun biasanya untuk aroma akhir, jadi boleh tidak pakai. Kalau ingin aroma segar, pakai sedikit daun bawang atau daun ketumbar sekitar 1 sdm sesuai hidangan. Jangan ganti mint untuk kemangi Thailand, dan jangan ganti ketumbar untuk mint karena rasanya jauh berbeda.");
+      break;
+    case "garlic":
+      if(d.id==="garlic-bread"||d.id==="garlic-butter-shrimp"||d.id.indexOf("garlic-")===0){
+        pair("蒜蓉係主要香氣。第一選擇用乾蔥碎約同等湯匙數代替，香味甜啲、冇咁辛香；冇乾蔥就唔落，改檸檬／蔥花清香，唔好用薑扮蒜蓉。",
+          "Bawang putih adalah aroma utamanya. Pilihan pertama adalah bawang merah cincang dalam jumlah sendok yang sama; aromanya lebih manis dan kurang tajam. Kalau tidak ada, boleh tidak pakai dan ganti aroma segar lemon / daun bawang. Jangan ganti jahe untuk meniru bawang putih.");
+      }else{
+        pair("可以唔落，或者用乾蔥碎約同等份量代替。香味會甜啲、冇咁濃；唔影響煮熟。",
+          "Boleh tidak pakai, atau ganti bawang merah cincang dalam jumlah yang sama. Aromanya lebih manis dan kurang kuat. Tidak memengaruhi kematangan.");
+      }
+      break;
+    case "ginger":
+      pair("可以唔落，或者用蔥白2段拍扁補香。魚／湯會少啲去腥暖香；唔好用蒜頭同等份量代替薑，味道會變。",
+        "Boleh tidak pakai, atau pakai 2 potong bagian putih daun bawang yang digeprek untuk aroma. Ikan / sup akan kurang aroma hangat pengurang bau amis. Jangan ganti bawang putih dengan jumlah yang sama karena rasanya berubah.");
+      break;
+    case "scallion":
+      pair("蔥多數係增香同顏色，可以唔落。想補香，用芫荽少量或者乾蔥碎1茶匙；薑蔥菜冇蔥會少啲清香，但仍然煮得。",
+        "Daun bawang biasanya untuk aroma dan warna, jadi boleh tidak pakai. Kalau ingin aroma, pakai sedikit daun ketumbar atau bawang merah cincang 1 sdt. Hidangan jahe daun bawang tanpa daun bawang kurang segar, tetapi tetap bisa dimasak.");
+      break;
+    case "shallot":
+      pair("第一選擇：用洋蔥碎同等份量代替，味道甜啲、水分多啲；沙律入面可以唔落，脆香會少啲。",
+        "Pilihan pertama: ganti bawang bombai cincang dalam jumlah yang sama. Rasanya lebih manis dan lebih berair. Di salad boleh tidak pakai; aroma renyahnya berkurang.");
+      break;
+    case "chili":
+      pair("可以直接唔落，呢個係最安全做法。味道冇辣香，但其他酸甜鹹味照舊；想食辣嘅人另外加辣椒，唔好成煲加辣粉。",
+        "Boleh langsung tidak pakai; ini cara paling aman. Tidak ada aroma pedas, tetapi rasa asam, manis, dan asin lain tetap sama. Yang suka pedas bisa tambah cabai terpisah. Jangan tambahkan bubuk cabai ke seluruh masakan.");
+      break;
+    case "shiitake":
+      pair("第一選擇：用新鮮蘑菇約同等浸軟後份量代替，或者唔落。鮮味同菇香會淡啲；蒸雞／肉餅冇冬菇仍然成立，唔好加多豉油補鮮味。",
+        "Pilihan pertama: ganti jamur segar sekitar jumlah shiitake setelah direndam, atau tidak usah pakai. Rasa gurih dan aroma jamurnya lebih ringan. Ayam kukus / daging cincang kukus tetap bisa dibuat tanpa shiitake. Jangan tambah kecap asin untuk menutupi rasa.");
+      break;
+    case "woodear":
+      pair("可以唔落，或者用蘑菇切絲同等份量代替爽脆口感。湯味影響好少；唔好用粉絲扮木耳，口感唔同。",
+        "Boleh tidak pakai, atau ganti jamur iris dalam jumlah yang sama untuk tekstur renyah. Rasa sup hampir tidak berubah. Jangan ganti soun untuk meniru jamur kuping karena teksturnya berbeda.");
+      break;
+    case "driedcabbage": case "driedoyster": case "goji": case "dates": case "yam":
+      pair("呢樣係湯入面嘅配料／提味材料，可以唔落，或者用紅蘿蔔、粟米、蓮藕等同等份量補湯料。味道會清淡啲；唔好加鹽或糖扮返原本甜鮮味。",
+        "Bahan ini pelengkap / penambah rasa di sup. Boleh tidak dipakai, atau ganti wortel, jagung, akar teratai, dan sejenisnya dalam jumlah yang sama. Rasanya lebih ringan. Jangan tambah garam atau gula untuk meniru manis gurih aslinya.");
+      if(key==="driedoyster")allergen=true;
+      break;
+    case "seaweed":
+      if(d.id==="korean-kimbap"){
+        core("紫菜係飯卷外皮，冇就唔係紫菜飯卷。唔建議用生菜包飯扮飯卷；可以改做韓式拌飯碗，材料照舊，麻油芝麻照落。想食飯卷就買返紫菜。",
+          "Rumput laut adalah kulit kimbap. Tanpa itu, bukan kimbap. Jangan bungkus nasi dengan selada untuk meniru kimbap. Ubah jadi nasi campur Korea dalam mangkuk dengan bahan yang sama, minyak wijen dan wijen tetap dipakai. Kalau ingin kimbap, beli rumput laut.");
+        allergen=true;
+      }else{
+        pair("紫菜蛋花湯冇紫菜可以唔落，改加菠菜或生菜約50克做蛋花菜湯。海味少啲，但清淡一樣；唔好加多鹽。",
+          "Sup telur rumput laut tanpa rumput laut boleh diganti bayam atau selada sekitar 50 gram jadi sup telur sayur. Aroma lautnya berkurang, tetapi tetap ringan. Jangan tambah garam.");
+      }
+      break;
+    case "seaweedsoup":
+      core("乾海帶係海帶湯核心，冇安全代替。唔建議用紫菜同等份量煮湯，口感同味道都唔同；買返乾海帶，或者改揀韓式牛肉湯／白菜豆腐湯。",
+        "Rumput laut kering adalah inti sup miyeok dan tidak ada pengganti aman. Jangan rebus rumput laut lembaran dengan jumlah yang sama karena tekstur dan rasanya berbeda. Beli rumput laut kering atau pilih sup sapi Korea / sup sawi tahu.");
+      break;
+    case "fishcake":
+      pair("第一選擇：用硬豆腐同等份量（"+q+"）代替，入鍋後輕手拌，唔好煮太耐。口感冇魚糕彈牙同鮮味；亦可以唔落，多加椰菜同等份量。",
+        "Pilihan pertama: ganti tahu keras dalam jumlah yang sama ("+q+"), aduk pelan setelah masuk dan jangan masak terlalu lama. Teksturnya tidak sekenyal fish cake dan kurang gurih. Boleh juga tidak pakai, tambah kubis dalam jumlah yang sama.");
+      allergen=true;break;
+    case "saltedegg":
+      pair("第一選擇：用新鮮雞蛋1隻代替鹹蛋，鹽只加四分一茶匙試味。冇鹹蛋沙香同鹹鮮，肉餅／湯會清淡啲；唔好加多鹽扮鹹蛋。",
+        "Pilihan pertama: ganti telur asin dengan 1 telur segar, garam hanya ¼ sdt lalu cicipi. Tidak ada aroma gurih asin telur asin; daging cincang / sup jadi lebih ringan. Jangan tambah banyak garam untuk meniru telur asin.");
+      allergen=true;break;
+    case "driedshrimp":
+      pair("蝦米主要係鹹鮮同脆口，可以唔落。沙律味道會清爽啲；唔好加多魚露補，免得太鹹。想有脆口可以加花生碎少量，但味道會唔同。",
+        "Udang kering terutama memberi gurih asin dan renyah, jadi boleh tidak pakai. Salad jadi lebih segar. Jangan tambah kecap ikan untuk menutupi rasa supaya tidak terlalu asin. Kalau ingin renyah, tambah sedikit kacang tanah cincang, tetapi rasanya berbeda.");
+      allergen=true;break;
+    case "peanut": case "cashew":
+      if(isSoup){
+        pair("湯入面嘅果仁可以唔落，或者用蓮藕／紅蘿蔔同等份量補湯料。湯冇咁香濃同粉糯；唔好用其他果仁亂代替，除非確定冇敏感。",
+          "Kacang di dalam sup boleh tidak dipakai, atau ganti akar teratai / wortel dalam jumlah yang sama. Sup kurang harum dan lembut. Jangan ganti kacang lain sembarangan kecuali yakin tidak alergi.");
+      }else{
+        pair("果仁碎主要係脆口同香味，可以唔落。唔好用芝麻同等份量代替，會太香同油；真係想脆口，只灑芝麻1茶匙。",
+          "Kacang cincang terutama untuk renyah dan aroma, jadi boleh tidak pakai. Jangan ganti wijen dengan jumlah yang sama karena terlalu harum dan berminyak. Kalau ingin renyah, taburi wijen 1 sdt saja.");
+      }
+      allergen=true;break;
+    case "egg":
+      if(d.id==="steamed-egg"||d.id==="tomato-egg"||d.id==="korean-egg-roll"||d.id==="korean-steamed-egg"||d.id==="thai-steamed-egg"){
+        core("雞蛋係呢道菜核心，冇安全代替可以做到同一口感。唔建議用豆腐扮蒸蛋／蛋卷；買返雞蛋，或者改揀豆腐菜。蕃茄炒蛋冇蛋可以改蕃茄炆豆腐，但唔係同一道菜。",
+          "Telur adalah inti hidangan ini. Tidak ada pengganti aman dengan tekstur yang sama. Jangan meniru telur kukus / telur gulung dengan tahu. Beli telur atau pilih hidangan tahu. Tomat tumis telur tanpa telur bisa diubah jadi tahu semur tomat, tetapi bukan hidangan yang sama.");
+      }else if(d.id==="hamburger-steak"||d.id==="thai-fish-cakes"||d.id==="lotus-pork-meatballs"||d.id==="pork-patty"||d.id==="salted-egg-pork-patty"){
+        pair("雞蛋喺呢度主要係黏合。第一選擇用麵包糠／方包碎2湯匙加水2湯匙拌入肉餡，雪15分鐘先煎／蒸。口感冇咁滑，煎嗰陣要輕手；唔好加多麵粉，會實。",
+          "Telur di sini terutama sebagai pengikat. Pilihan pertama adalah tepung roti / roti hancur 2 sdm ditambah air 2 sdm dicampur ke adonan daging, dinginkan 15 menit sebelum digoreng / dikukus. Teksturnya kurang lembut, jadi balik pelan-pelan. Jangan tambah banyak tepung karena jadi padat.");
+        allergen=true;
+      }else if(d.id==="japchae"||d.id==="bibimbap"||d.id==="corn-pork-rice"||d.id==="veg-fried-rice"||d.id.indexOf("fried-rice")>=0||d.id==="pad-thai"){
+        pair("雞蛋喺呢度係配料，可以唔落，或者用硬豆腐同等份量切粒煎香代替。顏色同蛋香少啲，但主食同其他材料照舊；唔好加多油煎豆腐。",
+          "Telur di sini pelengkap, jadi boleh tidak dipakai atau ganti tahu keras potong kotak dalam jumlah yang sama lalu goreng sampai harum. Warna dan aroma telurnya berkurang, tetapi makanan pokok dan bahan lain tetap sama. Jangan tambah banyak minyak untuk menggoreng tahu.");
+        allergen=true;
+      }else{
+        pair("第一選擇：用硬豆腐同等份量代替，或者唔落。蛋香同滑口感會少啲；湯入面冇蛋花會清啲，唔影響其他材料煮熟。",
+          "Pilihan pertama: ganti tahu keras dalam jumlah yang sama, atau tidak usah pakai. Aroma telur dan tekstur lembutnya berkurang. Sup tanpa telur kocok jadi lebih bening dan tidak memengaruhi bahan lain.");
+        allergen=true;
+      }
+      break;
+    case "tofu":
+      if(d.id==="pad-thai"){
+        pair("金邊粉入面嘅豆腐係配料，可以唔落，或者用雞肉同等份量代替。口感少啲豆香；唔好加多花生補。",
+          "Tahu di pad thai adalah pelengkap, jadi boleh tidak dipakai atau ganti ayam dalam jumlah yang sama. Aroma kedelainya berkurang. Jangan tambah kacang tanah untuk menutupi rasa.");
+      }else if(d.id==="mapo-tofu"||d.id==="korean-doenjang-soup"||d.id==="korean-tofu-stew"||d.id==="cabbage-tofu-soup"||d.id==="fish-tofu-soup"||d.id==="steamed-tofu-fish"||d.id==="kimchi-tofu-soup"){
+        pair("豆腐係主要材料。第一選擇用雞蛋2隻蒸熟切件，或者雞肉同等份量代替；湯／鍋會冇咁滑同少豆香。嫩豆腐鍋冇豆腐建議改揀另一道，唔好用芝士扮豆腐。",
+          "Tahu adalah bahan utama. Pilihan pertama adalah 2 telur kukus potong-potong, atau ayam dalam jumlah yang sama. Sup / panci jadi kurang lembut dan aroma kedelainya berkurang. Sup tahu lembut tanpa tahu lebih baik pilih hidangan lain. Jangan ganti keju untuk meniru tahu.");
+        allergen=true;
+      }else{
+        pair("第一選擇：用雞蛋或雞肉同等份量代替。口感冇豆腐滑；煮嘅時間按新材料調整，肉要全熟、蛋要凝固。",
+          "Pilihan pertama: ganti telur atau ayam dalam jumlah yang sama. Teksturnya tidak selembut tahu. Sesuaikan waktu masak dengan bahan baru; daging harus matang dan telur harus mengeras.");
+        allergen=true;
+      }
+      break;
+    case "cookedrice":
+      core("白飯係炒飯／拌飯／飯卷核心。冇白飯可以改用麵或意粉同等熟重做炒麵／拌麵，但唔係同一道菜；飯卷冇飯就改拌飯碗。唔建議用薯蓉扮飯，口感唔自然。",
+        "Nasi adalah inti nasi goreng / bibimbap / kimbap. Tanpa nasi, bisa pakai mi atau pasta matang dengan berat yang sama jadi mi goreng / mi campur, tetapi bukan hidangan yang sama. Kimbap tanpa nasi ubah jadi mangkuk nasi campur. Jangan ganti kentang tumbuk untuk meniru nasi karena teksturnya tidak alami.");
+      allergen=true;break;
+    case "rawrice":
+      pair("第一選擇：用小米同等克數，或者意粉同等乾重代替，水量按包裝／煮法調整。口感會唔同；粥類用小米最接近。",
+        "Pilihan pertama: ganti millet dengan gram yang sama, atau pasta kering dengan berat yang sama. Sesuaikan air dengan cara masaknya. Teksturnya berbeda; untuk bubur, millet paling mirip.");
+      break;
+    case "pasta":
+      pair("第一選擇：用麵同等乾重代替，煮嘅時間按麵種減少，醬汁照舊。口感冇意粉彈牙；焗意粉用麵要先煮到八成熟，唔好焗太耐。",
+        "Pilihan pertama: ganti mi kering dengan berat yang sama, kurangi waktu rebus sesuai jenis mi, saus tetap sama. Teksturnya tidak sekenyal pasta. Untuk pasta panggang, rebus mi sampai hampir matang dan jangan panggang terlalu lama.");
+      allergen=true;break;
+    case "noodles":
+      pair("第一選擇：用意粉同等乾重代替，先煮到八成熟再炒；或者用白飯做炒飯。麵條口感會變，醬汁份量照舊，唔好加多豉油。",
+        "Pilihan pertama: ganti pasta kering dengan berat yang sama, rebus sampai hampir matang lalu tumis; atau pakai nasi jadi nasi goreng. Tekstur minya berubah, jumlah saus tetap sama. Jangan tambah kecap asin.");
+      allergen=true;break;
+    case "ricenoodles":
+      pair("金邊粉係核心。第一選擇用河粉同等份量代替，浸／炒時間短啲；冇河粉可以用米線，但口感幼啲、易斷。唔建議用意粉扮金邊粉，味道唔自然。",
+        "Mi beras pipih adalah intinya. Pilihan pertama adalah kwetiau lebar dalam jumlah yang sama, rendam / tumis lebih singkat. Kalau tidak ada, bisa pakai bihun beras, tetapi lebih tipis dan mudah putus. Jangan ganti pasta untuk meniru pad thai karena rasanya tidak alami.");
+      break;
+    case "koreannoodles":
+      pair("第一選擇：用粉絲同等乾重代替，浸軟時間短啲，炒嗰陣輕手。口感冇韓式粉絲咁煙韌；亦可以用意粉，但會變西式口感。",
+        "Pilihan pertama: ganti soun kering dengan berat yang sama, rendam lebih singkat dan tumis pelan-pelan. Teksturnya tidak sekenyal soun Korea. Bisa juga pasta, tetapi teksturnya jadi Barat.");
+      allergen=true;break;
+    case "tteok":
+      core("年糕係炒年糕核心口感。冇年糕唔建議用薯仔扮年糕；可以改用烏冬／粗麵同等份量做辣炒麵，醬汁照舊但煮短啲。想食年糕煙韌口感就買返年糕。",
+        "Tteok adalah tekstur inti tteokbokki. Tanpa tteok, jangan ganti kentang untuk meniru tteok. Bisa pakai udon / mi tebal dalam jumlah yang sama jadi mi tumis pedas, saus tetap sama tetapi masak lebih singkat. Kalau ingin tekstur kenyal tteok, beli tteok.");
+      allergen=true;break;
+    case "vermicelli":
+      pair("第一選擇：用金針菇或韓式粉絲同等份量代替，鋪喺蝦底蒸。口感冇粉絲吸汁；亦可以唔落，直接蒜蓉蒸蝦。",
+        "Pilihan pertama: ganti jamur enoki atau soun Korea dalam jumlah yang sama, taruh di bawah udang lalu kukus. Teksturnya tidak menyerap saus seperti soun. Boleh juga tidak pakai dan langsung kukus udang bawang putih.");
+      break;
+    case "flour":
+      core("麵粉係煎餅粉漿核心。第一選擇用煎餅粉同等份量；冇粉類就唔建議用蛋液扮煎餅，會變海鮮蛋餅。買返麵粉或者改揀炒海鮮。",
+        "Tepung adalah inti adonan pancake. Pilihan pertama adalah tepung pancake dalam jumlah yang sama. Kalau tidak ada tepung, jangan meniru pancake dengan telur saja karena jadi omelet makanan laut. Beli tepung atau pilih tumis makanan laut.");
+      allergen=true;break;
+    case "bread":
+      if(d.id==="garlic-bread"){
+        core("麵包係蒜蓉焗麵包核心，冇安全代替。可以用方包／法包同等份量；冇麵包就改揀其他小食，唔好用薯仔扮多士。",
+          "Roti adalah inti roti bawang putih panggang dan tidak ada pengganti aman. Bisa pakai roti tawar / baguette dalam jumlah yang sama. Kalau tidak ada roti, pilih camilan lain. Jangan ganti kentang untuk meniru roti panggang.");
+      }else{
+        pair("麵包喺漢堡扒入面係令肉餅軟身，可以唔落，改加水2湯匙同麵包糠2湯匙；冇麵包糠就只加水，肉餅會實啲，煎嗰陣輕手。",
+          "Roti di steak daging membuat adonan lebih lembut. Boleh tidak pakai, ganti air 2 sdm dan tepung roti 2 sdm. Kalau tidak ada tepung roti, pakai air saja; adonannya lebih padat, jadi goreng pelan-pelan.");
+      }
+      break;
+    default:
+      kind="category";
+      var proteinSwap={
+        chickenthigh:["豬肉片、雞胸肉或硬豆腐","irisan daging babi, dada ayam, atau tahu keras"],
+        chickenbreast:["去皮雞髀肉、豬肉片或硬豆腐","paha ayam tanpa kulit, irisan daging babi, atau tahu keras"],
+        chickensteak:["豬扒或雞胸肉","pork chop atau dada ayam"],
+        wings:["雞髀肉切件或豬排骨","paha ayam potong atau iga babi"],
+        porkslice:["雞髀肉、牛肉片或硬豆腐","paha ayam, irisan daging sapi, atau tahu keras"],
+        porkmince:["牛肉碎、雞肉碎或硬豆腐壓碎","daging sapi cincang, ayam cincang, atau tahu keras hancur"],
+        porkchop:["雞髀扒或牛肉扒","paha ayam fillet atau steak sapi"],
+        porkneck:["豬扒或去皮雞髀肉","pork chop atau paha ayam tanpa kulit"],
+        ribs:["雞翼或雞髀肉切件","sayap ayam atau paha ayam potong"],
+        porkbone:["豬肉片加水，或者雞骨","irisan daging babi ditambah air, atau tulang ayam"],
+        beefslice:["豬肉片、雞髀肉或硬豆腐","irisan daging babi, paha ayam, atau tahu keras"],
+        beefmince:["豬肉碎或雞肉碎","daging babi cincang atau ayam cincang"],
+        beefcube:["豬肉粒或雞髀肉切件","daging babi potong kotak atau paha ayam potong"],
+        beefsteak:["豬扒或雞髀扒","pork chop atau paha ayam fillet"],
+        wholefish:["魚柳或雞髀肉","fillet ikan atau paha ayam"],
+        fishfillet:["另一種白魚柳、雞胸肉或硬豆腐","fillet ikan putih lain, dada ayam, atau tahu keras"],
+        fishmeat:["魚柳切件、蝦仁或硬豆腐","fillet ikan potong, udang kupas, atau tahu keras"],
+        fishmince:["蝦仁剁碎或硬豆腐壓碎","udang cincang atau tahu keras hancur"],
+        salmon:["白魚柳、雞髀扒或硬豆腐","fillet ikan putih, paha ayam fillet, atau tahu keras"],
+        shrimp:["魷魚、雞肉或硬豆腐","cumi-cumi, ayam, atau tahu keras"],
+        squid:["蝦仁、雞肉或蘑菇","udang kupas, ayam, atau jamur"]
+      };
+      var vegSwap={
+        tomato:["紅椒加紅蘿蔔，或者青瓜（沙律）","paprika merah ditambah wortel, atau mentimun untuk salad"],
+        potato:["番薯、南瓜或紅蘿蔔","ubi jalar, labu kuning, atau wortel"],
+        onion:["乾蔥、蔥白或紅蘿蔔","bawang merah, bagian putih daun bawang, atau wortel"],
+        carrot:["南瓜、番薯或粟米","labu kuning, ubi jalar, atau jagung"],
+        corn:["紅蘿蔔、南瓜或薯仔","wortel, labu kuning, atau kentang"],
+        cornkernels:["青豆或紅蘿蔔粒","kacang polong atau wortel potong kecil"],
+        broccoli:["椰菜花、豆角或菜心","kembang kol, buncis, atau choy sum"],
+        choysum:["芥蘭、菠菜或白菜","kailan, bayam, atau sawi putih"],
+        cabbage:["菜心、菠菜或芽菜","choy sum, bayam, atau tauge"],
+        lettuce:["椰菜葉燙軟或青瓜片","daun kubis yang dilunakkan atau irisan mentimun"],
+        morningglory:["菜心、菠菜或芥蘭","choy sum, bayam, atau kailan"],
+        kailan:["菜心、西蘭花莖或菠菜","choy sum, batang brokoli, atau bayam"],
+        radish:["冬瓜、合掌瓜或紅蘿蔔","kundur, labu siam, atau wortel"],
+        cucumber:["生菜、蕃茄或紅蘿蔔絲","selada, tomat, atau wortel iris"],
+        mushroom:["冬菇、金針菇或茄子","jamur shiitake, jamur enoki, atau terong"],
+        eggplant:["翠玉瓜、蘑菇或薯仔","zukini, jamur, atau kentang"],
+        greenbean:["西蘭花、椰菜花或蘑菇","brokoli, kembang kol, atau jamur"],
+        pumpkin:["番薯、紅蘿蔔或薯仔","ubi jalar, wortel, atau kentang"],
+        enoki:["蘑菇切絲或芽菜","jamur iris atau tauge"],
+        sweetpotato:["薯仔、南瓜或紅蘿蔔","kentang, labu kuning, atau wortel"],
+        spinach:["菜心、白菜或椰菜","choy sum, sawi putih, atau kubis"],
+        wintermelon:["合掌瓜、節瓜或白蘿蔔","labu siam, kundur muda, atau lobak putih"],
+        beansprout:["椰菜絲、金針菇或青瓜絲","kubis iris, jamur enoki, atau mentimun iris"],
+        chives:["蔥段或豆角切細","daun bawang potong atau buncis potong kecil"],
+        lotus:["淮山、薯仔或馬蹄","ubi Cina, kentang, atau chestnut air"],
+        watercress:["菠菜或菜心","bayam atau choy sum"],
+        chayote:["冬瓜、節瓜或白蘿蔔","kundur, kundur muda, atau lobak putih"],
+        fuzzymelon:["冬瓜、合掌瓜或白蘿蔔","kundur, labu siam, atau lobak putih"],
+        oldcucumber:["冬瓜、合掌瓜或白蘿蔔","kundur, labu siam, atau lobak putih"],
+        apple:["雪梨或南瓜","pir atau labu kuning"],
+        pear:["蘋果或南瓜","apel atau labu kuning"],
+        papaya:["紅蘿蔔或南瓜","wortel atau labu kuning"],
+        greenpapaya:["青瓜絲加紅蘿蔔絲","mentimun iris ditambah wortel iris"],
+        pineapple:["粟米粒加紅蘿蔔粒，或者唔落","jagung pipil ditambah wortel potong kecil, atau tidak usah pakai"],
+        cherrytomato:["蕃茄切件","tomat potong-potong"],
+        cauliflower:["西蘭花、白菜或菠菜","brokoli, sawi putih, atau bayam"],
+        peas:["粟米粒或紅蘿蔔粒","jagung pipil atau wortel potong kecil"],
+        avocado:["南瓜蓉或番薯蓉","labu kuning tumbuk atau ubi jalar tumbuk"]
+      };
+      if(proteinSwap[key]){
+        var ps=proteinSwap[key];
+        pair("第一選擇：用"+ps[0]+" "+q+" 代替，份量照舊。切法盡量跟原本材料，煮嘅時間按新材料調整：肉同海鮮要全熟，豆腐唔好煮太耐免散。",
+          "Pilihan pertama: ganti dengan "+ps[1]+" "+q+", jumlahnya sama. Potong semirip bahan aslinya dan sesuaikan waktu masak: daging dan makanan laut harus matang, tahu jangan dimasak terlalu lama supaya tidak hancur.");
+        if(key==="porkbone"){
+          pair("豬骨主要係煲湯出味。用豬肉片湯會清啲、冇咁濃；唔好加鹽或高湯粉補味，先試味。",
+            "Tulang babi terutama untuk rasa sup. Dengan irisan daging babi, sup lebih bening dan kurang pekat. Jangan tambah garam atau kaldu bubuk untuk menutupi rasa; cicipi dulu.");
+        }
+        if(d.zh.indexOf(name.replace(/（.*?）/g,""))>=0||d.id.indexOf(key)>=0){
+          pair("留意：換咗主要蛋白質，菜名同味道會變，但做法可以保留。想食原本味道就買返材料或者改揀另一道。",
+            "Catatan: mengganti protein utama akan mengubah nama dan rasa hidangan, tetapi cara masaknya bisa tetap sama. Kalau ingin rasa aslinya, beli bahannya atau pilih hidangan lain.");
+        }
+        if(["個","條","隻","塊","棵","粒","件","碗","盒","磚"].indexOf(g[3])>=0){
+          pair("份量提示：上面件數只係參考，代替品按相近總重量買／切，唔好只跟件數。",
+            "Catatan jumlah: jumlah potong di atas hanya patokan. Beli / potong pengganti dengan total berat yang mirip, jangan hanya mengikuti jumlah potong.");
+        }
+        allergen=/豆腐|蝦|魚/.test(ps[0]);
+      }else if(vegSwap[key]){
+        var vs=vegSwap[key];
+        if((d.id==="steamed-sweet-potato"&&key==="sweetpotato")||(d.id==="steamed-corn"&&key==="corn")||
+           (d.id==="broccoli"&&key==="broccoli")||(d.id==="choy-sum"&&key==="choysum")||
+           (d.id==="thai-morning-glory"&&key==="morningglory")||(d.id==="thai-kale"&&key==="kailan")||
+           (d.id==="korean-spinach"&&key==="spinach")||(d.id==="korean-bean-sprouts"&&key==="beansprout")||
+           (d.id==="mashed-potato"&&key==="potato")||(d.id==="pumpkin-soup"&&key==="pumpkin")||
+           (d.id==="mushroom-soup"&&key==="mushroom")){
+          pair("呢樣係呢道菜主要材料。可以用"+vs[0]+" "+q+" 用同一做法煮，但會變成另一道菜；想食原本味道就買返材料或者改揀另一道。唔建議直接省略。",
+            "Ini bahan utama hidangan ini. Bisa pakai "+vs[1]+" "+q+" dengan cara masak yang sama, tetapi hasilnya hidangan lain. Kalau ingin rasa aslinya, beli bahannya atau pilih hidangan lain. Tidak disarankan dihilangkan begitu saja.");
+        }else if(isSoup){
+          pair("第一選擇：用"+vs[0]+" "+q+" 代替，份量照舊。落煲時間按新蔬菜調整：硬身蔬菜早啲落，葉菜最後落。湯味會變少少，唔好加多鹽補味。",
+            "Pilihan pertama: ganti dengan "+vs[1]+" "+q+", jumlahnya sama. Sesuaikan waktu masuknya: sayur keras lebih awal, sayur daun terakhir. Rasa sup sedikit berubah. Jangan tambah garam untuk menutupi rasa.");
+        }else if(d.id.indexOf("salad")>=0||key==="lettuce"||key==="cucumber"||key==="cherrytomato"||key==="greenpapaya"){
+          pair("第一選擇：用"+vs[0]+" "+q+" 代替，保持爽脆。醬汁份量照舊，先拌一半試味；味道同口感會唔同，唔好加多魚露／鹽。",
+            "Pilihan pertama: ganti dengan "+vs[1]+" "+q+" supaya tetap renyah. Jumlah saus tetap sama, campur separuh dulu lalu cicipi. Rasa dan teksturnya berbeda. Jangan tambah kecap ikan / garam.");
+        }else{
+          pair("第一選擇：用"+vs[0]+" "+q+" 代替，份量照舊。切法同煮嘅時間按新蔬菜調整，硬身蔬菜先落、葉菜後落；味道同口感會變少少。",
+            "Pilihan pertama: ganti dengan "+vs[1]+" "+q+", jumlahnya sama. Sesuaikan potongan dan waktu masak: sayur keras masuk dulu, sayur daun belakangan. Rasa dan teksturnya sedikit berubah.");
+        }
+        if(["個","條","隻","塊","棵","粒","件","碗","盒","磚"].indexOf(g[3])>=0){
+          pair("份量提示：上面件數只係參考，代替蔬菜按相近總重量，唔好只跟件數。",
+            "Catatan jumlah: jumlah potong di atas hanya patokan. Sayur pengganti pakai total berat yang mirip, jangan hanya mengikuti jumlah potong.");
+        }
+        if(key==="cabbage"&&d.id==="cabbage-pork-rolls"){
+          pair("白菜卷要用大塊葉包肉。冇白菜葉可以用生菜葉燙軟代替，包嗰陣輕手啲；菜心／菠菜唔適合包卷。",
+            "Gulungan sawi perlu daun besar untuk membungkus daging. Tanpa daun sawi putih, pakai daun selada yang dilunakkan dan gulung pelan-pelan. Choy sum / bayam tidak cocok untuk membungkus.");
+        }
+        if(key==="tomato"&&(d.id==="bolognese"||d.id==="tomato-beef-soup"||d.id==="tomato-beef-stew"||d.id==="tomato-baked-pork-chop")){
+          pair("蕃茄係汁底酸甜來源。冇蕃茄唔建議用茄汁同等份量代替，會太甜太鹹；用紅椒加紅蘿蔔煮腍打蓉，酸味會少啲。想食蕃茄味就買返蕃茄。",
+            "Tomat adalah sumber asam manis sausnya. Tanpa tomat, jangan ganti saus tomat dengan jumlah yang sama karena terlalu manis dan asin. Pakai paprika merah dan wortel yang dimasak lunak lalu dihaluskan; asamnya berkurang. Kalau ingin rasa tomat, beli tomat.");
+        }
+      }else{
+        kind="generic";
+        if(/醬|油|粉|鹽|糖/.test(name)){
+          pair("呢樣似係調味／醬料，未有肯定代替。唔建議亂配；先唔落，煮好試味，只逐少加鹽或豉油。味道會淡啲，唔肯定就改揀另一道。",
+            "Bahan ini tampaknya bumbu / saus dan belum ada pengganti yang pasti. Jangan campur sembarangan. Masak tanpa bahan ini dulu, cicipi, lalu tambah garam atau kecap asin sedikit demi sedikit. Rasanya lebih ringan. Kalau ragu, pilih hidangan lain.");
+          allergen=true;
+        }else if(/葉|香草|蔥|芫荽|薄荷/.test(name)){
+          pair("呢樣似係香草／裝飾，可以唔落，香味會少啲。唔好用另一種強烈香草同等份量代替。",
+            "Bahan ini tampaknya rempah daun / hiasan, jadi boleh tidak pakai. Aromanya berkurang. Jangan ganti rempah daun kuat lain dengan jumlah yang sama.");
+        }else if(/菜|瓜|菇|豆|蘿蔔|薯|南瓜/.test(name)){
+          pair("呢樣似係蔬菜，可以用同等份量、煮法相近嘅蔬菜代替，硬身早落、葉菜後落。唔肯定配搭就唔落配菜，或者改揀另一道。",
+            "Bahan ini tampaknya sayur. Bisa diganti sayur lain dalam jumlah yang sama dengan cara masak mirip: sayur keras masuk dulu, sayur daun belakangan. Kalau ragu, hilangkan pelengkapnya atau pilih hidangan lain.");
+        }else if(/肉|魚|蝦|蛋|豆腐/.test(name)){
+          pair("呢樣似係蛋白質，未有肯定代替。唔建議亂換；買返材料或者改揀另一道，免得煮法同時間唔啱。",
+            "Bahan ini tampaknya protein dan belum ada pengganti yang pasti. Jangan ganti sembarangan. Beli bahannya atau pilih hidangan lain supaya cara dan waktu masaknya tetap tepat.");
+        }else{
+          pair("呢樣係呢道菜嘅主要味道／材料，唔建議亂代替。買返材料，或者改揀另一道菜。",
+            "Bahan ini adalah rasa / bahan utama hidangan ini, jadi tidak disarankan diganti sembarangan. Beli bahannya atau pilih hidangan lain.");
+        }
+      }
+      break;
+  }
+  if(allergen){
+    pair("致敏提示：代替品涉及常見致敏材料，只在確定冇相關食物敏感先用；唔肯定就唔好用。",
+      "Peringatan alergi: pengganti ini melibatkan bahan alergen umum. Pakai hanya kalau yakin tidak alergi bahan terkait. Kalau ragu, jangan pakai.");
+  }
+  return subResult(zh,id,kind,allergen);
+}
+function substitutionAdvice(d,g,idx,lang){
+  var key=subKey(g[0]);
+  if(isBabyDish(d))return babySubAdvice(d,g,idx,key,lang);
+  return adultSubAdvice(d,g,idx,key,lang);
+}
+function ingredientListHTML(d,lang){
+  var id=lang==="id";
+  return d.ing.map(function(g,idx){
+    var stateKey=d.id+"|"+idx,open=!!missingOpen[stateKey];
+    var name=id?g[1]:g[0],unit=id?g[4]:g[3];
+    var advice="";
+    if(open){
+      var adv=substitutionAdvice(d,g,idx,lang);
+      var lines=id?adv.id:adv.zh;
+      var title=id?("Kalau tidak punya "+name+"?"):("冇"+name+"點算？");
+      advice='<div class="sub-advice" data-sub-kind="'+adv.kind+'" role="region" aria-label="'+escHtml(title)+'">'
+        +'<b>'+escHtml(title)+'</b>'
+        +lines.map(function(line){return "<p>"+escHtml(line)+"</p>"}).join("")
+        +"</div>";
+    }
+    return '<li><div class="ing-main"><span class="ing-name">'+escHtml(name)+'</span>'
+      +'<span class="ing-qty">'+fmtDishQty(d,g[2],unit)+" "+escHtml(unit)+"</span>"
+      +'<button type="button" class="missing-btn'+(open?" open":"")+'" data-missing="'+escHtml(stateKey)+'" '
+      +'aria-expanded="'+open+'" aria-label="'+escHtml(id?("Tidak punya ini: "+name):("冇呢樣："+name))+'">'
+      +(id?"Tidak punya ini":"冇呢樣")+(open?" ✓":"")+"</button></div>"+advice+"</li>";
+  }).join("");
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("[data-missing]"):null;
+  if(!btn)return;
+  var key=btn.getAttribute("data-missing");
+  if(missingOpen[key])delete missingOpen[key];else missingOpen[key]=true;
+  var sheet=document.querySelector(".sheet");
+  var sheetY=sheet?sheet.scrollTop:0,pageY=window.scrollY||0;
+  if(btn.closest&&btn.closest("#sheetIng")&&sheetDish)renderSheet();
+  else renderHelper();
+  if(sheet)sheet.scrollTop=sheetY;
+  window.scrollTo(0,pageY);
+});
+
 function toast(msg){
   var t=$("#toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show")},2600);
@@ -2660,10 +3434,10 @@ function renderSheet(){
     ?(id?"Bahan (makanan anak · 1 anak)":"材料（BB餐 · 1 人份）")
     :(id?("Bahan ("+servings+" orang)"):("材料（"+servings+" 人份）"));
   $("#stepTitle").textContent=id?"Cara memasak":"做法";
-  $("#sheetIng").innerHTML=d.ing.map(function(g){
-    var name=id?g[1]:g[0], unit=id?g[4]:g[3];
-    return "<li><span>"+escHtml(name)+"</span><span>"+fmtDishQty(d,g[2],unit)+" "+escHtml(unit)+"</span></li>";
-  }).join("");
+  $("#sheetMissingHint").textContent=id
+    ?"Tidak punya satu bahan? Tekan \"Tidak punya ini\" di samping bahan untuk melihat pengganti. Ini tidak mengubah menu atau daftar belanja."
+    :"冇某樣材料？撳材料旁邊「冇呢樣」睇代替建議。唔會自動改餐單或買餸清單。";
+  $("#sheetIng").innerHTML=ingredientListHTML(d,id?"id":"zh");
   var steps=id?d.stepsId:d.stepsZh;
   $("#sheetSteps").innerHTML=steps.map(function(s){return "<li><span>"+escHtml(s)+"</span></li>"}).join("");
   var added=selected.indexOf(d.id)>=0;
@@ -3747,11 +4521,10 @@ function renderHelper(){
     return '<article class="recipe"><img src="'+dishImg(d)+'" alt="'+escHtml(dishName)+'"><div class="recipe-body">'
       +'<h3>'+(idx+1)+'. '+escHtml(dishName)+'</h3><div class="zh-sub">'+escHtml(sub)+'</div>'
       +ovenHtml
-      +'<ul class="ing">'+d.ing.map(function(g){
-          return zh
-            ?"<li><span>"+escHtml(g[0])+"</span><span>"+fmtDishQty(d,g[2],g[3])+" "+escHtml(g[3])+"</span></li>"
-            :"<li><span>"+escHtml(g[1])+"</span><span>"+fmtDishQty(d,g[2],g[4])+" "+escHtml(g[4])+"</span></li>";
-        }).join("")+'</ul>'
+      +'<p class="missing-hint">'+escHtml(zh
+          ?"冇某樣材料？撳材料旁邊「冇呢樣」睇代替建議。唔會自動改餐單或買餸清單。"
+          :"Tidak punya satu bahan? Tekan \"Tidak punya ini\" di samping bahan untuk melihat pengganti. Ini tidak mengubah menu atau daftar belanja.")+'</p>'
+      +'<ul class="ing">'+ingredientListHTML(d,zh?"zh":"id")+'</ul>'
       +'<ol class="steps">'+(zh?d.stepsZh:d.stepsId).map(function(step){return "<li><span>"+escHtml(step)+"</span></li>"}).join("")+'</ol>'
       +'</div></article>';
   }).join("");
