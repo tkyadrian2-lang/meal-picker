@@ -720,6 +720,122 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
   #searchToggle{width:40px;height:40px;min-height:40px}
   .site-lang button{font-size:.74rem;padding-left:6px;padding-right:6px}
 }
+
+/* ---------- one-tap pairing, home records, shop checklist, timeline ---------- */
+.today-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#todayPairBtn{border:0;border-radius:999px;background:var(--orange);color:var(--orange-ink);
+  padding:8px 15px;font-weight:700;min-height:38px}
+#todayPairBtn:active{background:#cf5a1f}
+.baby-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.baby-actions button{border-radius:999px;padding:9px 15px;font-weight:700;min-height:40px}
+#babyPairBtn{border:0;background:var(--orange);color:var(--orange-ink)}
+#babyRecordBtn{border:1px solid #e5b98f;background:var(--surface);color:#9a4a12}
+.mark-badge{display:block;margin:0 10px 8px;border-radius:10px;padding:5px 8px;
+  font-size:.78rem;font-weight:700;line-height:1.45}
+.mark-badge.fav{background:#fde8ef;color:#9c2b4e}
+.mark-badge.good{background:var(--surface2);color:var(--green)}
+.mark-badge.recent{background:var(--chip);color:var(--muted)}
+.mark-badge.avoid{background:#ffe3d3;color:#9a4a12}
+.pair-seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pair-seg button{border:0;background:var(--chip);border-radius:999px;padding:10px 17px;font-weight:700}
+.pair-seg button[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+.pair-seg button.baby-mode[aria-pressed="true"]{background:var(--orange);color:var(--orange-ink)}
+.pair-card{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:14px;margin:12px 0;align-items:flex-start}
+.pair-card img{width:104px;height:84px;object-fit:cover;border-radius:14px;flex:0 0 auto}
+.pair-card .grow{flex:1;min-width:0}
+.pair-role{display:inline-block;background:var(--surface2);color:var(--green);border-radius:999px;
+  padding:3px 10px;font-size:.8rem;font-weight:700;margin-bottom:5px}
+.pair-role.baby{background:#ffe3d3;color:#9a4a12}
+.pair-card b{font-size:1.12rem;line-height:1.35;display:block}
+.pair-card small{display:block;color:var(--muted);line-height:1.55;margin-top:3px}
+.pair-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pair-btns button{border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;border:0}
+.pair-swap{background:var(--warm);color:#9a4a12}
+.pair-add{background:var(--green);color:var(--green-ink)}
+.pair-add.added{background:var(--surface2);color:var(--green)}
+.pair-view{background:var(--chip);color:var(--ink)}
+.pair-foot{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pair-foot .btn{flex:1 1 180px}
+.record-row{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.record-row:first-of-type{border-top:0}
+.record-row img{width:56px;height:56px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.record-row .grow{flex:1;min-width:0}
+.record-row b{line-height:1.4}
+.record-row small{display:block;color:var(--muted);line-height:1.55}
+.record-row button{border:0;border-radius:999px;padding:8px 13px;font-weight:700;min-height:40px;flex:0 0 auto}
+.rec-add{background:var(--surface2);color:var(--green)}
+.rec-remove{background:var(--chip);color:var(--muted)}
+.clear-btn{border:0;border-radius:999px;background:var(--chip);color:var(--muted);
+  padding:8px 14px;font-weight:700;min-height:40px}
+.clear-btn.armed{background:#c0392b;color:#fff}
+.panel-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.panel-head h2{flex:1;min-width:160px}
+.home-note{color:var(--muted);line-height:1.65;margin:0 0 12px}
+.bb-mode-seg{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bb-mode-seg button{border:0;background:var(--chip);border-radius:999px;padding:9px 15px;font-weight:700}
+.bb-mode-seg button[aria-pressed="true"]{background:var(--orange);color:var(--orange-ink)}
+.bb-chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:8px 13px;font-weight:700;min-height:40px}
+.bb-chip .st{font-size:.78rem;font-weight:700;margin-left:5px}
+.bb-chip.is-tried{border-color:var(--green);background:var(--surface2);color:var(--green)}
+.bb-chip.is-avoid{border-color:var(--orange);background:var(--warm);color:#9a4a12}
+.bb-chip.is-allergy{border-color:#c0392b;background:#fdecea;color:#922b21}
+.allergy-warn{background:#fdecea;color:#7b241c;border:1px solid #f0b8b0;border-radius:14px;
+  padding:12px 15px;line-height:1.65;margin:12px 0}
+.allergy-warn b{display:block;margin-bottom:3px}
+.shop-cat{margin:14px 0 4px}
+.shop-cat h4{margin:0 0 4px;font-size:.98rem;color:var(--green)}
+.shop-items{list-style:none;margin:0;padding:0}
+.shop-item{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.shop-item:first-child{border-top:0}
+.shop-item label{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0;cursor:pointer;line-height:1.55}
+.shop-item input[type="checkbox"]{width:24px;height:24px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--green)}
+.shop-item .qty{font-weight:700;white-space:nowrap}
+.shop-item .uses{display:block;color:var(--muted);font-size:.85rem}
+.shop-item.done .shop-name,.shop-item.done .qty{color:var(--muted);text-decoration:line-through}
+.shop-have-btn{border:0;border-radius:999px;background:var(--surface2);color:var(--green);
+  padding:7px 12px;font-weight:700;font-size:.86rem;min-height:38px;flex:0 0 auto}
+.shop-have-list{list-style:none;margin:6px 0 0;padding:0}
+.shop-have-list li{display:flex;gap:10px;align-items:center;padding:8px 0;
+  border-top:1px dashed var(--line);color:var(--muted);line-height:1.55}
+.shop-have-list li span{flex:1;min-width:0}
+.timeline{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:18px;margin:18px 0}
+.timeline h3{margin:0 0 4px;font-size:1.3rem;color:var(--green)}
+.timeline .tl-sub{color:var(--muted);line-height:1.6;margin:0 0 10px}
+.tl-item{display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start}
+.tl-item input[type="checkbox"]{width:28px;height:28px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green)}
+.tl-item .grow{flex:1;min-width:0}
+.tl-item b{font-size:1.08rem;line-height:1.45}
+.tl-item p{margin:4px 0 0;color:var(--muted);line-height:1.65}
+.tl-item.done b,.tl-item.done p{color:var(--muted);text-decoration:line-through}
+.tl-phase{display:inline-block;background:var(--surface2);color:var(--green);border-radius:999px;
+  padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:4px}
+.tl-phase.baby{background:#ffe3d3;color:#9a4a12}
+.tl-phase.warn{background:#fdecea;color:#922b21}
+.timer-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.timer-display{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.15rem;
+  background:var(--chip);border-radius:999px;padding:6px 14px;min-width:92px;text-align:center}
+.timer-display.finished{background:var(--orange);color:var(--orange-ink)}
+.timer-row button{border:0;border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px}
+.timer-start{background:var(--green);color:var(--green-ink)}
+.timer-reset{background:var(--chip);color:var(--ink)}
+.sheet-marks{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sheet-marks button{border:1px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:9px 15px;font-weight:700;min-height:42px}
+.sheet-marks button[aria-pressed="true"]{background:var(--surface2);border-color:var(--green);color:var(--green)}
+.record-tonight{margin-top:14px}
+@media(max-width:560px){
+  .pair-card img{width:84px;height:72px}
+  .pair-card{padding:12px}
+  .timeline{padding:15px}
+  .shop-item{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .main-search-wrap.open{animation:none}
+}
+
 </style>
 </head>
 
@@ -750,6 +866,8 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
         <button data-drawer-nav="menu"><span id="drawerMenuLabel">今晚餐單</span><span class="drawer-badge" id="navCount" hidden>0</span></button>
         <button data-drawer-nav="pantry"><span id="drawerPantryLabel">我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
         <button id="drawerRandom"><span id="drawerRandomLabel">幫我配一餐</span><span class="n" id="drawerRandomMeta">肉＋菜＋湯</span></button>
+        <button data-drawer-nav="home"><span id="drawerHomeLabel">屋企紀錄／常備材料</span><span class="drawer-badge" id="homeCount" hidden>0</span></button>
+        <button data-drawer-nav="home" data-home-target="bbRecordPanel"><span id="drawerBbRecordLabel">BB食材紀錄</span><span class="n" id="bbRecordMeta">已試／唔食</span></button>
         <button data-drawer-nav="helper"><span id="drawerHelperLabel">姐姐版（印尼文）</span><span class="n">Masak</span></button>
       </div>
     </div>
@@ -864,6 +982,10 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
         <button data-baby-meal="lunch" aria-pressed="true">BB午餐<small>24 道</small></button>
         <button data-baby-meal="dinner" aria-pressed="false">BB晚餐<small>24 道</small></button>
       </div>
+      <div class="baby-actions">
+        <button id="babyPairBtn" type="button">一鍵配BB午餐</button>
+        <button id="babyRecordBtn" type="button">BB食材紀錄</button>
+      </div>
     </div>
     <div class="active-bar" id="activeBar" hidden>
       <span id="activeText"></span>
@@ -872,13 +994,88 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
     <div id="todaySection">
       <div class="today-head">
         <h2 id="todayTitle">今日推介</h2>
-        <button id="shuffleToday" aria-label="換一批今日推介">↻ 換一批</button>
+        <div class="today-actions">
+          <button id="todayPairBtn" type="button">一鍵配餐</button>
+          <button id="shuffleToday" aria-label="換一批今日推介">↻ 換一批</button>
+        </div>
       </div>
       <div class="grid" id="todayGrid"></div>
     </div>
     <div class="all-head" id="allHead"><h2 id="allTitle">全部菜式</h2></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="noResult" hidden>搵唔到呢道餸。撳上面「清除，睇全部」睇返全部菜式，或者開左邊 Menu 再搜尋過。</p>
+  </section>
+
+  <!-- PAIR: one-tap meal pairing -->
+  <section id="view-pair" hidden>
+    <div class="view-head">
+      <button class="back-btn" data-back>← 返去揀餸</button>
+      <h2 id="pairTitle">一鍵配餐</h2>
+      <p id="pairIntro">成人一餐有湯、主菜同蔬菜／豆腐蛋；唔鍾意邊道就換嗰道，其他唔郁。會避開最近 7 日食過嘅菜，優先鍾意、姐姐煮得好同屋企常備材料用得着嘅菜。</p>
+    </div>
+    <div class="pair-seg" id="pairModeSeg" role="group" aria-label="配餐種類">
+      <button type="button" data-pair-mode="adult" aria-pressed="true">成人一餐</button>
+      <button type="button" class="baby-mode" data-pair-mode="baby-lunch" aria-pressed="false">BB午餐</button>
+      <button type="button" class="baby-mode" data-pair-mode="baby-dinner" aria-pressed="false">BB晚餐</button>
+    </div>
+    <div id="pairResult"></div>
+    <div class="pair-foot">
+      <button class="btn btn-ghost" id="pairAgain" type="button">成餐換過</button>
+      <button class="btn btn-add" id="pairAddAll" type="button">全部加入餐單</button>
+    </div>
+    <p class="home-note" id="pairNote"></p>
+  </section>
+
+  <!-- HOME: records, staple ingredients, BB ingredient record -->
+  <section id="view-home" hidden>
+    <div class="view-head">
+      <button class="back-btn" data-back>← 返去揀餸</button>
+      <h2 id="homeTitle">屋企紀錄</h2>
+      <p id="homeIntro">最近食過、鍾意、姐姐煮得好、屋企常備材料同 BB 食材紀錄，全部只存喺呢部裝置／瀏覽器，唔會上傳。</p>
+    </div>
+
+    <div class="panel" id="historyPanel">
+      <div class="panel-head"><h2 id="historyTitle">最近食過</h2>
+        <button class="clear-btn" id="clearHistory" type="button">清除紀錄</button></div>
+      <p class="home-note" id="historyNote">撳 WhatsApp 傳送、複製餐單連結、整 PDF，或者喺餐單撳「記低今晚食咗」，就會記低。今日推介同配餐會避開最近 7 日食過嘅菜。</p>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="panel" id="marksPanel">
+      <div class="panel-head"><h2 id="favTitle">鍾意</h2>
+        <button class="clear-btn" id="clearFav" type="button">清除</button></div>
+      <div id="favList"></div>
+      <div class="panel-head" style="margin-top:18px"><h2 id="goodTitle">姐姐煮得好</h2>
+        <button class="clear-btn" id="clearGood" type="button">清除</button></div>
+      <div id="goodList"></div>
+      <p class="home-note" id="marksNote" style="margin-top:12px">喺菜式詳情撳「鍾意」或者「姐姐煮得好」就記得低，推介同配餐會優先少少，但唔會成日只出同一批。</p>
+    </div>
+
+    <div class="panel" id="staplePanel">
+      <div class="panel-head"><h2 id="stapleTitle">屋企常備材料</h2>
+        <button class="clear-btn" id="clearStaple" type="button">清除全部</button></div>
+      <p class="home-note" id="stapleIntro">撳選或者打字加入屋企通常有嘅材料，會長期記喺呢部裝置。搜尋、今日推介同配餐會優先用得着嘅菜；買餸清單會標示「屋企已有」，唔使重複買。</p>
+      <div class="add-row">
+        <input id="stapleInput" type="text" placeholder="打材料名：雞蛋、豆腐、薯仔…" aria-label="輸入屋企常備材料">
+        <button id="stapleAddBtn" type="button">加入常備</button>
+      </div>
+      <p class="home-note" id="stapleSummary" style="margin-top:12px"></p>
+      <div id="stapleGroups"></div>
+    </div>
+
+    <div class="panel" id="bbRecordPanel">
+      <div class="panel-head"><h2 id="bbRecordTitle">BB食材紀錄</h2>
+        <button class="clear-btn" id="clearBbRecord" type="button">清除紀錄</button></div>
+      <p class="home-note" id="bbRecordIntro">先揀下面一種標記，再撳食材。標咗「唔鍾意／暫時唔食」或者「疑似過敏」嘅食材，BB配餐會避開，BB菜式會排後同標示原因。呢個只係屋企自己紀錄，唔係醫療或者過敏判斷。</p>
+      <div class="bb-mode-seg" id="bbModeSeg" role="group" aria-label="BB食材標記種類">
+        <button type="button" data-bb-mode="tried" aria-pressed="true">已試</button>
+        <button type="button" data-bb-mode="avoid" aria-pressed="false">唔鍾意／暫時唔食</button>
+        <button type="button" data-bb-mode="allergy" aria-pressed="false">疑似過敏</button>
+      </div>
+      <div id="bbAllergyWarn"></div>
+      <p class="home-note" id="bbRecordSummary"></p>
+      <div class="ing-chips" id="bbIngChips"></div>
+    </div>
   </section>
 
   <!-- MENU -->
@@ -890,7 +1087,8 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
     </div>
     <div class="panel">
       <div id="menuList"></div>
-      <p class="empty" id="menuEmpty">未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「幫我配一餐」。</p>
+      <button class="btn btn-ghost record-tonight" id="recordTonightBtn" type="button" hidden>記低今晚食咗</button>
+      <p class="empty" id="menuEmpty">未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「一鍵配餐」。</p>
     </div>
     <div class="panel">
       <h2 id="menuNoteTitle">有咩要提姐姐？</h2>
@@ -901,7 +1099,8 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
     <div class="panel">
       <h2 id="shopTitle">買餸清單</h2>
       <p class="sub" id="shopSub">跟餐單自動整理，相同材料會合埋一齊計；屋企已有嘅會自動扣減。</p>
-      <ul class="shop" id="shopList"></ul>
+      <ul class="shop" id="shopList" style="columns:1;list-style:none;padding-left:0"></ul>
+      <button class="clear-btn" id="clearShopDone" type="button" hidden>清除已買</button>
       <p class="have-list" id="haveList"></p>
       <p class="basic" id="basicNote"></p>
       <div class="wa-row">
@@ -967,6 +1166,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
         <button data-lang="zh" aria-pressed="true">中文</button>
         <button data-lang="id" aria-pressed="false">Bahasa Indonesia</button>
       </div>
+      <div class="sheet-marks" id="sheetMarks"></div>
       <h4 id="ingTitle">材料（2 人份）</h4>
       <p class="missing-hint" id="sheetMissingHint"></p>
       <ul class="ing" id="sheetIng"></ul>
@@ -1976,6 +2176,147 @@ var NOTES=[
 ];
 
 var selected=[]; /* dish ids, in order picked */
+/* ---------- home records (this device only) ----------
+   History, favourites, "helper cooks it well", staple ingredients and the
+   BB ingredient record live in this browser only, like the WhatsApp number.
+   Nothing is uploaded and nothing rides in the menu link. */
+var HOME_KEY="meal-picker-home-v1";
+function emptyHomeState(){
+  return {history:[],fav:[],good:[],staple:[],bbTried:[],bbAvoid:[],bbAllergy:[],shopDone:{}};
+}
+function loadHomeState(){
+  var base=emptyHomeState();
+  try{
+    var raw=window.localStorage.getItem(HOME_KEY);
+    if(!raw)return base;
+    var v=JSON.parse(raw);
+    if(!v||typeof v!=="object")return base;
+    ["fav","good","staple","bbTried","bbAvoid","bbAllergy"].forEach(function(k){
+      if(Array.isArray(v[k]))base[k]=v[k].filter(function(x){return typeof x==="string"});
+    });
+    if(Array.isArray(v.history))base.history=v.history.filter(function(e){
+      return e&&typeof e.date==="string"&&Array.isArray(e.ids);
+    }).map(function(e){
+      return {date:e.date,ts:+e.ts||0,ids:e.ids.filter(function(x){return typeof x==="string"})};
+    }).filter(function(e){return e.ids.length});
+    if(v.shopDone&&typeof v.shopDone==="object")base.shopDone=v.shopDone;
+    return base;
+  }catch(e){return base}
+}
+var homeState=loadHomeState();
+function saveHomeState(){
+  try{window.localStorage.setItem(HOME_KEY,JSON.stringify(homeState))}catch(e){}
+}
+function dateKeyOf(ts){
+  var d=new Date(ts||Date.now());
+  function p(n){return (n<10?"0":"")+n}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function recentIdSet(days){
+  var cutoff=Date.now()-(days||7)*86400000, set={};
+  homeState.history.forEach(function(e){
+    if(e.ts>=cutoff)e.ids.forEach(function(id){set[id]=1});
+  });
+  return set;
+}
+function isRecentDish(id){return !!recentIdSet(7)[id]}
+function lastEatenLabel(id){
+  var best=0;
+  homeState.history.forEach(function(e){
+    if(e.ids.indexOf(id)>=0&&e.ts>best)best=e.ts;
+  });
+  if(!best)return "";
+  var days=Math.floor((Date.now()-best)/86400000);
+  if(isIdLang())return days<=0?"Dimakan hari ini":days===1?"Dimakan kemarin":("Dimakan "+days+" hari lalu");
+  return days<=0?"今日食過":days===1?"琴日食過":(days+" 日前食過");
+}
+function dishKeysOf(d){
+  if(typeof dishNeeds!=="function"||typeof GARNISH==="undefined")return [];
+  var n=dishNeeds(d);
+  return n.need.concat(n.garnish);
+}
+function stapleOverlap(d){
+  if(!homeState.staple.length)return 0;
+  return dishKeysOf(d).filter(function(k){return homeState.staple.indexOf(k)>=0}).length;
+}
+/* Recommendation weight: favourites / helper-cooks-well / staple ingredients
+   get a gentle boost, capped so the same dishes do not always come back. */
+function dishWeight(d){
+  var w=1;
+  if(homeState.fav.indexOf(d.id)>=0)w+=1.3;
+  if(homeState.good.indexOf(d.id)>=0)w+=1.3;
+  w+=Math.min(stapleOverlap(d),3)*0.4;
+  return w;
+}
+function weightedOrder(list,weightFn){
+  return list.map(function(d){
+    var w=Math.max(0.05,(weightFn||dishWeight)(d));
+    return {d:d,k:Math.pow(Math.random(),1/w)};
+  }).sort(function(a,b){return b.k-a.k}).map(function(x){return x.d});
+}
+var PROTEIN_FAMILY={chicken:"chicken",wings:"chicken",pork:"pork",porkmince:"pork",
+  porkbone:"pork",beef:"beef",beefmince:"beef",fish:"fish",salmon:"fish",
+  shrimp:"shrimp",squid:"squid",fishcake:"fish",egg:"egg",saltedegg:"egg",tofu:"tofu"};
+function dishProteins(d){
+  var out=[];
+  dishKeysOf(d).forEach(function(k){
+    var f=PROTEIN_FAMILY[k];
+    if(f&&out.indexOf(f)<0)out.push(f);
+  });
+  return out;
+}
+function bbAvoidHit(d){
+  if(!isBabyDish(d))return [];
+  var avoid=homeState.bbAvoid.concat(homeState.bbAllergy);
+  if(!avoid.length)return [];
+  return dishKeysOf(d).filter(function(k){return avoid.indexOf(k)>=0});
+}
+function bbAllergyHit(d){
+  if(!isBabyDish(d)||!homeState.bbAllergy.length)return [];
+  return dishKeysOf(d).filter(function(k){return homeState.bbAllergy.indexOf(k)>=0});
+}
+/* Record tonight's menu as eaten. Called on WhatsApp send, copy link,
+   PDF generation and the manual button — never when the helper opens a link. */
+function recordHistory(){
+  if(typeof linkMode!=="undefined"&&linkMode)return false;
+  if(!selected.length)return false;
+  var ids=selected.slice(), today=dateKeyOf(Date.now());
+  var sig=ids.slice().sort().join(",");
+  var existing=null;
+  homeState.history.forEach(function(e){
+    if(e.date===today&&e.ids.slice().sort().join(",")===sig)existing=e;
+  });
+  if(existing)existing.ts=Date.now();
+  else homeState.history.unshift({date:today,ts:Date.now(),ids:ids});
+  var cutoff=Date.now()-90*86400000;
+  homeState.history=homeState.history.filter(function(e){return e.ts>=cutoff}).slice(0,60);
+  saveHomeState();
+  return true;
+}
+function toggleHomeList(listName,value){
+  var list=homeState[listName], i=list.indexOf(value);
+  if(i>=0)list.splice(i,1); else list.push(value);
+  saveHomeState();
+  return i<0;
+}
+function marksBadgeHTML(d){
+  var id=isIdLang(), out="";
+  if(homeState.fav.indexOf(d.id)>=0)
+    out+='<span class="mark-badge fav">♥ '+escHtml(id?"Kesukaan":"鍾意")+"</span>";
+  if(homeState.good.indexOf(d.id)>=0)
+    out+='<span class="mark-badge good">★ '+escHtml(id?"Masakan pembantu enak":"姐姐煮得好")+"</span>";
+  var avoid=bbAvoidHit(d);
+  if(avoid.length){
+    var allergy=bbAllergyHit(d).length>0;
+    out+='<span class="mark-badge avoid">⚠ '+escHtml(id
+      ?((allergy?"Ada bahan dugaan alergi: ":"Ada bahan yang anak tidak makan: ")+labels(avoid))
+      :((allergy?"含疑似過敏材料：":"含BB唔食材料：")+labels(avoid)))+"</span>";
+  }
+  if(isRecentDish(d.id))
+    out+='<span class="mark-badge recent">'+escHtml(lastEatenLabel(d.id))+"</span>";
+  return out;
+}
+
 /* ---------- ingredient matcher ---------- */
 /* [id, 顯示名, 短名] ; 蒜頭/薑/蔥係配料，冇都煮得，唔計入「差材料」 */
 var ING_GROUPS=[
@@ -2194,7 +2535,7 @@ var SYNONYMS_ID={
  "bawang merah":"shallot","daun ketumbar":"coriander","ketumbar":"coriander","cabai":"chili","cabe":"chili"
 };
 Object.keys(SYNONYMS_ID).forEach(function(k){SYNONYMS[k]=SYNONYMS_ID[k]});
-var have=[], unknownHave=[], matchFilter="all", showAllMatches=false;
+var have=homeState.staple.slice(), unknownHave=[], matchFilter="all", showAllMatches=false;
 
 function dishNeeds(d){
   var need=[], garnish=[];
@@ -2237,6 +2578,7 @@ function cardHTML(d,badgeHTML){
     +'<img src="'+dishImg(d)+'" alt="" loading="lazy" decoding="async">'
     +'<span class="thumb-name">'+escHtml(name)+'</span>'
     +(badgeHTML||"")
+    +marksBadgeHTML(d)
     +'</button>'
     +'<button class="thumb-add" data-toggle="'+d.id+'" aria-pressed="'+added+'" aria-label="'+escHtml(isIdLang()?((added?"Hapus dari menu":"Tambah ke menu")+": "+name):((added?"拎走":"加入餐單")+"："+name))+'">'+(added?"✓":"＋")+'</button>'
     +'</article>';
@@ -2454,7 +2796,7 @@ var STRINGS={
  zh:{
   title:"揀嘢食網站",brand:"揀餸",openMenu:"打開 Menu",home:"返去揀餸",closeMenu:"關閉 Menu",
   drawerSubtitle:"所有功能喺呢度",features:"功能",pick:"揀餸",babyMenuAge:"BB餐單（3.5歲）",
-  pantry:"我有咩材料",randomMeal:"幫我配一餐",randomMeta:"肉＋菜＋湯",helperPage:"姐姐版（印尼文）",
+  pantry:"我有咩材料",randomMeal:"一鍵配餐",randomMeta:"湯＋主菜＋蔬菜",helperPage:"姐姐版（印尼文）",
   waTitle:"姐姐 WhatsApp",waSaved:"已儲存：",waHint:"香港號碼唔使打 +852；印尼號碼打 +62 開頭。電話只會儲喺呢部裝置／瀏覽器，唔會傳去其他服務。",
   waPhonePlaceholder:"姐姐電話：9123 4567",waPhoneChangePlaceholder:"輸入新號碼可以更改",waPhoneAria:"姐姐 WhatsApp 電話號碼",
   save:"儲存",change:"更改",deletePhone:"刪除已儲存號碼",
@@ -2477,9 +2819,9 @@ var STRINGS={
   babySegAria:"BB午餐定晚餐",babyLunch:"BB午餐",babyDinner:"BB晚餐",dishCount:"道",
   clearFilter:"清除，睇全部",today:"今日推介",shuffle:"↻ 換一批",shuffleAria:"換一批今日推介",allDishes:"全部菜式",
   noResult:"搵唔到符合嘅餸。試下改少一樣材料、換個分類，或者撳上面「清除搜尋」睇返原本分類。",
-  menuEmpty:"未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「幫我配一餐」。",
+  menuEmpty:"未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「一鍵配餐」。",
   noteTitle:"有咩要提姐姐？",customNotePlaceholder:"其他備註（中文寫就得，不過呢句唔會自動翻譯，姐姐嗰版會原句顯示）",
-  shopTitle:"買餸清單",shopSub:"跟餐單自動整理，相同材料會合埋一齊計；屋企已有嘅會自動扣減。",
+  shopTitle:"買餸清單",shopSub:"跟餐單自動整理，按類別分好，相同材料合埋計明用途；買咗可以打剔，屋企已有嘅會分開列。",
   copyShop:"複製買餸清單",copyHelper:"複製餐單連結俾姐姐",goHelper:"去姐姐版睇步驟 →",
   footer:"份量係大約數，煮嗰陣可以邊試味邊微調。雞肉同豬肉要煮到全熟、冇粉紅色先好上碟。",
   close:"關閉",pdfMake:"整 PDF 畀姐姐（圖加字）",pdfFloat:"PDF 圖加字",pdfOpen:"開啟／下載已整好嘅 PDF",
@@ -2498,7 +2840,7 @@ var STRINGS={
  id:{
   title:"Pilih Hidangan",brand:"Pilih Menu",openMenu:"Buka Menu",home:"Kembali pilih hidangan",closeMenu:"Tutup Menu",
   drawerSubtitle:"Semua fitur ada di sini",features:"Fitur",pick:"Pilih Hidangan",babyMenuAge:"Menu Anak (3,5 tahun)",
-  pantry:"Bahan yang Saya Punya",randomMeal:"Buatkan Satu Menu",randomMeta:"Daging + sayur + sup",helperPage:"Menu Masak",
+  pantry:"Bahan yang Saya Punya",randomMeal:"Menu Sekali Tekan",randomMeta:"Sup + utama + sayur",helperPage:"Menu Masak",
   waTitle:"WhatsApp Penerima Menu",waSaved:"Tersimpan: ",waHint:"Nomor Hong Kong tidak perlu +852. Nomor Indonesia mulai dengan +62. Nomor hanya disimpan di perangkat / browser ini dan tidak dikirim ke layanan lain.",
   waPhonePlaceholder:"Nomor WhatsApp: 9123 4567",waPhoneChangePlaceholder:"Masukkan nomor baru untuk mengganti",waPhoneAria:"Nomor WhatsApp penerima menu",
   save:"Simpan",change:"Ganti",deletePhone:"Hapus nomor tersimpan",
@@ -2521,9 +2863,9 @@ var STRINGS={
   babySegAria:"Makan siang atau makan malam anak",babyLunch:"Makan Siang Anak",babyDinner:"Makan Malam Anak",dishCount:"hidangan",
   clearFilter:"Hapus, lihat semua",today:"Rekomendasi Hari Ini",shuffle:"↻ Ganti",shuffleAria:"Ganti rekomendasi hari ini",allDishes:"Semua Hidangan",
   noResult:"Tidak ada hidangan yang cocok. Coba kurangi satu bahan, ganti kategori, atau tekan \"Hapus pencarian\" di atas untuk kembali ke kategori semula.",
-  menuEmpty:"Belum ada hidangan dipilih. Tekan \"Kembali pilih hidangan\" di atas, lalu tekan \"+\" di kanan atas foto. Atau buka Menu di kiri dan tekan \"Buatkan Satu Menu\".",
+  menuEmpty:"Belum ada hidangan dipilih. Tekan \"Kembali pilih hidangan\" di atas, lalu tekan \"+\" di kanan atas foto. Atau buka Menu di kiri dan tekan \"Menu Sekali Tekan\".",
   noteTitle:"Catatan untuk yang memasak?",customNotePlaceholder:"Catatan lain (ditulis apa adanya dan tidak diterjemahkan otomatis)",
-  shopTitle:"Daftar Belanja",shopSub:"Disusun otomatis dari menu. Bahan yang sama digabungkan, dan bahan yang sudah ada di rumah dikurangi.",
+  shopTitle:"Daftar Belanja",shopSub:"Disusun otomatis dari menu, dikelompokkan per kategori, bahan yang sama digabungkan dengan kegunaannya. Centang yang sudah dibeli; bahan yang sudah ada di rumah dipisahkan.",
   copyShop:"Salin Daftar Belanja",copyHelper:"Salin Tautan Menu",goHelper:"Lihat Langkah Memasak →",
   footer:"Jumlah bahan adalah perkiraan. Cicipi dan sesuaikan saat memasak. Ayam dan babi harus matang sepenuhnya, tidak ada warna pink, sebelum disajikan.",
   close:"Tutup",pdfMake:"Buat PDF (foto + teks)",pdfFloat:"PDF foto+teks",pdfOpen:"Buka / unduh PDF yang sudah dibuat",
@@ -2559,6 +2901,11 @@ function renderChrome(){
   setText("#drawerSubtitle","drawerSubtitle"); setText("#drawerFeaturesTitle","features");
   setText("#drawerPickLabel","pick"); setText("#drawerBabyLabel","babyMenuAge");
   setText("#drawerPantryLabel","pantry"); setText("#drawerRandomLabel","randomMeal");
+  var dhl=$("#drawerHomeLabel"); if(dhl)dhl.textContent=siteLang==="id"?"Catatan Rumah / Bahan Pokok":"屋企紀錄／常備材料";
+  var dbl=$("#drawerBbRecordLabel"); if(dbl)dbl.textContent=siteLang==="id"?"Catatan Bahan Anak":"BB食材紀錄";
+  var dbm=$("#bbRecordMeta"); if(dbm)dbm.textContent=siteLang==="id"?"dicoba / tidak makan":"已試／唔食";
+  var tpb=$("#todayPairBtn"); if(tpb)tpb.textContent=siteLang==="id"?"Menu Sekali Tekan":"一鍵配餐";
+  var brb=$("#babyRecordBtn"); if(brb)brb.textContent=siteLang==="id"?"Catatan Bahan Anak":"BB食材紀錄";
   setText("#drawerRandomMeta","randomMeta"); setText("#drawerHelperLabel","helperPage");
   setText("#waTitle","waTitle"); setText("#waSavedLabel","waSaved"); setText("#waHint","waHint");
   $("#waPhoneInput").setAttribute("aria-label",t("waPhoneAria"));
@@ -3443,11 +3790,17 @@ function shuffled(list){
    中式 3（包括 1 湯）、泰式 2、韓式 2、西式 2，唔會只推中式 */
 function pickToday(){
   var picked=[];
+  var recent=recentIdSet(7);
   function take(n,pred){
-    var pool=shuffled(DISHES.filter(function(d){
+    var pool=DISHES.filter(function(d){
       return picked.indexOf(d.id)<0&&pred(d);
-    }));
-    for(var i=0;i<pool.length&&n>0;i++){picked.push(pool[i].id);n--}
+    });
+    /* avoid the last 7 days first; relax only if a slot cannot be filled,
+       so recommendations always stay at 9 dishes */
+    var fresh=pool.filter(function(d){return !recent[d.id]});
+    var stale=pool.filter(function(d){return recent[d.id]});
+    var ordered=weightedOrder(fresh).concat(weightedOrder(stale));
+    for(var i=0;i<ordered.length&&n>0;i++){picked.push(ordered[i].id);n--}
   }
   function has(d,cat){return d.cats.indexOf(cat)>=0}
   take(1,function(d){return has(d,"chinese")&&has(d,"soup")});
@@ -3688,6 +4041,10 @@ function runSearch(source,parsed){
     if(b.matched.length!==a.matched.length)return b.matched.length-a.matched.length;
     if(b.coreMatched!==a.coreMatched)return b.coreMatched-a.coreMatched;
     if(a.nameHit!==b.nameHit)return a.nameHit?-1:1;
+    var avA=bbAvoidHit(a.d).length?1:0, avB=bbAvoidHit(b.d).length?1:0;
+    if(avA!==avB)return avA-avB;
+    var stA=stapleOverlap(a.d), stB=stapleOverlap(b.d);
+    if(stB!==stA)return stB-stA;
     if(a.d.time!==b.d.time)return a.d.time-b.d.time;
     return a.idx-b.idx;
   });
@@ -3776,7 +4133,16 @@ function renderGrid(){
     });
   }else{
     list=source;
+    if(babyMode&&homeState.bbAvoid.concat(homeState.bbAllergy).length){
+      list=source.slice().sort(function(a,b){
+        return (bbAvoidHit(a).length?1:0)-(bbAvoidHit(b).length?1:0);
+      });
+    }
   }
+  var bpb=$("#babyPairBtn");
+  if(bpb)bpb.textContent=isIdLang()
+    ?(babyMeal==="dinner"?"Menu Makan Malam Anak Sekali Tekan":"Menu Makan Siang Anak Sekali Tekan")
+    :(babyMeal==="dinner"?"一鍵配BB晚餐":"一鍵配BB午餐");
   $("#babyHead").hidden=!babyMode;
   var bar=$("#activeBar");
   $("#clearFilter").textContent=t(query?"clearSearch":"clearFilter");
@@ -3872,18 +4238,7 @@ $("#clearFilter").onclick=function(){
   filter="all";
   renderFilters(); renderGrid();
 };
-function randomMeal(){
-  function pick(cat,exclude){
-    var pool=DISHES.filter(function(d){var ok=cat==="meat"?(d.cats.indexOf("meat")>=0||d.cats.indexOf("seafood")>=0):d.cats.indexOf(cat)>=0;return ok&&exclude.indexOf(d.id)<0});
-    return pool[Math.floor(Math.random()*pool.length)];
-  }
-  var a=pick("meat",[]), b=pick("veg",[a.id]), c=pick(Math.random()<0.5?"soup":"main",[a.id,b.id]);
-  selected=[a.id,b.id,c.id];
-  renderAll(); toast(isIdLang()
-    ?("Menu dipilih: "+dishName(a)+", "+dishName(b)+", "+dishName(c))
-    :("幫你揀咗："+a.zh+"、"+b.zh+"、"+c.zh));
-  switchView("pick");
-}
+function randomMeal(){openPair("adult")}
 
 /* ---------- sheet ---------- */
 function openSheet(id){
@@ -3926,6 +4281,27 @@ function renderSheet(){
   $("#sheetIng").innerHTML=ingredientListHTML(d,id?"id":"zh");
   var steps=id?d.stepsId:d.stepsZh;
   $("#sheetSteps").innerHTML=steps.map(function(s){return "<li><span>"+escHtml(s)+"</span></li>"}).join("");
+  var marksEl=$("#sheetMarks");
+  if(marksEl){
+    var favOn=homeState.fav.indexOf(d.id)>=0, goodOn=homeState.good.indexOf(d.id)>=0;
+    marksEl.innerHTML='<button type="button" data-sheet-mark="fav" aria-pressed="'+favOn+'">'
+      +escHtml(id?(favOn?"♥ Kesukaan":"♡ Kesukaan"):(favOn?"♥ 已鍾意":"♡ 鍾意"))+"</button>"
+      +'<button type="button" data-sheet-mark="good" aria-pressed="'+goodOn+'">'
+      +escHtml(id?(goodOn?"★ Masakan pembantu enak":"☆ Masakan pembantu enak")
+                 :(goodOn?"★ 姐姐煮得好":"☆ 姐姐煮得好"))+"</button>"
+      +(lastEatenLabel(d.id)?'<span class="mark-badge recent" style="margin:0;align-self:center">'
+        +escHtml(lastEatenLabel(d.id))+"</span>":"");
+    Array.prototype.forEach.call(marksEl.querySelectorAll("[data-sheet-mark]"),function(b){
+      b.onclick=function(){
+        var listName=b.getAttribute("data-sheet-mark");
+        var on=toggleHomeList(listName,d.id);
+        renderAll(); renderSheet();
+        toast(id?(on?"Tanda ditambahkan. Rekomendasi akan sedikit mengutamakannya."
+                    :"Tanda dihapus.")
+                 :(on?"已記低，推介會優先少少":"已取消標記"));
+      };
+    });
+  }
   var added=selected.indexOf(d.id)>=0;
   var btn=$("#sheetAdd");
   btn.textContent=id
@@ -3992,48 +4368,8 @@ function renderMenu(){
   Array.prototype.forEach.call(list.querySelectorAll("[data-remove]"),function(b){
     b.onclick=function(){toggleDish(b.getAttribute("data-remove"))};
   });
-  /* shopping list, merged, basic seasonings excluded */
-  var merged={}, order=[], basics={};
-  selected.forEach(function(id){
-    var d=dish(id);
-    d.ing.forEach(function(g){
-      if(g[0]==="水"||g[0]==="暖水")return;
-      if(g[5]){basics[g[0]]={zh:g[0],idn:g[1]};return}
-      var key=g[0]+"|"+g[3];
-      if(!merged[key]){merged[key]={zh:g[0],idn:g[1],qty:0,unit:g[3],unitId:g[4]};order.push(key)}
-      merged[key].qty+=parseFloat(fmtDishQty(d,g[2],g[3]));
-    });
-  });
-  var buyKeys=order.filter(function(k){var key=ingredientKey(merged[k].zh);return !(key&&have.indexOf(key)>=0)});
-  var haveKeys=order.filter(function(k){var key=ingredientKey(merged[k].zh);return key&&have.indexOf(key)>=0});
-  $("#shopList").innerHTML=buyKeys.length?buyKeys.map(function(k){
-    var m=merged[k];
-    return "<li>"+escHtml(isIdLang()?m.idn:m.zh)+" — "+fmtMergedQty(m.qty)+" "
-      +escHtml(isIdLang()?m.unitId:m.unit)+"</li>";
-  }).join(""):(order.length
-    ?'<li style="list-style:none;margin-left:-20px;color:var(--muted)">'
-      +(isIdLang()?"Semua bahan sudah ada di rumah, tidak perlu belanja.":"材料屋企全部都有，唔使買餸。")+'</li>'
-    :'<li style="list-style:none;margin-left:-20px;color:var(--muted)">'
-      +(isIdLang()?"Setelah hidangan dipilih, daftar belanja akan muncul otomatis di sini.":"揀咗餸之後，呢度會自動出清單。")+'</li>');
-  $("#haveList").textContent=haveKeys.length
-    ?(isIdLang()
-      ?("Sudah ada di rumah (tidak perlu beli): "+haveKeys.map(function(k){return merged[k].idn}).join(", ")+".")
-      :("屋企已有（唔使買）："+haveKeys.map(function(k){return merged[k].zh}).join("、")+"。"))
-    :"";
-  var basicNames=Object.keys(basics).map(function(k){return isIdLang()?basics[k].idn:basics[k].zh});
-  $("#basicNote").textContent=isIdLang()
-    ?(babyOnly()
-      ?"Makanan anak tanpa bumbu sama sekali. Daftar belanja tidak menambahkan bumbu apa pun."
-      :(basicNames.length
-        ?("Bumbu dasar di rumah (tidak perlu beli, periksa apakah cukup): "+basicNames.join(", ")+"."
-          +(selectedBaby().length?" Bagian makanan anak tanpa bumbu sama sekali.":""))
-        :(selectedBaby().length?"Makanan anak tanpa bumbu sama sekali.":"")))
-    :(babyOnly()
-      ?"BB餐完全唔落調味料，買餸清單唔會自動加任何調味料。"
-      :(basicNames.length
-        ?("屋企基本調味（唔使買，check 下夠唔夠）："+basicNames.join("、")+"。"
-          +(selectedBaby().length?" BB餐嗰份完全唔落調味料。":""))
-        :(selectedBaby().length?"BB餐完全唔落調味料。":"")));
+  /* shopping list: categorised, merged adult+BB, tick-off (see renderShopList) */
+  renderShopList();
 }
 Array.prototype.forEach.call(document.querySelectorAll("#servingsSeg button"),function(b){
   b.onclick=function(){
@@ -4244,44 +4580,42 @@ function shortMenuText(){
 }
 $("#copyHelper").onclick=function(){
   if(!selected.length){toast(isIdLang()?"Belum ada hidangan dipilih. Pilih beberapa hidangan dulu.":"未揀餸呀，先揀幾道先");return}
+  recordHistory();
   copyText(shortMenuText(),isIdLang()?"Tautan menu sudah disalin. Tempel di WhatsApp untuk mengirim.":"已複製餐單連結，貼去 WhatsApp 傳俾姐姐就得");
+  renderHome();
 };
 $("#copyShop").onclick=function(){
   if(!selected.length){toast(isIdLang()?"Belum ada hidangan dipilih. Pilih beberapa hidangan dulu.":"未揀餸呀，先揀幾道先");return}
-  var merged={},order=[];
-  var haveNames=[];
-  selected.forEach(function(id){var d=dish(id);d.ing.forEach(function(g){
-    if(g[5]||g[0]==="水"||g[0]==="暖水")return;
-    var key=ingredientKey(g[0]);
-    if(key&&have.indexOf(key)>=0){
-      var haveName=isIdLang()?g[1]:g[0];
-      if(haveNames.indexOf(haveName)<0)haveNames.push(haveName);
-      return;
-    }
-    var k=g[0]+"|"+g[3];
-    if(!merged[k]){merged[k]={zh:g[0],idn:g[1],qty:0,unit:g[3],unitId:g[4]};order.push(k)}
-    merged[k].qty+=parseFloat(fmtDishQty(d,g[2],g[3]));
-  })});
-  var head=isIdLang()
+  var model=buildShopModel(), id=isIdLang();
+  var buy=model.items.filter(function(m){return !m.haveAtHome});
+  var haveItems=model.items.filter(function(m){return m.haveAtHome});
+  var head=id
     ?(babyOnly()?("Daftar Belanja ("+menuTitleText()+" · tiap hidangan 1 anak · tanpa bumbu)")
       :("Daftar Belanja (dewasa "+servings+" orang"+(selectedBaby().length?" + makanan anak 1 anak":"")+")"))
     :(babyOnly()?("買餸清單（"+menuTitleText()+" · 每道1人份 · 完全冇調味）")
       :("買餸清單（成人 "+servings+" 人份"+(selectedBaby().length?"＋BB餐1人份":"")+"）"));
-  var text=head+"\n"+order.map(function(k){
-    var m=merged[k];
-    return isIdLang()
-      ?("- "+m.idn+" "+fmtMergedQty(m.qty)+" "+m.unitId)
-      :("- "+m.zh+" "+fmtMergedQty(m.qty)+" "+m.unit);
-  }).join("\n")+(haveNames.length
-    ?(isIdLang()?("\n\nSudah ada di rumah, tidak perlu beli: "+haveNames.join(", "))
-                :("\n\n屋企已有，唔使買："+haveNames.join("、")))
-    :"")
-    +(isIdLang()?"\n\nMenu: ":"\n\n餐單：")
-    +selected.map(function(id){
-      var d=dish(id);
-      return (isBabyDish(d)?babyMealLabel(d)+" ":"")+dishName(d);
-    }).join(isIdLang()?", ":"、");
-  copyText(text,isIdLang()?"Daftar belanja sudah disalin.":"買餸清單已複製");
+  var lines=[head];
+  SHOP_CATS.forEach(function(cat){
+    var inCat=buy.filter(function(m){return m.cat===cat[0]});
+    if(!inCat.length)return;
+    lines.push("",id?cat[2]:cat[1]);
+    inCat.forEach(function(m){
+      lines.push("- "+(m.done?(id?"[sudah dibeli] ":"[已買] "):"")
+        +shopItemName(m)+" "+shopQtyText(m)
+        +(id?" (untuk: ":"（用喺：")+shopUsesText(m)+(id?")":"）"));
+    });
+  });
+  if(haveItems.length){
+    lines.push("",id?"Sudah ada di rumah, tidak perlu beli:":"屋企已有，唔使買：");
+    haveItems.forEach(function(m){
+      lines.push("- "+shopItemName(m)+" "+shopQtyText(m));
+    });
+  }
+  lines.push("",(id?"Menu: ":"餐單：")+selected.map(function(did){
+    var d=dish(did);
+    return (isBabyDish(d)?babyMealLabel(d)+" ":"")+dishName(d);
+  }).join(id?", ":"、"));
+  copyText(lines.join("\n"),id?"Daftar belanja sudah disalin.":"買餸清單已複製");
 };
 
 /* ---------- sister WhatsApp: phone saved on this device only ---------- */
@@ -4768,6 +5102,7 @@ function downloadPdf(){
     :"PDF 已下載，可以喺 WhatsApp 用附件傳畀姐姐");
 }
 function onPdfClick(){
+  if(selected.length)recordHistory();
   if(!selected.length){
     toast(helperIdActive()
       ?"Belum ada menu. Pilih hidangan dulu untuk membuat PDF."
@@ -4845,6 +5180,7 @@ function onWaSendClick(e){
     },320);
     return;
   }
+  recordHistory();
   toast(helperIdActive()
     ?"Membuka WhatsApp, tekan kirim."
     :"開緊 WhatsApp，撳傳送就得");
@@ -4989,6 +5325,7 @@ function renderHelper(){
     +(total.bumbu.length?(("<h4>"+(zh?"成人餸調味料（少少就夠，BB餐唔落）":"Bumbu hidangan dewasa (sedikit saja, makanan anak tanpa bumbu)")+"</h4><ul>")
       +total.bumbu.map(function(l){return "<li>"+escHtml(l.replace(/^- /,""))+"</li>"}).join("")+"</ul>"):"")
     +"</div>";
+  html+=timelineHTML(ordered,zh);
   html+=ordered.map(function(d,idx){
     var ol=ovenLines(d,helperLang);
     var ovenHtml=ol.length
@@ -5017,6 +5354,905 @@ function renderHelper(){
   box.innerHTML=html;
 }
 
+
+/* ---------- one-tap pairing: soup + main + veg/tofu/egg, swap one ---------- */
+var pairMode="adult", pairSlots=[];
+function pairRoleLabel(role){
+  var id=isIdLang();
+  if(role==="soup")return id?"Sup":"湯";
+  if(role==="main")return id?"Hidangan utama":"主菜";
+  if(role==="veg")return id?"Sayur / tahu / telur":"蔬菜／豆腐蛋";
+  return id?"Makanan lengkap anak":"BB完整一餐";
+}
+function pairPool(role,exclude){
+  if(role==="baby"){
+    var meal=pairMode==="baby-dinner"?"dinner":"lunch";
+    return BABY_DISHES.filter(function(d){
+      return d.meal===meal&&exclude.indexOf(d.id)<0&&bbAvoidHit(d).length===0;
+    });
+  }
+  return DISHES.filter(function(d){
+    if(exclude.indexOf(d.id)>=0)return false;
+    var has=function(c){return d.cats.indexOf(c)>=0};
+    if(role==="soup")return has("soup");
+    if(role==="main")return !has("soup")&&(has("meat")||has("seafood")||has("main"));
+    return has("veg")&&!has("soup");
+  });
+}
+var RICH_KEYS=["cheese","butter","coconutmilk","currypaste"];
+function pairWeight(d,role,others){
+  var w=dishWeight(d);
+  var proteins=dishProteins(d), keys=dishKeysOf(d);
+  others.forEach(function(o){
+    if(!o)return;
+    var shared=dishProteins(o).filter(function(p){return proteins.indexOf(p)>=0});
+    /* avoid the same protein in every dish */
+    if(shared.length)w*=role==="veg"?0.35:0.45;
+    var richShared=RICH_KEYS.filter(function(k){
+      return keys.indexOf(k)>=0&&dishKeysOf(o).indexOf(k)>=0;
+    });
+    if(richShared.length)w*=0.55; /* not too rich / oily overall */
+    if(cuisineOf(d)[0]&&cuisineOf(d)[0]===cuisineOf(o)[0])w*=1.12;
+  });
+  if(role==="veg"){
+    var has=function(c){return d.cats.indexOf(c)>=0};
+    if(has("meat")||has("seafood"))w*=0.4;      /* prefer plain veg / tofu / egg */
+    if(has("main"))w*=0.55;
+  }
+  if(role==="main"&&d.cats.indexOf("meat")<0&&d.cats.indexOf("seafood")<0)w*=0.35;
+  if(d.time>50)w*=0.8;
+  return w;
+}
+function pickPairDish(role,exclude,others){
+  var pool=pairPool(role,exclude);
+  if(!pool.length&&role==="baby"){
+    /* every BB dish contains an avoided ingredient: take the least-bad */
+    var meal=pairMode==="baby-dinner"?"dinner":"lunch";
+    pool=BABY_DISHES.filter(function(d){return d.meal===meal&&exclude.indexOf(d.id)<0})
+      .sort(function(a,b){return bbAvoidHit(a).length-bbAvoidHit(b).length})
+      .slice(0,6);
+  }
+  if(!pool.length)return null;
+  var recent=recentIdSet(7);
+  if(role==="veg"){
+    var vegOnly=pool.filter(function(d){
+      return d.cats.indexOf("meat")<0&&d.cats.indexOf("seafood")<0&&d.cats.indexOf("main")<0;
+    });
+    if(vegOnly.some(function(d){return !recent[d.id]}))pool=vegOnly;
+  }
+  var fresh=pool.filter(function(d){return !recent[d.id]});
+  var use=fresh.length?fresh:pool;   /* relax only when nothing fresh is left */
+  return weightedOrder(use,function(d){return pairWeight(d,role,others)})[0];
+}
+function generatePair(){
+  if(pairMode==="adult"){
+    var main=pickPairDish("main",[],[]);
+    var soup=pickPairDish("soup",[main.id],[main]);
+    var veg=pickPairDish("veg",[main.id,soup.id],[main,soup]);
+    pairSlots=[{role:"soup",id:soup.id},{role:"main",id:main.id},{role:"veg",id:veg.id}];
+  }else{
+    var baby=pickPairDish("baby",[],[]);
+    pairSlots=baby?[{role:"baby",id:baby.id}]:[];
+  }
+}
+function openPair(mode){
+  if(mode&&mode!==pairMode){pairMode=mode;pairSlots=[]}
+  if(!pairSlots.length)generatePair();
+  switchView("pair");
+  renderPair();
+}
+function pairDishMeta(d){
+  var id=isIdLang();
+  if(isBabyDish(d))return id
+    ?(babyMealLabel(d)+" · 1 anak · tanpa bumbu sama sekali · sekitar "+d.time+" menit")
+    :(babyMealLabel(d)+" · 1人份 · 完全唔落調味料 · 約 "+d.time+" 分鐘");
+  var bits=[cuisineLabel(d),(id?"sekitar "+d.time+" menit":"約 "+d.time+" 分鐘"),
+    (id?"bumbu sedikit: "+seasonLabel(d):"調味："+d.season)];
+  var staple=stapleOverlap(d);
+  if(staple)bits.push(id?("memakai "+staple+" bahan pokok rumah"):("用到 "+staple+" 樣常備材料"));
+  if(isRecentDish(d.id))bits.push(lastEatenLabel(d.id));
+  return bits.join(" · ");
+}
+function renderPair(){
+  var box=$("#pairResult"); if(!box)return;
+  var id=isIdLang();
+  $("#pairTitle").textContent=id?"Menu Sekali Tekan":"一鍵配餐";
+  $("#pairIntro").textContent=id
+    ?"Menu dewasa: sup + hidangan utama + sayur / tahu / telur. Tidak suka satu hidangan? Ganti hidangan itu saja. Menu menghindari hidangan 7 hari terakhir dan mengutamakan kesukaan, masakan pembantu yang enak, dan bahan pokok rumah. Makanan anak tanpa bumbu sama sekali dan menghindari bahan yang anak tidak makan."
+    :"成人一餐有湯、主菜同蔬菜／豆腐蛋；唔鍾意邊道就換嗰道，其他唔郁。會避開最近 7 日食過嘅菜，優先鍾意、姐姐煮得好同屋企常備材料用得着嘅菜。BB餐完全唔落調味料，會避開BB唔食清單材料。";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pair-mode]"),function(b){
+    var m=b.getAttribute("data-pair-mode");
+    b.setAttribute("aria-pressed",String(m===pairMode));
+    b.textContent=m==="adult"?(id?"Menu Dewasa":"成人一餐")
+      :m==="baby-lunch"?(id?"Makan Siang Anak":"BB午餐"):(id?"Makan Malam Anak":"BB晚餐");
+  });
+  $("#pairAgain").textContent=id?"Ganti Semua":"成餐換過";
+  $("#pairAddAll").textContent=id?"Tambah Semua ke Menu":"全部加入餐單";
+  $("#pairNote").textContent=pairMode==="adult"
+    ?(id?"Porsi dewasa mengikuti jumlah orang di Menu kiri (awal 2 orang), bumbu sesedikit mungkin. Setelah ditambah, kirim tautan menu lewat WhatsApp seperti biasa."
+        :"成人份量跟左邊 Menu 人數（預設 2 人份），調味盡量少。加入餐單後照樣用 WhatsApp 傳連結畀姐姐。")
+    :(id?"Makanan anak untuk 1 anak usia 3,5 tahun, tanpa bumbu sama sekali, hanya bahan segar alami. Menambah akan mengganti makanan anak pada waktu makan yang sama yang sudah terpilih."
+        :"BB餐係 1 名 3.5 歲小朋友份量，完全唔落調味料，只用天然新鮮食材。加入時會換走已揀嘅同一餐BB菜，唔會重複。");
+  if(!pairSlots.length){
+    box.innerHTML='<p class="empty">'+escHtml(id?"Tekan \"Ganti Semua\" untuk membuat menu.":"撳「成餐換過」配一餐。")+"</p>";
+    return;
+  }
+  box.innerHTML=pairSlots.map(function(slot,i){
+    var d=dish(slot.id); if(!d)return "";
+    var added=selected.indexOf(d.id)>=0;
+    return '<article class="pair-card"><img src="'+dishImg(d)+'" alt="'+escHtml(dishName(d))+'">'
+      +'<div class="grow"><span class="pair-role'+(isBabyDish(d)?" baby":"")+'">'
+      +escHtml(pairRoleLabel(slot.role))+"</span>"
+      +"<b>"+escHtml(dishName(d))+"</b><small>"+escHtml(pairDishMeta(d))+"</small>"
+      +marksBadgeHTML(d)
+      +'<div class="pair-btns">'
+      +'<button type="button" class="pair-swap" data-pair-swap="'+i+'">'+escHtml(id?"↻ Ganti ini":"↻ 換一道")+"</button>"
+      +'<button type="button" class="pair-add'+(added?" added":"")+'" data-pair-add="'+d.id+'" aria-pressed="'+added+'">'
+      +escHtml(added?(id?"✓ Sudah ditambah":"✓ 已加入"):(id?"＋ Tambah":"＋ 加入"))+"</button>"
+      +'<button type="button" class="pair-view" data-pair-view="'+d.id+'">'+escHtml(id?"Lihat cara masak":"睇做法")+"</button>"
+      +"</div></div></article>";
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-pair-swap]"),function(b){
+    b.onclick=function(){
+      var i=+b.getAttribute("data-pair-swap"), slot=pairSlots[i];
+      var others=pairSlots.filter(function(s,j){return j!==i}).map(function(s){return dish(s.id)});
+      var exclude=pairSlots.map(function(s){return s.id});
+      var next=pickPairDish(slot.role,exclude,others);
+      if(!next){toast(id?"Belum ada hidangan lain untuk diganti.":"暫時冇其他菜可以換");return}
+      pairSlots[i]={role:slot.role,id:next.id};
+      renderPair();
+      toast(id?("Diganti: "+dishName(next)):("換咗做「"+next.zh+"」"));
+    };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-pair-add]"),function(b){
+    b.onclick=function(){
+      var did=b.getAttribute("data-pair-add"), d=dish(did);
+      if(isBabyDish(d)&&selected.indexOf(did)<0)replaceBabyMeal(d);
+      toggleDish(did);
+    };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-pair-view]"),function(b){
+    b.onclick=function(){openSheet(b.getAttribute("data-pair-view"))};
+  });
+}
+function replaceBabyMeal(d){
+  selected=selected.filter(function(id){
+    var o=dish(id);
+    return !(o&&isBabyDish(o)&&o.meal===d.meal&&o.id!==d.id);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-pair-mode]"),function(b){
+  b.onclick=function(){
+    var m=b.getAttribute("data-pair-mode");
+    if(m!==pairMode){pairMode=m;generatePair();renderPair()}
+  };
+});
+$("#pairAgain").onclick=function(){
+  var prev=pairSlots.map(function(s){return s.id}).join(",");
+  for(var i=0;i<10;i++){generatePair();if(pairSlots.map(function(s){return s.id}).join(",")!==prev)break}
+  renderPair();
+  toast(isIdLang()?"Menu baru sudah dibuat.":"換咗成餐新配搭");
+};
+$("#pairAddAll").onclick=function(){
+  if(!pairSlots.length)generatePair();
+  var added=0;
+  pairSlots.forEach(function(slot){
+    var d=dish(slot.id); if(!d)return;
+    if(isBabyDish(d))replaceBabyMeal(d);
+    if(selected.indexOf(d.id)<0){selected.push(d.id);added++}
+  });
+  renderAll();
+  toast(isIdLang()
+    ?(added?("Ditambahkan "+added+" hidangan. Total "+selected.length+" hidangan. Tekan WhatsApp untuk mengirim.")
+           :"Semua hidangan ini sudah ada di menu.")
+    :(added?("已加入 "+added+" 道，共 "+selected.length+" 道。可以撳 WhatsApp 傳畀姐姐。")
+           :"呢幾道已經喺餐單入面。"));
+};
+$("#todayPairBtn").onclick=function(){openPair("adult")};
+$("#babyPairBtn").onclick=function(){openPair(babyMeal==="dinner"?"baby-dinner":"baby-lunch")};
+$("#babyRecordBtn").onclick=function(){
+  switchView("home");
+  setTimeout(function(){
+    var el=$("#bbRecordPanel");
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  },60);
+};
+
+/* ---------- home records view ---------- */
+var bbRecordMode="tried";
+function recordDishRow(d,removeList){
+  var id=isIdLang(), added=selected.indexOf(d.id)>=0;
+  var small=(isBabyDish(d)?babyMealLabel(d):cuisineLabel(d))
+    +" · "+(id?"sekitar "+d.time+" menit":"約 "+d.time+" 分鐘")
+    +(lastEatenLabel(d.id)?" · "+lastEatenLabel(d.id):"");
+  return '<div class="record-row"><img src="'+dishImg(d)+'" alt="">'
+    +'<div class="grow"><b>'+escHtml(dishName(d))+"</b><small>"+escHtml(small)+"</small></div>"
+    +'<button type="button" class="rec-add" data-rec-toggle="'+d.id+'" aria-pressed="'+added+'">'
+    +escHtml(added?(id?"✓ Terpilih":"✓ 已揀"):(id?"＋ Tambah":"＋ 加入"))+"</button>"
+    +(removeList?'<button type="button" class="rec-remove" data-rec-remove="'+removeList+":"+d.id+'" aria-label="'
+      +escHtml((id?"Hapus tanda: ":"取消標記：")+dishName(d))+'">✕</button>':"")
+    +"</div>";
+}
+function bindRecordRows(root){
+  Array.prototype.forEach.call(root.querySelectorAll("[data-rec-toggle]"),function(b){
+    b.onclick=function(){toggleDish(b.getAttribute("data-rec-toggle"))};
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-rec-remove]"),function(b){
+    b.onclick=function(){
+      var parts=b.getAttribute("data-rec-remove").split(":");
+      toggleHomeList(parts[0],parts.slice(1).join(":"));
+      renderAll();
+      toast(isIdLang()?"Tanda sudah dihapus.":"已取消標記");
+    };
+  });
+}
+function bbIngredientKeys(){
+  var seen={}, out=[];
+  BABY_DISHES.forEach(function(d){
+    dishKeysOf(d).forEach(function(k){
+      if(!seen[k]){seen[k]=1;out.push(k)}
+    });
+  });
+  return out.sort(function(a,b){
+    return ingShort(a,"zh").localeCompare(ingShort(b,"zh"),"zh-Hant");
+  });
+}
+function parseIngredientKeys(text){
+  if(typeof parseSearchQuery==="function"){
+    var parsed=parseSearchQuery(text);
+    return {keys:parsed.keys.slice(),unknown:parsed.unknown.concat(parsed.hardTerms)};
+  }
+  return {keys:[],unknown:[String(text||"")]};
+}
+function renderHome(){
+  var box=$("#historyList"); if(!box)return;
+  var id=isIdLang();
+  $("#homeTitle").textContent=id?"Catatan Rumah":"屋企紀錄";
+  $("#homeIntro").textContent=id
+    ?"Riwayat makan, kesukaan, masakan pembantu yang enak, bahan pokok rumah, dan catatan bahan anak. Semua hanya tersimpan di perangkat / browser ini, tidak diunggah."
+    :"最近食過、鍾意、姐姐煮得好、屋企常備材料同 BB 食材紀錄，全部只存喺呢部裝置／瀏覽器，唔會上傳。";
+  $("#historyTitle").textContent=id?"Terakhir Dimakan":"最近食過";
+  $("#historyNote").textContent=id
+    ?"Tercatat saat menekan kirim WhatsApp, menyalin tautan menu, membuat PDF, atau menekan \"Catat menu malam ini\" di halaman menu. Rekomendasi hari ini dan menu sekali tekan menghindari hidangan 7 hari terakhir."
+    :"撳 WhatsApp 傳送、複製餐單連結、整 PDF，或者喺餐單撳「記低今晚食咗」，就會記低。今日推介同配餐會避開最近 7 日食過嘅菜。";
+  $("#favTitle").textContent=id?"Kesukaan":"鍾意";
+  $("#goodTitle").textContent=id?"Masakan Pembantu Enak":"姐姐煮得好";
+  $("#marksNote").textContent=id
+    ?"Tekan \"Kesukaan\" atau \"Masakan pembantu enak\" di detail hidangan. Rekomendasi dan menu sekali tekan akan sedikit mengutamakannya, tanpa selalu menampilkan hidangan yang sama."
+    :"喺菜式詳情撳「鍾意」或者「姐姐煮得好」就記得低，推介同配餐會優先少少，但唔會成日只出同一批。";
+  ["#clearHistory","#clearFav","#clearGood","#clearStaple","#clearBbRecord"].forEach(function(sel){
+    var b=$(sel);
+    if(b&&!b.classList.contains("armed"))
+      b.textContent=sel==="#clearHistory"||sel==="#clearBbRecord"
+        ?(id?"Hapus catatan":"清除紀錄")
+        :sel==="#clearStaple"?(id?"Hapus semua":"清除全部"):(id?"Hapus":"清除");
+  });
+  /* history */
+  if(!homeState.history.length){
+    box.innerHTML='<p class="home-note">'+escHtml(id
+      ?"Belum ada catatan. Setelah menu dikirim atau dicatat, hidangan akan muncul di sini."
+      :"未有紀錄。傳送餐單或者記低之後，食過嘅菜會喺呢度出現。")+"</p>";
+  }else{
+    box.innerHTML=homeState.history.slice(0,14).map(function(e,ei){
+      var names=e.ids.map(dish).filter(Boolean).map(function(d){
+        return (isBabyDish(d)?"["+babyMealLabel(d)+"] ":"")+dishName(d);
+      }).join(id?", ":"、");
+      return '<div class="record-row"><div class="grow"><b>'+escHtml(e.date)+"</b>"
+        +"<small>"+escHtml(names)+"</small></div>"
+        +'<button type="button" class="rec-remove" data-history-remove="'+ei+'" aria-label="'
+        +escHtml(id?"Hapus catatan ini":"刪除呢次紀錄")+'">✕</button></div>';
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-history-remove]"),function(b){
+      b.onclick=function(){
+        homeState.history.splice(+b.getAttribute("data-history-remove"),1);
+        saveHomeState(); renderAll();
+        toast(id?"Catatan dihapus.":"已刪除紀錄");
+      };
+    });
+  }
+  /* favourites / helper cooks well */
+  [["fav","#favList"],["good","#goodList"]].forEach(function(pair){
+    var el=$(pair[1]), ids=homeState[pair[0]].map(dish).filter(Boolean);
+    el.innerHTML=ids.length?ids.map(function(d){return recordDishRow(d,pair[0])}).join("")
+      :'<p class="home-note">'+escHtml(id?"Belum ada hidangan ditandai.":"未有標記嘅菜。")+"</p>";
+    bindRecordRows(el);
+  });
+  /* staple ingredients */
+  $("#stapleTitle").textContent=id?"Bahan Pokok di Rumah":"屋企常備材料";
+  $("#stapleIntro").textContent=id
+    ?"Pilih atau ketik bahan yang biasanya ada di rumah; tersimpan lama di perangkat ini. Pencarian, rekomendasi hari ini, dan menu sekali tekan mengutamakan hidangan yang memakainya. Daftar belanja menandainya \"sudah ada di rumah\" agar tidak beli dobel."
+    :"撳選或者打字加入屋企通常有嘅材料，會長期記喺呢部裝置。搜尋、今日推介同配餐會優先用得着嘅菜；買餸清單會標示「屋企已有」，唔使重複買。";
+  $("#stapleInput").placeholder=id?"Ketik bahan: telur, tahu, kentang…":"打材料名：雞蛋、豆腐、薯仔…";
+  $("#stapleInput").setAttribute("aria-label",id?"Masukkan bahan pokok rumah":"輸入屋企常備材料");
+  $("#stapleAddBtn").textContent=id?"Tambah Bahan Pokok":"加入常備";
+  $("#stapleSummary").innerHTML=homeState.staple.length
+    ?escHtml(id?("Bahan pokok ("+homeState.staple.length+"): "+labels(homeState.staple))
+               :("常備材料（"+homeState.staple.length+" 樣）："+labels(homeState.staple)))
+    :escHtml(id?"Belum ada bahan pokok dipilih.":"未揀常備材料。");
+  var extraGroup=[id?"Bahan makanan anak":"BB餐材料",
+    [["cauliflower"],["avocado"],["peas"],["edamame"],["lentil"],["millet"]]];
+  var groups=ING_GROUPS.concat([extraGroup]);
+  $("#stapleGroups").innerHTML=groups.map(function(g,gi){
+    var title=gi<ING_GROUPS.length?(id?ING_GROUPS_ID[gi]:g[0]):g[0];
+    return '<div class="ing-group"><h3>'+escHtml(title)+'</h3><div class="ing-chips">'
+      +g[1].map(function(it){
+        var on=homeState.staple.indexOf(it[0])>=0;
+        return '<button type="button" class="ing-chip" data-staple="'+it[0]+'" aria-pressed="'+on+'">'
+          +(on?"✓ ":"")+escHtml(ingLabel(it[0]))+"</button>";
+      }).join("")+"</div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-staple]"),function(b){
+    b.onclick=function(){toggleStaple(b.getAttribute("data-staple"))};
+  });
+  /* BB ingredient record */
+  $("#bbRecordTitle").textContent=id?"Catatan Bahan Anak":"BB食材紀錄";
+  $("#bbRecordIntro").textContent=id
+    ?"Pilih jenis tanda di bawah, lalu tekan bahannya. Bahan yang ditandai \"tidak suka / sementara tidak makan\" atau \"dugaan alergi\" akan dihindari menu anak sekali tekan, dan hidangan anak yang memakainya tampil belakangan dengan tanda alasan. Ini hanya catatan keluarga, bukan penilaian medis atau alergi."
+    :"先揀下面一種標記，再撳食材。標咗「唔鍾意／暫時唔食」或者「疑似過敏」嘅食材，BB配餐會避開，BB菜式會排後同標示原因。呢個只係屋企自己紀錄，唔係醫療或者過敏判斷。";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-bb-mode]"),function(b){
+    var m=b.getAttribute("data-bb-mode");
+    b.setAttribute("aria-pressed",String(m===bbRecordMode));
+    b.textContent=m==="tried"?(id?"Sudah dicoba":"已試")
+      :m==="avoid"?(id?"Tidak suka / sementara tidak makan":"唔鍾意／暫時唔食")
+      :(id?"Dugaan alergi":"疑似過敏");
+  });
+  var warn=$("#bbAllergyWarn");
+  if(homeState.bbAllergy.length){
+    warn.innerHTML='<div class="allergy-warn"><b>'+escHtml(id
+      ?"Dugaan alergi: jangan dicoba lagi dulu"
+      :"疑似過敏：唔好再試住")+"</b>"+escHtml(id
+      ?("Bahan: "+labels(homeState.bbAllergy)+". Jangan berikan lagi sebelum bertanya ke dokter. Catatan ini bukan diagnosis medis.")
+      :("食材："+labels(homeState.bbAllergy)+"。未問醫生之前唔好再畀小朋友食。呢個紀錄唔係醫療診斷。"))+"</div>";
+  }else warn.innerHTML="";
+  $("#bbRecordSummary").textContent=id
+    ?("Sudah dicoba "+homeState.bbTried.length+" bahan · tidak makan "+homeState.bbAvoid.length
+      +" bahan · dugaan alergi "+homeState.bbAllergy.length+" bahan.")
+    :("已試 "+homeState.bbTried.length+" 樣 · 唔食 "+homeState.bbAvoid.length
+      +" 樣 · 疑似過敏 "+homeState.bbAllergy.length+" 樣。");
+  $("#bbIngChips").innerHTML=bbIngredientKeys().map(function(k){
+    var tried=homeState.bbTried.indexOf(k)>=0,
+        avoid=homeState.bbAvoid.indexOf(k)>=0,
+        allergy=homeState.bbAllergy.indexOf(k)>=0;
+    var cls=allergy?" is-allergy":avoid?" is-avoid":tried?" is-tried":"";
+    var states=[];
+    if(tried)states.push(id?"✓ dicoba":"✓已試");
+    if(avoid)states.push(id?"✕ tidak makan":"✕唔食");
+    if(allergy)states.push(id?"⚠ dugaan alergi":"⚠疑似過敏");
+    return '<button type="button" class="bb-chip'+cls+'" data-bb-ing="'+k+'">'
+      +escHtml(ingShort(k))
+      +(states.length?'<span class="st">'+escHtml(states.join(" · "))+"</span>":"")
+      +"</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-bb-ing]"),function(b){
+    b.onclick=function(){
+      var k=b.getAttribute("data-bb-ing");
+      var listName=bbRecordMode==="tried"?"bbTried":bbRecordMode==="avoid"?"bbAvoid":"bbAllergy";
+      var on=toggleHomeList(listName,k);
+      if(on&&listName==="bbAllergy")
+        toast(id?"Ditandai dugaan alergi. Jangan dicoba lagi, tanyakan ke dokter."
+                :"已標記疑似過敏，唔好再試，請諮詢醫生");
+      else toast(id?(on?"Tanda ditambahkan: ":"Tanda dihapus: ")+ingShort(k)
+                   :(on?"已標記：":"已取消標記：")+ingShort(k));
+      renderAll();
+    };
+  });
+  /* drawer badges */
+  var hc=$("#homeCount");
+  if(hc){
+    var n=homeState.history.length+homeState.fav.length+homeState.good.length+homeState.staple.length;
+    hc.hidden=n===0; hc.textContent=n;
+  }
+}
+function toggleStaple(k){
+  var on=toggleHomeList("staple",k);
+  var i=have.indexOf(k);
+  if(on&&i<0)have.push(k);
+  if(!on&&i>=0)have.splice(i,1);
+  showAllMatches=false;
+  renderAll();
+  toast(isIdLang()
+    ?(on?("Bahan pokok ditambahkan: "+ingShort(k)):("Bahan pokok dihapus: "+ingShort(k)))
+    :(on?("已加入常備："+ingShort(k)):("已拎走常備："+ingShort(k))));
+}
+$("#stapleAddBtn").onclick=function(){
+  var v=$("#stapleInput").value.trim();
+  if(!v){toast(isIdLang()?"Ketik satu bahan dulu, misalnya: telur.":"打一樣材料先，例如：雞蛋");return}
+  var parsed=parseIngredientKeys(v), added=[];
+  parsed.keys.forEach(function(k){
+    if(homeState.staple.indexOf(k)<0){homeState.staple.push(k);added.push(ingShort(k))}
+    if(have.indexOf(k)<0)have.push(k);
+  });
+  saveHomeState();
+  $("#stapleInput").value="";
+  showAllMatches=false;
+  renderAll();
+  if(added.length)toast(isIdLang()?("Bahan pokok ditambahkan: "+added.join(", "))
+                                   :("已加入常備："+added.join("、")));
+  else if(parsed.unknown.length)toast(isIdLang()
+    ?("Belum dikenal: \""+parsed.unknown.join(", ")+"\". Coba tekan tombol bahan di bawah.")
+    :("未識「"+parsed.unknown.join("、")+"」，試下撳下面啲材料掣"));
+  else toast(isIdLang()?"Bahan ini sudah jadi bahan pokok.":"呢啲材料已經係常備啦");
+};
+$("#stapleInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("#stapleAddBtn").click();
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-bb-mode]"),function(b){
+  b.onclick=function(){bbRecordMode=b.getAttribute("data-bb-mode");renderHome()};
+});
+/* two-tap clear so records are not wiped by accident */
+function armClear(btn,action){
+  if(!btn)return;
+  btn.onclick=function(){
+    if(!btn.classList.contains("armed")){
+      btn.classList.add("armed");
+      btn.dataset.prevText=btn.textContent;
+      btn.textContent=isIdLang()?"Tekan lagi untuk menghapus":"再撳一次確認清除";
+      setTimeout(function(){
+        btn.classList.remove("armed");
+        if(btn.dataset.prevText)btn.textContent=btn.dataset.prevText;
+      },3500);
+      return;
+    }
+    btn.classList.remove("armed");
+    action();
+  };
+}
+armClear($("#clearHistory"),function(){
+  homeState.history=[];saveHomeState();renderAll();
+  toast(isIdLang()?"Riwayat makan sudah dihapus.":"已清除最近食過紀錄");
+});
+armClear($("#clearFav"),function(){
+  homeState.fav=[];saveHomeState();renderAll();
+  toast(isIdLang()?"Kesukaan sudah dihapus.":"已清除鍾意");
+});
+armClear($("#clearGood"),function(){
+  homeState.good=[];saveHomeState();renderAll();
+  toast(isIdLang()?"Tanda masakan pembantu enak sudah dihapus.":"已清除姐姐煮得好");
+});
+armClear($("#clearStaple"),function(){
+  have=have.filter(function(k){return homeState.staple.indexOf(k)<0});
+  homeState.staple=[];saveHomeState();showAllMatches=false;renderAll();
+  toast(isIdLang()?"Bahan pokok sudah dihapus.":"已清除常備材料");
+});
+armClear($("#clearBbRecord"),function(){
+  homeState.bbTried=[];homeState.bbAvoid=[];homeState.bbAllergy=[];
+  saveHomeState();renderAll();
+  toast(isIdLang()?"Catatan bahan anak sudah dihapus.":"已清除BB食材紀錄");
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-home-target]"),function(b){
+  b.addEventListener("click",function(){
+    var target=b.getAttribute("data-home-target");
+    setTimeout(function(){
+      var el=document.getElementById(target);
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    },80);
+  });
+});
+
+
+/* ---------- shopping list: categorised, merged, tick-off ---------- */
+var shopBuyOverride={};
+var SHOP_CATS=[
+  ["veg",  "蔬菜生果","Sayur & Buah"],
+  ["meat", "肉類","Daging"],
+  ["seafood","海鮮","Makanan Laut"],
+  ["dairy","豆腐蛋奶","Tahu, Telur & Susu"],
+  ["dry",  "主食乾貨","Makanan Pokok & Bahan Kering"],
+  ["season","調味料","Bumbu"],
+  ["other","其他","Lainnya"]
+];
+var SHOP_CAT_KEYS={
+  meat:["chicken","wings","pork","porkmince","beef","beefmince","porkbone"],
+  seafood:["fish","shrimp","salmon","squid","fishcake","driedshrimp","oyster"],
+  dairy:["egg","saltedegg","tofu","milk","cheese","butter"],
+  dry:["rice","pasta","noodles","ricenoodles","koreannoodles","tteok","flour","bread",
+       "vermicelli","seaweed","seaweedsoup","peanut","cashew","sesame","goji","dates",
+       "driedcabbage","woodear","lentil","millet"],
+  season:["fishsauce","coconutmilk","currypaste","tomyumpaste","tamarind","limeleaf",
+          "kimchi","gochujang","doenjang","sesameoil","honey"]
+};
+function shopCategory(key){
+  if(!key)return "other";
+  for(var cat in SHOP_CAT_KEYS)if(SHOP_CAT_KEYS[cat].indexOf(key)>=0)return cat;
+  return "veg";
+}
+function buildShopModel(){
+  var merged={}, order=[], basics={};
+  selected.forEach(function(did){
+    var d=dish(did); if(!d)return;
+    d.ing.forEach(function(g){
+      if(g[0]==="水"||g[0]==="暖水")return;
+      if(g[5]){basics[g[0]]={zh:g[0],idn:g[1]};return}
+      var key=ingredientKey(g[0]);
+      var spoon=g[3]==="茶匙"||g[3]==="湯匙";
+      var unitKey=spoon?"spoon":g[3];
+      var mergeKey=(key||g[0])+"|"+unitKey;
+      if(!merged[mergeKey]){
+        merged[mergeKey]={mergeKey:mergeKey,key:key,zh:g[0],idn:g[1],qty:0,
+          unit:spoon?"茶匙":g[3],unitId:spoon?"sdt":g[4],spoon:spoon,uses:[],names:[]};
+        order.push(mergeKey);
+      }
+      var m=merged[mergeKey];
+      var qty=parseFloat(fmtDishQty(d,g[2],g[3]))*(g[3]==="湯匙"?3:1);
+      m.qty+=qty;
+      if(m.names.indexOf(g[0])<0)m.names.push(g[0]);
+      var useName=(isBabyDish(d)?babyMealLabel(d)+" · ":"")+d.zh;
+      var useNameId=(isBabyDish(d)?babyMealLabel(d,"id")+" · ":"")+d.idn;
+      var existing=m.uses.filter(function(u){return u.id===d.id})[0];
+      if(existing)existing.qty+=qty;
+      else m.uses.push({id:d.id,zh:useName,idn:useNameId,qty:qty});
+    });
+  });
+  var items=order.map(function(k){
+    var m=merged[k];
+    m.cat=shopCategory(m.key);
+    m.haveAtHome=!!(m.key&&(have.indexOf(m.key)>=0||homeState.staple.indexOf(m.key)>=0)
+      &&!shopBuyOverride[m.mergeKey]);
+    m.done=!!homeState.shopDone[m.mergeKey];
+    return m;
+  });
+  return {items:items,basics:basics};
+}
+function shopItemName(m){
+  if(m.key&&ING_SHORT[m.key])return ingShort(m.key);
+  return isIdLang()?m.idn:m.zh;
+}
+function shopQtyText(m){
+  var id=isIdLang();
+  if(m.spoon){
+    if(m.qty<3)return fmtMergedQty(m.qty)+" "+(id?"sdt":"茶匙");
+    var big=m.qty/3;
+    if(Math.round(big*2)===big*2)return fmtMergedQty(big)+" "+(id?"sdm":"湯匙");
+    var whole=Math.floor(big), rem=m.qty-whole*3;
+    return whole+" "+(id?"sdm":"湯匙")+" + "+fmtMergedQty(rem)+" "+(id?"sdt":"茶匙");
+  }
+  return fmtMergedQty(m.qty)+" "+(id?m.unitId:m.unit);
+}
+function shopUsesText(m){
+  var id=isIdLang();
+  return m.uses.map(function(u){
+    return (id?u.idn:u.zh);
+  }).join(id?", ":"、");
+}
+function renderShopList(){
+  var model=buildShopModel(), id=isIdLang();
+  var buy=model.items.filter(function(m){return !m.haveAtHome});
+  var haveItems=model.items.filter(function(m){return m.haveAtHome});
+  var html="";
+  if(!selected.length){
+    html='<li class="shop-item"><span style="color:var(--muted)">'
+      +escHtml(id?"Setelah hidangan dipilih, daftar belanja akan muncul otomatis di sini."
+                 :"揀咗餸之後，呢度會自動出清單。")+"</span></li>";
+  }else if(!buy.length){
+    html='<li class="shop-item"><span style="color:var(--muted)">'
+      +escHtml(id?"Semua bahan sudah ada di rumah, tidak perlu belanja."
+                 :"材料屋企全部都有，唔使買餸。")+"</span></li>";
+  }else{
+    SHOP_CATS.forEach(function(cat){
+      var inCat=buy.filter(function(m){return m.cat===cat[0]})
+        .sort(function(a,b){return (a.done?1:0)-(b.done?1:0)});
+      if(!inCat.length)return;
+      html+='<li class="shop-cat"><h4>'+escHtml(id?cat[2]:cat[1])+'</h4><ul class="shop-items">'
+        +inCat.map(function(m){
+          return '<li class="shop-item'+(m.done?" done":"")+'">'
+            +'<label><input type="checkbox" data-shop-done="'+escHtml(m.mergeKey)+'"'
+            +(m.done?" checked":"")+' aria-label="'
+            +escHtml((id?"Sudah dibeli: ":"已買：")+shopItemName(m))+'">'
+            +'<span><span class="shop-name">'+escHtml(shopItemName(m))+'</span> '
+            +'<span class="qty">'+escHtml(shopQtyText(m))+"</span>"
+            +'<span class="uses">'+escHtml((id?"Untuk: ":"用喺：")+shopUsesText(m))+"</span>"
+            +"</span></label>"
+            +(m.key?'<button type="button" class="shop-have-btn" data-shop-have="'+m.key+'">'
+              +escHtml(id?"Sudah ada di rumah":"屋企已有")+"</button>":"")
+            +"</li>";
+        }).join("")+"</ul></li>";
+    });
+  }
+  $("#shopList").innerHTML=html;
+  var haveEl=$("#haveList");
+  if(haveItems.length){
+    haveEl.innerHTML="<b>"+escHtml(id?"Sudah ada di rumah (tidak perlu beli):":"屋企已有（唔使買）：")+"</b>"
+      +'<ul class="shop-have-list">'
+      +haveItems.map(function(m){
+        var staple=m.key&&homeState.staple.indexOf(m.key)>=0;
+        return "<li><span>"+escHtml(shopItemName(m)+" — "+shopQtyText(m)
+          +(staple?(id?" · bahan pokok rumah":" · 常備材料"):"")
+          +"（"+shopUsesText(m)+"）")+"</span>"
+          +'<button type="button" class="shop-have-btn" data-shop-buy="'+escHtml(m.mergeKey)+'">'
+          +escHtml(id?"Beli kali ini":"今次要買")+"</button></li>";
+      }).join("")+"</ul>";
+  }else haveEl.innerHTML="";
+  var clearBtn=$("#clearShopDone");
+  if(clearBtn){
+    var doneCount=buy.filter(function(m){return m.done}).length;
+    clearBtn.hidden=doneCount===0;
+    if(!clearBtn.classList.contains("armed"))
+      clearBtn.textContent=id?("Hapus yang sudah dibeli ("+doneCount+")")
+                             :("清除已買（"+doneCount+"）");
+  }
+  var basicNames=Object.keys(model.basics).map(function(k){
+    return id?model.basics[k].idn:model.basics[k].zh;
+  });
+  $("#basicNote").textContent=id
+    ?(babyOnly()
+      ?"Makanan anak tanpa bumbu sama sekali. Daftar belanja tidak menambahkan bumbu apa pun."
+      :(basicNames.length
+        ?("Bumbu dasar di rumah (tidak perlu beli, periksa apakah cukup): "+basicNames.join(", ")+"."
+          +(selectedBaby().length?" Bagian makanan anak tanpa bumbu sama sekali.":""))
+        :(selectedBaby().length?"Makanan anak tanpa bumbu sama sekali.":"")))
+    :(babyOnly()
+      ?"BB餐完全唔落調味料，買餸清單唔會自動加任何調味料。"
+      :(basicNames.length
+        ?("屋企基本調味（唔使買，check 下夠唔夠）："+basicNames.join("、")+"。"
+          +(selectedBaby().length?" BB餐嗰份完全唔落調味料。":""))
+        :(selectedBaby().length?"BB餐完全唔落調味料。":"")));
+  var recBtn=$("#recordTonightBtn");
+  if(recBtn){
+    recBtn.hidden=!selected.length;
+    var recordedToday=homeState.history.some(function(e){
+      return e.date===dateKeyOf(Date.now())
+        &&e.ids.slice().sort().join(",")===selected.slice().sort().join(",");
+    });
+    recBtn.textContent=recordedToday
+      ?(id?"✓ Menu ini sudah dicatat":"✓ 已記低呢餐")
+      :(id?"Catat menu malam ini":"記低今晚食咗");
+  }
+}
+document.addEventListener("change",function(e){
+  var cb=e.target.closest?e.target.closest("[data-shop-done]"):null;
+  if(cb){
+    var key=cb.getAttribute("data-shop-done");
+    if(cb.checked)homeState.shopDone[key]=1; else delete homeState.shopDone[key];
+    saveHomeState();
+    renderMenu();
+    return;
+  }
+  var tl=e.target.closest?e.target.closest("[data-tl-done]"):null;
+  if(tl){
+    var tk=tl.getAttribute("data-tl-done");
+    if(tl.checked)timelineDone[tk]=1; else delete timelineDone[tk];
+    var item=tl.closest(".tl-item");
+    if(item)item.classList.toggle("done",tl.checked);
+  }
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  var haveBtn=e.target.closest("[data-shop-have]");
+  if(haveBtn){
+    var k=haveBtn.getAttribute("data-shop-have");
+    if(homeState.staple.indexOf(k)<0)homeState.staple.push(k);
+    if(have.indexOf(k)<0)have.push(k);
+    saveHomeState(); showAllMatches=false; renderAll();
+    toast(isIdLang()?("Ditandai sudah ada di rumah: "+ingShort(k))
+                    :("已標示屋企已有："+ingShort(k)));
+    return;
+  }
+  var buyBtn=e.target.closest("[data-shop-buy]");
+  if(buyBtn){
+    shopBuyOverride[buyBtn.getAttribute("data-shop-buy")]=1;
+    renderMenu();
+    return;
+  }
+  var timerBtn=e.target.closest("[data-timer-start]");
+  if(timerBtn){toggleTimer(timerBtn.getAttribute("data-timer-start"));return}
+  var resetBtn=e.target.closest("[data-timer-reset]");
+  if(resetBtn){resetTimer(resetBtn.getAttribute("data-timer-reset"));return}
+});
+armClear($("#clearShopDone"),function(){
+  var model=buildShopModel();
+  model.items.forEach(function(m){
+    if(m.done)delete homeState.shopDone[m.mergeKey];
+  });
+  saveHomeState(); renderMenu();
+  toast(isIdLang()?"Tanda sudah dibeli dihapus.":"已清除已買標記");
+});
+$("#recordTonightBtn").onclick=function(){
+  if(!selected.length){
+    toast(isIdLang()?"Belum ada hidangan dipilih.":"未揀餸呀，先揀幾道先");
+    return;
+  }
+  recordHistory();
+  renderAll();
+  toast(isIdLang()
+    ?"Menu malam ini sudah dicatat. Rekomendasi akan menghindari hidangan ini selama 7 hari."
+    :"已記低今晚食咗，推介會避開呢幾道菜 7 日");
+};
+
+/* ---------- helper cooking timeline + timers ---------- */
+var timelineDone={}, timers={};
+function stepMinutes(text){
+  var max=0, m;
+  var re=/(\d+)\s*(?:分鐘|menit)/g;
+  while((m=re.exec(text)))max=Math.max(max,+m[1]);
+  var reH=/(\d+(?:\.\d+)?)\s*(?:小時|jam)/g;
+  while((m=reH.exec(text)))max=Math.max(max,Math.round(+m[1]*60));
+  return max;
+}
+function dishStepText(d,zh,keywords){
+  var steps=zh?d.stepsZh:d.stepsId;
+  var best="", bestMin=-1;
+  steps.forEach(function(step){
+    var hit=keywords.some(function(k){return step.indexOf(k)>=0});
+    if(!hit)return;
+    var mins=stepMinutes(step);
+    if(mins>bestMin){bestMin=mins;best=step}
+  });
+  return best||steps[0]||"";
+}
+function timelineItems(ordered,zh){
+  var items=[];
+  var adults=ordered.filter(function(d){return !isBabyDish(d)});
+  var babies=ordered.filter(isBabyDish);
+  function name(d){return zh?d.zh:d.idn}
+  function names(list){return list.map(name).join(zh?"、":", ")}
+  items.push({key:"prep",phase:zh?"準備":"Persiapan",baby:false,
+    title:zh?"洗手，洗切全部材料":"Cuci tangan, cuci dan potong semua bahan",
+    detail:zh?("先睇一次全部材料，洗淨切好："+names(ordered)+"。生肉同蔬菜分開砧板同刀，唔好撈亂。")
+             :("Lihat semua bahan dulu, cuci dan potong: "+names(ordered)+". Pisahkan talenan dan pisau daging mentah dari sayur."),
+    minutes:0});
+  /* marinating / soaking first so the wait overlaps other work */
+  ordered.forEach(function(d){
+    var steps=zh?d.stepsZh:d.stepsId;
+    var hit=steps.filter(function(s){
+      return zh?/醃|浸軟|浸/.test(s):/diamkan|rendam/i.test(s);
+    })[0];
+    if(hit)items.push({key:"marinate-"+d.id,phase:zh?"醃／浸":"Marinasi / rendam",
+      baby:isBabyDish(d),title:name(d),detail:hit,minutes:stepMinutes(hit)});
+  });
+  /* long soup / steam-oven first */
+  adults.forEach(function(d){
+    var has=function(c){return d.cats.indexOf(c)>=0};
+    var longSoup=has("soup")&&d.time>=40, oven=has("steamoven");
+    if(!longSoup&&!oven)return;
+    var ovenText=oven?((zh?d.ovenZh:d.ovenId)||""):"";
+    var detail=oven
+      ?(ovenText+(zh?"。跟返菜式寫明嘅模式、溫度同時間，唔使估型號程式。":" Ikuti mode, suhu, dan waktu pada resep."))
+      :dishStepText(d,zh,["煲","煮","燉","rebus","masak"]);
+    items.push({key:"long-"+d.id,phase:oven?(zh?"蒸焗爐":"Oven kukus"):(zh?"先煲湯":"Sup dulu"),
+      baby:false,title:name(d),detail:detail,
+      minutes:Math.max(stepMinutes(ovenText),stepMinutes(detail),oven?0:d.time)});
+  });
+  /* BB dishes: separate, no seasoning */
+  babies.forEach(function(d){
+    items.push({key:"baby-"+d.id,phase:zh?babyMealLabel(d):babyMealLabel(d,"id"),baby:true,
+      title:name(d),
+      detail:(zh?"BB餐分開煮，完全唔落調味料，只用天然新鮮食材同水。":"Masak makanan anak terpisah, TANPA bumbu sama sekali, hanya bahan segar alami dan air.")
+        +" "+dishStepText(d,zh,["蒸","煮","kukus","masak","rebus"]),
+      minutes:Math.max(stepMinutes((zh?d.stepsZh:d.stepsId).join(" ")),0)});
+  });
+  /* mains, longer first */
+  adults.filter(function(d){
+    var has=function(c){return d.cats.indexOf(c)>=0};
+    return !(has("soup")&&d.time>=40)&&!has("steamoven")
+      &&!(has("veg")&&!has("meat")&&!has("seafood")&&!has("main"))&&d.time>12;
+  }).sort(function(a,b){return b.time-a.time}).forEach(function(d){
+    var detail=dishStepText(d,zh,["炒","煎","炆","蒸","煮","tumis","goreng","kukus","masak"]);
+    items.push({key:"main-"+d.id,phase:zh?"主菜":"Hidangan utama",baby:false,
+      title:name(d),detail:detail,
+      minutes:stepMinutes(detail)>=5?stepMinutes(detail):0});
+  });
+  /* quick veg / easily overcooked last */
+  adults.filter(function(d){
+    var has=function(c){return d.cats.indexOf(c)>=0};
+    if(has("soup")&&d.time>=40)return false;
+    if(has("steamoven"))return false;
+    return (has("veg")&&!has("meat")&&!has("seafood")&&!has("main"))||d.time<=12;
+  }).forEach(function(d){
+    items.push({key:"quick-"+d.id,phase:zh?"最後快炒":"Tumis cepat terakhir",baby:false,
+      title:name(d),
+      detail:(zh?"最後先煮，唔好煮太耐，保持翠綠爽脆。":"Masak paling akhir, jangan terlalu lama agar tetap segar.")
+        +" "+dishStepText(d,zh,["炒","灼","蒸","tumis","rebus","kukus"]),
+      minutes:0});
+  });
+  items.push({key:"finish",phase:zh?"完成":"Selesai",baby:babies.length>0,
+    title:zh?"試味、上碟":"Cicipi dan sajikan",
+    detail:babies.length
+      ?(zh?"成人餸先試味，唔夠先加少少調味。BB餐放暖、切細，檢查冇骨冇刺，大人陪住食。肉同蛋要全熟、冇粉紅色。"
+          :"Cicipi hidangan dewasa dulu, tambah bumbu sedikit saja bila perlu. Makanan anak dinginkan sampai hangat, potong kecil, periksa tidak ada tulang, anak makan ditemani orang dewasa. Daging dan telur harus matang.")
+      :(zh?"先試味，唔夠先加少少鹽或豉油。雞肉同豬肉要全熟、冇粉紅色先上碟。"
+          :"Cicipi dulu, tambah sedikit garam atau kecap asin bila perlu. Ayam dan babi harus matang sepenuhnya, tidak ada warna pink."),
+    minutes:0});
+  return items;
+}
+function fmtClock(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  var m=Math.floor(sec/60), s=sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function timelineHTML(ordered,zh){
+  var sig=selected.slice().sort().join(",");
+  var items=timelineItems(ordered,zh);
+  return '<section class="timeline" aria-label="'+escHtml(zh?"煮食次序":"Urutan memasak")+'">'
+    +"<h3>"+escHtml(zh?"煮食次序":"Urutan memasak")+"</h3>"
+    +'<p class="tl-sub">'+escHtml(zh
+      ?"跟住由上至下做：先準備同醃，耐煮嘅先開始，BB餐分開煮，快炒蔬菜最後。每步做完打剔；要等嘅步驟可以開計時器。"
+      :"Ikuti dari atas ke bawah: persiapan dan marinasi dulu, yang lama dimasak dulu, makanan anak dimasak terpisah, sayur tumis cepat terakhir. Centang tiap langkah selesai; langkah menunggu bisa memakai pengatur waktu.")
+    +"</p>"
+    +items.map(function(it){
+      var doneKey=sig+"|"+it.key;
+      var done=!!timelineDone[doneKey];
+      var timerId=doneKey.replace(/[^a-zA-Z0-9_-]/g,"_");
+      var timer=timers[timerId];
+      var display=timer?fmtClock(timer.remaining):fmtClock(it.minutes*60);
+      var timerHtml=it.minutes>=3
+        ?'<div class="timer-row"><span class="timer-display'+(timer&&timer.finished?" finished":"")
+          +'" data-timer-display="'+timerId+'">'+display+"</span>"
+          +'<button type="button" class="timer-start" data-timer-start="'+timerId+'" data-timer-minutes="'+it.minutes+'">'
+          +escHtml(timer&&timer.running?(zh?"暫停":"Jeda"):timer&&timer.remaining<it.minutes*60&&!timer.finished?(zh?"繼續":"Lanjut"):(zh?"開始計時":"Mulai timer"))
+          +"</button>"
+          +'<button type="button" class="timer-reset" data-timer-reset="'+timerId+'" data-timer-minutes="'+it.minutes+'">'
+          +escHtml(zh?"重設":"Atur ulang")+"</button></div>"
+        :"";
+      return '<div class="tl-item'+(done?" done":"")+'">'
+        +'<input type="checkbox" data-tl-done="'+escHtml(doneKey)+'"'+(done?" checked":"")
+        +' aria-label="'+escHtml((zh?"完成：":"Selesai: ")+it.title)+'">'
+        +'<div class="grow"><span class="tl-phase'+(it.baby?" baby":"")+'">'+escHtml(it.phase)+"</span>"
+        +"<b>"+escHtml(it.title)+"</b><p>"+escHtml(it.detail)+"</p>"+timerHtml+"</div></div>";
+    }).join("")
+    +"</section>";
+}
+function timerButton(id){return document.querySelector('[data-timer-start="'+id+'"]')}
+function updateTimerDom(id){
+  var t=timers[id]; if(!t)return;
+  var zh=helperLang==="zh";
+  var disp=document.querySelector('[data-timer-display="'+id+'"]');
+  if(disp){
+    disp.textContent=t.finished?(zh?"時間到！":"Waktu habis!"):fmtClock(t.remaining);
+    disp.classList.toggle("finished",!!t.finished);
+  }
+  var btn=timerButton(id);
+  if(btn)btn.textContent=t.running?(zh?"暫停":"Jeda")
+    :t.finished?(zh?"再計一次":"Timer lagi")
+    :t.remaining<t.total?(zh?"繼續":"Lanjut"):(zh?"開始計時":"Mulai timer");
+}
+function beepTimer(){
+  try{
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    var ctx=beepTimer._ctx||(beepTimer._ctx=new Ctx());
+    if(ctx.resume)ctx.resume();
+    [0,0.35,0.7].forEach(function(delay){
+      var osc=ctx.createOscillator(), gain=ctx.createGain();
+      osc.frequency.value=880; gain.gain.value=0.12;
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime+delay); osc.stop(ctx.currentTime+delay+0.25);
+    });
+  }catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+}
+function toggleTimer(id){
+  var btn=timerButton(id);
+  var minutes=btn?+btn.getAttribute("data-timer-minutes"):0;
+  if(!timers[id]||timers[id].finished)
+    timers[id]={total:minutes*60,remaining:minutes*60,running:false,finished:false,interval:null};
+  var t=timers[id];
+  if(t.running){
+    t.running=false; clearInterval(t.interval); t.interval=null;
+    updateTimerDom(id); return;
+  }
+  t.running=true; t.finished=false;
+  var endAt=Date.now()+t.remaining*1000;
+  clearInterval(t.interval);
+  t.interval=setInterval(function(){
+    t.remaining=Math.max(0,(endAt-Date.now())/1000);
+    if(t.remaining<=0){
+      t.running=false; t.finished=true; clearInterval(t.interval); t.interval=null;
+      updateTimerDom(id); beepTimer();
+      toast(helperLang==="zh"?"計時完成，睇下嗰道餸！":"Timer selesai, periksa hidangannya!");
+      return;
+    }
+    updateTimerDom(id);
+  },250);
+  updateTimerDom(id);
+}
+function resetTimer(id){
+  var btn=document.querySelector('[data-timer-reset="'+id+'"]');
+  var minutes=btn?+btn.getAttribute("data-timer-minutes"):0;
+  if(timers[id]&&timers[id].interval)clearInterval(timers[id].interval);
+  timers[id]={total:minutes*60,remaining:minutes*60,running:false,finished:false,interval:null};
+  updateTimerDom(id);
+}
+
 /* ---------- left drawer menu / bottom bar ---------- */
 var currentView="pick";
 function openDrawer(){
@@ -5037,7 +6273,7 @@ function closeDrawer(){
 function switchView(name,instant){
   currentView=name;
   document.documentElement.lang=siteLang==="id"?"id":"zh-Hant";
-  ["pantry","pick","menu","helper"].forEach(function(v){
+  ["pantry","pick","menu","helper","pair","home"].forEach(function(v){
     $("#view-"+v).hidden=v!==name;
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-drawer-nav]"),function(t){
@@ -5084,7 +6320,7 @@ function renderBar(){
   $("#floatTitle").textContent=isIdLang()?(n+" terpilih · WhatsApp"):("已揀 "+n+" 道 · WhatsApp");
   renderWhatsApp();
 }
-function renderAll(){renderChrome();renderFilters();renderNotes();renderGrid();renderMenu();renderHelper();renderBar();renderPantry()}
+function renderAll(){renderChrome();renderFilters();renderNotes();renderGrid();renderMenu();renderHelper();renderBar();renderPantry();renderPair();renderHome()}
 
 $("#ingAddBtn").onclick=function(){
   var v=$("#ingInput").value.trim();
