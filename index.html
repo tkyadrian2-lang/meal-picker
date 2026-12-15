@@ -450,6 +450,30 @@ body.density-3 .thumb-name{padding:6px 8px 8px;min-height:calc(2.6em + 14px)}
   background:color-mix(in srgb,var(--bg) 94%,transparent);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .filterbar .chip{min-height:36px;padding:6px 14px}
+/* ---------- main ingredient search ---------- */
+.main-search-wrap{margin:8px 0 2px}
+.main-search{display:flex;gap:8px;align-items:stretch}
+.main-search-box{position:relative;flex:1 1 0;min-width:0}
+.main-search-box input{width:100%;min-height:52px;border:2px solid var(--green);
+  border-radius:999px;background:var(--surface);padding:12px 46px 12px 18px;
+  font-size:1rem;box-shadow:var(--shadow)}
+.main-search-box input::placeholder{color:var(--muted)}
+.main-search-box input::-webkit-search-cancel-button,
+.drawer-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#mainSearchClear{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;min-height:40px;border:0;border-radius:50%;
+  background:var(--chip);color:var(--green);font-weight:700;padding:0;line-height:1}
+#mainSearchBtn{flex:0 0 auto;border:0;border-radius:999px;background:var(--green);
+  color:var(--green-ink);font-weight:700;padding:10px 22px;min-height:52px;
+  box-shadow:var(--shadow)}
+.main-search-hint{color:var(--muted);font-size:.88rem;line-height:1.5;margin:7px 6px 0}
+.match-badge .search-missing{display:block;font-weight:500;opacity:.85;margin-top:2px}
+@media(max-width:640px){
+  .main-search{gap:7px}
+  .main-search-box input{min-height:50px;padding:11px 44px 11px 16px}
+  #mainSearchBtn{min-height:50px;padding:10px 18px}
+  .main-search-hint{font-size:.85rem}
+}
 .today-head,.all-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin:4px 2px 10px}
 .today-head h2,.all-head h2{font-size:1.18rem;margin:0;line-height:1.3}
@@ -686,7 +710,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
       <h3 id="drawerFeaturesTitle">功能</h3>
       <div class="drawer-nav">
         <button data-drawer-nav="pick"><span id="drawerPickLabel">揀餸</span><span class="n" id="pickCount">126 道</span></button>
-        <button class="baby-entry" id="drawerBaby"><span id="drawerBabyLabel">BB餐單（3.5歲）</span><span class="n" id="babyCount">24 道</span></button>
+        <button class="baby-entry" id="drawerBaby"><span id="drawerBabyLabel">BB餐單（3.5歲）</span><span class="n" id="babyCount">48 道</span></button>
         <button data-drawer-nav="menu"><span id="drawerMenuLabel">今晚餐單</span><span class="drawer-badge" id="navCount" hidden>0</span></button>
         <button data-drawer-nav="pantry"><span id="drawerPantryLabel">我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
         <button id="drawerRandom"><span id="drawerRandomLabel">幫我配一餐</span><span class="n" id="drawerRandomMeta">肉＋菜＋湯</span></button>
@@ -723,10 +747,10 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
     <div class="drawer-group">
       <h3 id="searchTitle">搜尋餸菜</h3>
       <div class="drawer-search">
-        <input id="search" type="search" placeholder="搵餸：BB午餐、BB晚餐、泰式、雞、豆腐…" aria-label="搜尋菜式">
+        <input id="search" type="search" placeholder="搜尋材料：雞肉 蕃茄 雞蛋" aria-label="搜尋材料或菜式">
         <button id="searchBtn">搜尋</button>
       </div>
-      <p class="drawer-hint" id="searchHint">打完撳「搜尋」，就會返去縮圖顯示結果。</p>
+      <p class="drawer-hint" id="searchHint">可以用空格、逗號或者頓號分隔多樣材料，例如：雞肉，蕃茄、雞蛋。</p>
     </div>
 
     <div class="drawer-group">
@@ -742,7 +766,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
       </div>
     </div>
 
-    <p class="drawer-note" id="drawerNote"><b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 12 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。</p>
+    <p class="drawer-note" id="drawerNote"><b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。</p>
   </aside>
 
   <main>
@@ -782,13 +806,24 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
 
   <!-- PICK: thumbnail + name, straight away -->
   <section id="view-pick">
+    <form class="main-search-wrap" id="mainSearchForm" role="search">
+      <div class="main-search">
+        <div class="main-search-box">
+          <input id="mainSearch" type="search" enterkeyhint="search" autocomplete="off"
+            placeholder="搜尋材料：雞肉 蕃茄 雞蛋" aria-label="搜尋材料或菜式">
+          <button type="button" id="mainSearchClear" aria-label="清除輸入" hidden>✕</button>
+        </div>
+        <button type="submit" id="mainSearchBtn">搜尋</button>
+      </div>
+      <p class="main-search-hint" id="mainSearchHint">打屋企有嘅材料，用空格或者逗號分隔；用到最多材料嘅餸排最前。亦可以打菜名。</p>
+    </form>
     <nav class="filters filterbar" id="topFilters" aria-label="菜式分類"></nav>
     <div class="baby-head" id="babyHead" hidden>
       <h2 id="babyTitle">BB餐單 · 3.5歲小朋友</h2>
       <p id="babyIntro">每道係<strong>完整一餐、1 名小朋友份量</strong>：主食＋蛋白質＋蔬菜／生果。<strong>完全唔落調味料</strong>，只用天然新鮮食材。揀好照樣可以 WhatsApp 傳連結畀姐姐。</p>
       <div class="baby-seg" role="group" aria-label="BB午餐定晚餐">
-        <button data-baby-meal="lunch" aria-pressed="true">BB午餐<small>12 道</small></button>
-        <button data-baby-meal="dinner" aria-pressed="false">BB晚餐<small>12 道</small></button>
+        <button data-baby-meal="lunch" aria-pressed="true">BB午餐<small>24 道</small></button>
+        <button data-baby-meal="dinner" aria-pressed="false">BB晚餐<small>24 道</small></button>
       </div>
     </div>
     <div class="active-bar" id="activeBar" hidden>
@@ -917,6 +952,8 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
 <script src="images-10.js"></script>
 <script src="images-11.js"></script>
 <script src="images-12.js"></script>
+<script src="images-13.js"></script>
+<script src="images-14.js"></script>
 <script>
 /* 材料格式: [中文, Bahasa, 份量(3人), 中文單位, Bahasa單位, 是否基本調味]
    基本調味 = 鹽/豉油/糖/油/黑椒，唔入買餸清單 */
@@ -1582,7 +1619,7 @@ var DISHES=[
    牛奶只用無糖新鮮牛奶。食材切細、煮腍，肉同蛋全熟，
    魚去骨去刺並再檢查，唔用哽喉風險食物。 */
 var BABY_DISHES=[
-/* ===== BB午餐 12道 ===== */
+/* ===== BB午餐 24道 ===== */
 {id:"bb-lunch-pumpkin-chicken-rice",zh:"南瓜雞肉飯配西蘭花",idn:"Nasi Ayam Labu Brokoli",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:30,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質雞胸肉、蔬菜南瓜同西蘭花。南瓜蒸腍壓蓉拌飯，天然甜味已經夠。",
  ing:[["白米","Beras putih",40,"克","gram"],["雞胸肉","Dada ayam",50,"克","gram"],["南瓜","Labu kuning",70,"克","gram"],["西蘭花","Brokoli",40,"克","gram"]],
  stepsZh:["白米洗淨煮成軟飯。雞胸肉切約1厘米小粒，南瓜去皮去籽切小塊，西蘭花切細朵。","南瓜同雞肉粒隔水蒸15分鐘，雞肉要全熟、冇粉紅色；西蘭花最後5分鐘先放入蒸到腍。","南瓜壓成蓉拌入白飯，雞肉同西蘭花放面，全部切細。","完全唔落調味料。放暖少少先畀小朋友食。"],
@@ -1643,7 +1680,68 @@ var BABY_DISHES=[
  stepsZh:["薯仔去皮切小塊，蒸20分鐘到腍，加熱牛奶壓成薯蓉。","豬肉碎、粟米粒、青豆加水煮12分鐘，豬肉要全熟、冇粉紅色，青豆煮腍後輕輕壓扁。","豬肉粟米青豆放上薯蓉，全部切細拌勻。","完全唔落調味料。放暖少少先畀小朋友食。"],
  stepsId:["Kupas kentang, potong kecil, kukus 20 menit sampai lunak. Hancurkan dengan susu hangat.","Masak daging babi cincang, jagung, dan kacang polong dengan air 12 menit. Babi harus matang, tidak ada warna pink. Pipihkan kacang polong pelan-pelan.","Letakkan babi, jagung, dan kacang polong di atas kentang tumbuk. Potong kecil-kecil, aduk rata.","Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
 
-/* ===== BB晚餐 12道 ===== */
+/* ===== BB午餐新增 12道（合共24道） ===== */
+{id:"bb-lunch-chicken-mushroom-spinach-rice",zh:"雞肉蘑菇飯配菠菜",idn:"Nasi Ayam Jamur Bayam",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:30,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質雞胸肉、蔬菜蘑菇同菠菜。蘑菇煮腍切細，菠菜天然清甜。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["雞胸肉", "Dada ayam", 50, "克", "gram"],["蘑菇", "Jamur kancing", 50, "克", "gram"],["菠菜", "Bayam", 40, "克", "gram"]],
+ stepsZh:["白米洗淨煮成軟飯。雞胸肉切約1厘米小粒，蘑菇切薄片，菠菜切細段。", "雞肉同蘑菇隔水蒸12分鐘，雞肉要全熟、冇粉紅色；菠菜最後3分鐘放入蒸到腍，再切細。全部放上白飯拌勻。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Potong dada ayam sekitar 1 cm, iris jamur tipis, potong bayam kecil-kecil.", "Kukus ayam dan jamur 12 menit. Ayam harus matang, tidak ada warna pink. Masukkan bayam pada 3 menit terakhir, kukus sampai lunak, potong lebih kecil. Letakkan di atas nasi, aduk rata.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-pork-pumpkin-pasta-peas",zh:"豬肉南瓜意粉配青豆",idn:"Pasta Babi Labu Kacang Polong",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:30,level:"好易",season:"完全唔落調味料",desc:"主食意粉、蛋白質豬肉、蔬菜南瓜同青豆。南瓜壓蓉做汁，唔用現成醬料。",
+ ing:[["意粉", "Pasta kering", 40, "克", "gram"],["豬肉碎", "Daging babi cincang", 50, "克", "gram"],["南瓜", "Labu kuning", 70, "克", "gram"],["青豆", "Kacang polong", 40, "克", "gram"],["水", "Air", 80, "毫升", "ml"]],
+ stepsZh:["意粉用清水煮到腍，撈起剪短。南瓜去皮去籽切小塊，蒸15分鐘到腍，壓成蓉。", "豬肉碎同青豆加水煮10分鐘，豬肉要全熟、冇粉紅色，青豆煮腍後輕輕壓扁。拌入南瓜蓉同意粉，全部切細。", "完全唔落調味料。意粉剪到小朋友易入口嘅長度。放暖少少先畀小朋友食。"],
+ stepsId:["Rebus pasta dalam air sampai lunak, tiriskan, gunting pendek. Kupas labu, buang bijinya, potong kecil, kukus 15 menit sampai lunak, hancurkan.", "Masak daging babi cincang dan kacang polong dengan air 10 menit. Babi harus matang, tidak ada warna pink. Pipihkan kacang polong pelan-pelan. Campur labu tumbuk dan pasta, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Gunting pasta pendek supaya mudah dimakan anak. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-beef-cabbage-porridge",zh:"牛肉白菜粥配紅蘿蔔",idn:"Bubur Sapi Sawi Wortel",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:45,level:"好易",season:"完全唔落調味料",desc:"主食白米粥、蛋白質牛肉、蔬菜白菜同紅蘿蔔。牛肉燉到腍，粥身綿滑。",
+ ing:[["白米", "Beras putih", 35, "克", "gram"],["瘦牛肉", "Daging sapi tanpa lemak", 50, "克", "gram"],["白菜", "Sawi putih", 70, "克", "gram"],["紅蘿蔔", "Wortel", 40, "克", "gram"],["水", "Air", 500, "毫升", "ml"]],
+ stepsZh:["白米洗淨，紅蘿蔔切細粒，加水細火煮25分鐘成粥，間中攪拌。", "牛肉切約1厘米小粒，白菜切細條，加入粥細火煮15分鐘，牛肉要全熟同腍，白菜煮腍。牛肉撕細，全部拌勻。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, potong wortel kecil-kecil. Masak beras dan wortel dengan air, api kecil 25 menit jadi bubur, aduk sesekali.", "Potong sapi sekitar 1 cm, iris sawi putih kecil-kecil. Masukkan ke bubur, masak api kecil 15 menit. Sapi harus matang dan lunak, sawi sampai lunak. Suwir sapi kecil-kecil, aduk rata.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-salmon-sweetpotato-cauliflower",zh:"三文魚番薯配椰菜花粟米",idn:"Salmon Ubi Jalar Kembang Kol Jagung",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:35,level:"好易",season:"完全唔落調味料",desc:"主食番薯、蛋白質三文魚、蔬菜椰菜花同粟米。三文魚去骨去刺，煮熟再檢查。",
+ ing:[["番薯", "Ubi jalar", 120, "克", "gram"],["三文魚柳（去骨去刺）", "Fillet salmon (tanpa tulang dan duri)", 60, "克", "gram"],["椰菜花", "Kembang kol", 60, "克", "gram"],["粟米粒", "Jagung pipil", 30, "克", "gram"]],
+ stepsZh:["番薯去皮切小塊，蒸20分鐘到腍，再切細。椰菜花切細朵，同粟米粒蒸8分鐘到腍。", "三文魚柳蒸10分鐘到全熟，撕成小塊，逐塊用手檢查冇骨冇刺。同番薯、椰菜花、粟米一齊上碟，全部切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Kupas ubi jalar, potong kecil, kukus 20 menit sampai lunak, potong lebih kecil. Potong kembang kol kecil-kecil, kukus bersama jagung 8 menit sampai lunak.", "Kukus fillet salmon 10 menit sampai matang. Suwir kecil-kecil, periksa satu per satu dengan tangan, pastikan tidak ada tulang dan duri. Sajikan bersama ubi jalar, kembang kol, dan jagung, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-shrimp-egg-cabbage-rice",zh:"蝦仁雞蛋飯配白菜",idn:"Nasi Udang Telur Sawi",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:30,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質蝦仁同雞蛋、蔬菜白菜。蝦仁切細粒，雞蛋全熟。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["蝦仁（去殼去腸）", "Udang kupas (buang kotoran)", 50, "克", "gram"],["雞蛋", "Telur", 1, "隻", "butir"],["白菜", "Sawi putih", 70, "克", "gram"]],
+ stepsZh:["白米洗淨煮成軟飯。蝦仁沖洗，每隻切成3至4小粒。白菜切細條，蒸8分鐘到腍，再切細。", "雞蛋打勻，隔水蒸12分鐘到完全凝固、全熟，切細粒。蝦仁粒蒸5分鐘到全熟變色，同雞蛋、白菜拌入白飯。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Bilas udang, potong tiap udang jadi 3-4 potong kecil. Iris sawi putih kecil-kecil, kukus 8 menit sampai lunak, potong lebih kecil.", "Kocok telur, kukus 12 menit sampai benar-benar padat dan matang, potong kecil-kecil. Kukus udang 5 menit sampai matang dan berubah warna. Campur telur, udang, dan sawi ke nasi.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-tofu-tomato-pasta-spinach",zh:"豆腐蕃茄意粉配菠菜",idn:"Pasta Tahu Tomat Bayam",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:25,level:"好易",season:"完全唔落調味料",desc:"主食意粉、蛋白質豆腐、蔬菜蕃茄同菠菜。新鮮蕃茄煮成汁，唔用茄汁。",
+ ing:[["意粉", "Pasta kering", 40, "克", "gram"],["新鮮豆腐", "Tahu segar", 60, "克", "gram"],["蕃茄", "Tomat", 80, "克", "gram"],["菠菜", "Bayam", 30, "克", "gram"],["水", "Air", 80, "毫升", "ml"]],
+ stepsZh:["意粉用清水煮到腍，撈起剪短。蕃茄去皮切細粒，豆腐切約1厘米小粒，菠菜切細段。", "蕃茄加水煮8分鐘到腍，壓成汁。加入豆腐同菠菜煮4分鐘到腍，拌入意粉，全部切細。", "完全唔落調味料。意粉剪到小朋友易入口嘅長度。放暖少少先畀小朋友食。"],
+ stepsId:["Rebus pasta dalam air sampai lunak, tiriskan, gunting pendek. Kupas tomat, potong kecil. Potong tahu sekitar 1 cm, potong bayam kecil-kecil.", "Masak tomat dengan air 8 menit sampai lunak, hancurkan jadi saus. Masukkan tahu dan bayam, masak 4 menit sampai lunak. Campur pasta, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Gunting pasta pendek supaya mudah dimakan anak. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-egg-potato-broccoli-carrot",zh:"雞蛋薯仔配西蘭花紅蘿蔔",idn:"Telur Kentang Brokoli Wortel",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:35,level:"好易",season:"完全唔落調味料",desc:"主食薯仔、蛋白質雞蛋、蔬菜西蘭花同紅蘿蔔。薯仔蒸腍，雞蛋全熟。",
+ ing:[["薯仔", "Kentang", 120, "克", "gram"],["雞蛋", "Telur", 1, "隻", "butir"],["西蘭花", "Brokoli", 50, "克", "gram"],["紅蘿蔔", "Wortel", 40, "克", "gram"]],
+ stepsZh:["薯仔同紅蘿蔔去皮切小塊，蒸20分鐘到腍，再切細。西蘭花切細朵，蒸6分鐘到腍，莖切細粒。", "雞蛋打勻，隔水蒸12分鐘到完全凝固、全熟，切細粒。同薯仔、西蘭花、紅蘿蔔一齊上碟。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Kupas kentang dan wortel, potong kecil, kukus 20 menit sampai lunak, potong lebih kecil. Potong brokoli kecil-kecil, kukus 6 menit sampai lunak, potong batangnya kecil-kecil.", "Kocok telur, kukus 12 menit sampai benar-benar padat dan matang, potong kecil-kecil. Sajikan bersama kentang, brokoli, dan wortel.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-chicken-wintermelon-corn-rice",zh:"雞肉冬瓜飯配粟米",idn:"Nasi Ayam Kundur Jagung",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:35,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質雞髀肉、蔬菜冬瓜同粟米。冬瓜煮到半透明、軟腍。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["去皮去骨雞髀肉", "Paha ayam tanpa kulit dan tulang", 50, "克", "gram"],["冬瓜", "Kundur", 80, "克", "gram"],["粟米粒", "Jagung pipil", 40, "克", "gram"],["水", "Air", 150, "毫升", "ml"]],
+ stepsZh:["白米洗淨煮成軟飯。雞髀肉切約1厘米小粒，冬瓜去皮去籽切小塊。", "雞肉、冬瓜、粟米粒加水細火煮18分鐘，雞肉要全熟、冇粉紅色，冬瓜煮到腍。連少少湯汁淋上白飯，全部切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Potong paha ayam sekitar 1 cm. Kupas kundur, buang bijinya, potong kecil.", "Masak ayam, kundur, dan jagung dengan air, api kecil 18 menit. Ayam harus matang, tidak ada warna pink. Kundur sampai lunak. Siramkan dengan sedikit kuahnya ke nasi, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-pork-fuzzymelon-millet-porridge",zh:"豬肉節瓜小米粥配紅蘿蔔",idn:"Bubur Millet Babi Kundur Muda Wortel",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:40,level:"好易",season:"完全唔落調味料",desc:"主食小米、蛋白質豬肉、蔬菜節瓜同紅蘿蔔。小米粥綿滑，節瓜煮腍。",
+ ing:[["小米", "Millet", 40, "克", "gram"],["豬肉碎", "Daging babi cincang", 50, "克", "gram"],["節瓜", "Kundur muda", 70, "克", "gram"],["紅蘿蔔", "Wortel", 40, "克", "gram"],["水", "Air", 450, "毫升", "ml"]],
+ stepsZh:["小米沖洗，紅蘿蔔切細粒，加水細火煮25分鐘成粥，間中攪拌。", "節瓜去皮切細粒，同豬肉碎加入粥煮12分鐘，豬肉要全熟、冇粉紅色，節瓜煮腍。全部拌勻切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Bilas millet, potong wortel kecil-kecil. Masak millet dan wortel dengan air, api kecil 25 menit jadi bubur, aduk sesekali.", "Kupas kundur muda, potong kecil. Masukkan kundur muda dan daging babi cincang ke bubur, masak 12 menit. Babi harus matang, tidak ada warna pink. Kundur muda sampai lunak. Aduk rata, potong kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-fish-pumpkin-pea-rice",zh:"魚柳南瓜飯配青豆",idn:"Nasi Ikan Labu Kacang Polong",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:30,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質白魚柳、蔬菜南瓜同青豆。魚柳去骨去刺，蒸熟再檢查。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["白魚柳（去骨去刺）", "Fillet ikan putih (tanpa tulang dan duri)", 60, "克", "gram"],["南瓜", "Labu kuning", 70, "克", "gram"],["青豆", "Kacang polong", 40, "克", "gram"]],
+ stepsZh:["白米洗淨煮成軟飯。南瓜去皮去籽切小塊，蒸15分鐘到腍，壓成蓉拌飯。青豆煮6分鐘到腍，輕輕壓扁。", "白魚柳蒸10分鐘到全熟，撕成小塊，逐塊用手檢查冇骨冇刺。同南瓜飯、青豆一齊上碟，全部切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Kupas labu, buang bijinya, potong kecil, kukus 15 menit sampai lunak, hancurkan, campur ke nasi. Rebus kacang polong 6 menit sampai lunak, pipihkan pelan-pelan.", "Kukus fillet ikan putih 10 menit sampai matang. Suwir kecil-kecil, periksa satu per satu dengan tangan, pastikan tidak ada tulang dan duri. Sajikan bersama nasi labu dan kacang polong, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-lentil-potato-cauliflower-apple",zh:"紅扁豆薯仔配椰菜花蘋果",idn:"Lentil Kentang Kembang Kol Apel",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:40,level:"好易",season:"完全唔落調味料",desc:"主食薯仔、蛋白質紅扁豆、蔬菜椰菜花、生果蘋果。紅扁豆煮到腍爛。",
+ ing:[["薯仔", "Kentang", 110, "克", "gram"],["紅扁豆（乾）", "Lentil merah kering", 30, "克", "gram"],["椰菜花", "Kembang kol", 60, "克", "gram"],["蘋果", "Apel", 50, "克", "gram"],["水", "Air", 250, "毫升", "ml"]],
+ stepsZh:["薯仔去皮切小塊，蒸20分鐘到腍，再切細。蘋果去皮去芯切薄片，蒸5分鐘到軟。椰菜花切細朵，蒸8分鐘到腍。", "紅扁豆沖洗，加水細火煮20分鐘到腍爛。同薯仔、椰菜花、蘋果一齊上碟，全部切細拌勻。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Kupas kentang, potong kecil, kukus 20 menit sampai lunak, potong lebih kecil. Kupas apel, buang bijinya, iris tipis, kukus 5 menit sampai lunak. Potong kembang kol kecil-kecil, kukus 8 menit sampai lunak.", "Bilas lentil merah, masak dengan air, api kecil 20 menit, sampai lunak hancur. Sajikan bersama kentang, kembang kol, dan apel. Potong semuanya kecil-kecil, aduk rata.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-lunch-beef-mushroom-pasta-spinach",zh:"牛肉蘑菇意粉配菠菜",idn:"Pasta Sapi Jamur Bayam",cats:["baby","baby-lunch"],baby:true,meal:"lunch",time:30,level:"好易",season:"完全唔落調味料",desc:"主食意粉、蛋白質牛肉、蔬菜蘑菇同菠菜。只用無糖新鮮牛奶令汁身滑少少，唔加芝士。",
+ ing:[["意粉", "Pasta kering", 40, "克", "gram"],["牛肉碎", "Daging sapi cincang", 50, "克", "gram"],["蘑菇", "Jamur kancing", 50, "克", "gram"],["菠菜", "Bayam", 30, "克", "gram"],["新鮮牛奶（無糖）", "Susu segar tawar", 60, "毫升", "ml"]],
+ stepsZh:["意粉用清水煮到腍，撈起剪短。蘑菇切薄片，菠菜切細段。", "牛肉碎、蘑菇、菠菜加牛奶細火煮10分鐘，牛肉要全熟，蔬菜煮腍。拌入意粉，全部切細。", "完全唔落調味料。意粉剪到小朋友易入口嘅長度。放暖少少先畀小朋友食。"],
+ stepsId:["Rebus pasta dalam air sampai lunak, tiriskan, gunting pendek. Iris jamur tipis, potong bayam kecil-kecil.", "Masak daging sapi cincang, jamur, dan bayam dengan susu, api kecil 10 menit. Sapi harus matang, sayur sampai lunak. Campur pasta, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Gunting pasta pendek supaya mudah dimakan anak. Dinginkan sampai hangat sebelum disajikan."]},
+
+/* ===== BB晚餐 24道 ===== */
 {id:"bb-dinner-chicken-rice-porridge",zh:"雞肉紅蘿蔔粥配菜心",idn:"Bubur Ayam Wortel Choy Sum",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:40,level:"好易",season:"完全唔落調味料",desc:"主食白米粥、蛋白質雞胸肉、蔬菜紅蘿蔔同菜心。晚餐食粥，綿滑易入口。",
  ing:[["白米","Beras putih",35,"克","gram"],["雞胸肉","Dada ayam",50,"克","gram"],["紅蘿蔔","Wortel",40,"克","gram"],["菜心","Choy sum",40,"克","gram"],["水","Air",500,"毫升","ml"]],
  stepsZh:["白米洗淨，紅蘿蔔切細粒，加水細火煮30分鐘成粥，間中攪拌。","雞胸肉切約1厘米小粒，菜心切細段，一齊加入粥煮10分鐘，雞肉要全熟、冇粉紅色。","雞肉撕細，菜心再切細，全部拌勻。","完全唔落調味料。放暖少少先畀小朋友食。"],
@@ -1702,7 +1800,68 @@ var BABY_DISHES=[
 {id:"bb-dinner-avocado-tofu-pasta",zh:"牛油果豆腐意粉配青豆青瓜蕃茄",idn:"Pasta Alpukat Tahu Kacang Polong Mentimun Tomat",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:25,level:"好易",season:"完全唔落調味料",desc:"主食意粉、蛋白質豆腐、蔬菜青豆、青瓜、蕃茄同牛油果。牛油果壓蓉拌意粉，唔用沙律醬。",
  ing:[["意粉","Pasta kering",40,"克","gram"],["新鮮豆腐","Tahu segar",60,"克","gram"],["牛油果","Alpukat",60,"克","gram"],["青豆","Kacang polong",30,"克","gram"],["青瓜","Mentimun",40,"克","gram"],["蕃茄","Tomat",50,"克","gram"]],
  stepsZh:["意粉用清水煮到腍，撈起剪短。豆腐切約1厘米小粒，同青豆煮5分鐘到腍，青豆輕輕壓扁。","青瓜去皮切細粒，蕃茄去皮切細粒，一齊用清水煮3分鐘到軟。","牛油果去皮去核，壓成蓉，拌入暖意粉、豆腐同蔬菜，全部切細。","完全唔落調味料。放暖，意粉剪短先畀小朋友食。"],
- stepsId:["Rebus pasta dalam air sampai lunak, tiriskan, gunting pendek. Potong tahu sekitar 1 cm, rebus bersama kacang polong 5 menit sampai lunak. Pipihkan kacang polong pelan-pelan.","Kupas mentimun, potong kecil. Kupas tomat, potong kecil. Rebus bersama dalam air 3 menit sampai lunak.","Kupas alpukat, buang bijinya, hancurkan. Campur ke pasta hangat, tahu, dan sayur. Potong semuanya kecil-kecil.","Tanpa bumbu apa pun. Dinginkan sampai hangat, gunting pasta jadi pendek sebelum disajikan."]}
+ stepsId:["Rebus pasta dalam air sampai lunak, tiriskan, gunting pendek. Potong tahu sekitar 1 cm, rebus bersama kacang polong 5 menit sampai lunak. Pipihkan kacang polong pelan-pelan.","Kupas mentimun, potong kecil. Kupas tomat, potong kecil. Rebus bersama dalam air 3 menit sampai lunak.","Kupas alpukat, buang bijinya, hancurkan. Campur ke pasta hangat, tahu, dan sayur. Potong semuanya kecil-kecil.","Tanpa bumbu apa pun. Dinginkan sampai hangat, gunting pasta jadi pendek sebelum disajikan."]},
+
+/* ===== BB晚餐新增 12道（合共24道） ===== */
+{id:"bb-dinner-chicken-cabbage-soup-rice",zh:"雞肉白菜湯飯配紅蘿蔔",idn:"Nasi Sup Ayam Sawi Wortel",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:35,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質雞胸肉、蔬菜白菜同紅蘿蔔。湯飯濕潤，晚餐易入口。",
+ ing:[["白米", "Beras putih", 35, "克", "gram"],["雞胸肉", "Dada ayam", 50, "克", "gram"],["白菜", "Sawi putih", 70, "克", "gram"],["紅蘿蔔", "Wortel", 40, "克", "gram"],["水", "Air", 250, "毫升", "ml"]],
+ stepsZh:["白米洗淨煮成軟飯。雞胸肉切約1厘米小粒，白菜切細條，紅蘿蔔切細粒。", "雞肉、白菜、紅蘿蔔加水細火煮15分鐘，雞肉要全熟、冇粉紅色，蔬菜煮腍。連湯汁淋上白飯，全部切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Potong dada ayam sekitar 1 cm, iris sawi putih kecil-kecil, potong wortel kecil-kecil.", "Masak ayam, sawi putih, dan wortel dengan air, api kecil 15 menit. Ayam harus matang, tidak ada warna pink. Sayur sampai lunak. Siramkan dengan kuahnya ke nasi, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-pork-pumpkin-spinach-porridge",zh:"豬肉南瓜粥配菠菜",idn:"Bubur Babi Labu Bayam",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:40,level:"好易",season:"完全唔落調味料",desc:"主食白米粥、蛋白質豬肉、蔬菜南瓜同菠菜。南瓜天然甜，粥身綿滑。",
+ ing:[["白米", "Beras putih", 35, "克", "gram"],["豬肉碎", "Daging babi cincang", 50, "克", "gram"],["南瓜", "Labu kuning", 60, "克", "gram"],["菠菜", "Bayam", 30, "克", "gram"],["水", "Air", 500, "毫升", "ml"]],
+ stepsZh:["白米洗淨，南瓜去皮去籽切細粒，加水細火煮25分鐘成粥，間中攪拌，南瓜壓蓉。", "豬肉碎同菠菜切細段加入粥煮10分鐘，豬肉要全熟、冇粉紅色，菠菜煮腍。全部拌勻切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras. Kupas labu, buang bijinya, potong kecil. Masak beras dan labu dengan air, api kecil 25 menit jadi bubur, aduk sesekali, hancurkan labu.", "Potong bayam kecil-kecil. Masukkan daging babi cincang dan bayam ke bubur, masak 10 menit. Babi harus matang, tidak ada warna pink. Bayam sampai lunak. Aduk rata, potong kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-salmon-potato-cauliflower-soup-rice",zh:"三文魚薯仔湯飯配椰菜花",idn:"Nasi Sup Salmon Kentang Kembang Kol",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:35,level:"好易",season:"完全唔落調味料",desc:"主食白飯同薯仔、蛋白質三文魚、蔬菜椰菜花。三文魚去骨去刺再檢查。",
+ ing:[["白米", "Beras putih", 35, "克", "gram"],["三文魚柳（去骨去刺）", "Fillet salmon (tanpa tulang dan duri)", 60, "克", "gram"],["薯仔", "Kentang", 60, "克", "gram"],["椰菜花", "Kembang kol", 60, "克", "gram"],["水", "Air", 250, "毫升", "ml"]],
+ stepsZh:["白米洗淨煮成軟飯。薯仔去皮切細粒，椰菜花切細朵，加水細火煮15分鐘到腍。", "三文魚柳蒸10分鐘到全熟，撕成小塊，逐塊用手檢查冇骨冇刺。連薯仔椰菜花湯淋上白飯，全部切細。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Kupas kentang, potong kecil. Potong kembang kol kecil-kecil. Masak kentang dan kembang kol dengan air, api kecil 15 menit sampai lunak.", "Kukus fillet salmon 10 menit sampai matang. Suwir kecil-kecil, periksa satu per satu dengan tangan, pastikan tidak ada tulang dan duri. Siramkan sup kentang kembang kol ke nasi, potong semuanya kecil-kecil.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-tofu-wintermelon-corn-rice",zh:"豆腐冬瓜飯配粟米紅蘿蔔",idn:"Nasi Tahu Kundur Jagung Wortel",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:30,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質豆腐、蔬菜冬瓜、粟米同紅蘿蔔。冬瓜煮腍，清清哋。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["新鮮豆腐", "Tahu segar", 60, "克", "gram"],["冬瓜", "Kundur", 70, "克", "gram"],["粟米粒", "Jagung pipil", 30, "克", "gram"],["紅蘿蔔", "Wortel", 30, "克", "gram"]],
+ stepsZh:["白米洗淨煮成軟飯。豆腐切約1厘米小粒，冬瓜去皮去籽切小塊，紅蘿蔔切細粒。", "豆腐、冬瓜、粟米粒、紅蘿蔔蒸15分鐘到腍，全部切細，拌入白飯。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Potong tahu sekitar 1 cm. Kupas kundur, buang bijinya, potong kecil. Potong wortel kecil-kecil.", "Kukus tahu, kundur, jagung, dan wortel 15 menit sampai lunak. Potong semuanya kecil-kecil, campur ke nasi.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-egg-sweetpotato-broccoli-pear",zh:"雞蛋番薯蓉配西蘭花雪梨",idn:"Telur Ubi Jalar Brokoli Pir",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:35,level:"好易",season:"完全唔落調味料",desc:"主食番薯、蛋白質雞蛋、蔬菜西蘭花、生果雪梨。番薯壓蓉，雞蛋全熟。",
+ ing:[["番薯", "Ubi jalar", 120, "克", "gram"],["雞蛋", "Telur", 1, "隻", "butir"],["西蘭花", "Brokoli", 50, "克", "gram"],["雪梨", "Pir", 50, "克", "gram"]],
+ stepsZh:["番薯去皮切小塊，蒸20分鐘到腍，壓成蓉。雪梨去皮去芯切薄片，蒸5分鐘到軟。西蘭花切細朵，蒸6分鐘到腍。", "雞蛋打勻，隔水蒸12分鐘到完全凝固、全熟，切細粒。同番薯蓉、西蘭花、雪梨一齊上碟。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Kupas ubi jalar, potong kecil, kukus 20 menit sampai lunak, hancurkan. Kupas pir, buang bijinya, iris tipis, kukus 5 menit sampai lunak. Potong brokoli kecil-kecil, kukus 6 menit sampai lunak.", "Kocok telur, kukus 12 menit sampai benar-benar padat dan matang, potong kecil-kecil. Sajikan bersama ubi jalar tumbuk, brokoli, dan pir.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-beef-fuzzymelon-cabbage-rice",zh:"牛肉節瓜飯配白菜",idn:"Nasi Sapi Kundur Muda Sawi",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:40,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質牛肉、蔬菜節瓜同白菜。牛肉燉到腍先切細。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["瘦牛肉", "Daging sapi tanpa lemak", 50, "克", "gram"],["節瓜", "Kundur muda", 70, "克", "gram"],["白菜", "Sawi putih", 60, "克", "gram"],["水", "Air", 200, "毫升", "ml"]],
+ stepsZh:["白米洗淨煮成軟飯。牛肉切約1厘米小粒，節瓜去皮切小塊，白菜切細條。", "牛肉同節瓜加水細火燉25分鐘，牛肉要全熟同腍。加入白菜再煮8分鐘到腍，牛肉撕細，連少少湯汁淋上白飯。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Potong sapi sekitar 1 cm. Kupas kundur muda, potong kecil. Iris sawi putih kecil-kecil.", "Semur sapi dan kundur muda dengan air, api kecil 25 menit. Sapi harus matang dan lunak. Masukkan sawi putih, masak 8 menit lagi sampai lunak. Suwir sapi kecil-kecil, siramkan dengan sedikit kuahnya ke nasi.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-shrimp-pumpkin-pasta-spinach",zh:"蝦仁南瓜意粉配菠菜",idn:"Pasta Udang Labu Bayam",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:25,level:"好易",season:"完全唔落調味料",desc:"主食意粉、蛋白質蝦仁、蔬菜南瓜同菠菜。南瓜蓉做汁，蝦仁切細粒。",
+ ing:[["意粉", "Pasta kering", 40, "克", "gram"],["蝦仁（去殼去腸）", "Udang kupas (buang kotoran)", 50, "克", "gram"],["南瓜", "Labu kuning", 70, "克", "gram"],["菠菜", "Bayam", 30, "克", "gram"]],
+ stepsZh:["意粉用清水煮到腍，撈起剪短。南瓜去皮去籽切小塊，蒸15分鐘到腍，壓成蓉。蝦仁沖洗，每隻切成3至4小粒。", "菠菜切細段，同蝦仁粒蒸5分鐘，蝦仁要全熟變色，菠菜煮腍再切細。拌入南瓜蓉同意粉。", "完全唔落調味料。意粉剪到小朋友易入口嘅長度。放暖少少先畀小朋友食。"],
+ stepsId:["Rebus pasta dalam air sampai lunak, tiriskan, gunting pendek. Kupas labu, buang bijinya, potong kecil, kukus 15 menit sampai lunak, hancurkan. Bilas udang, potong tiap udang jadi 3-4 potong kecil.", "Potong bayam kecil-kecil, kukus bersama udang 5 menit. Udang harus matang dan berubah warna, bayam sampai lunak, potong lebih kecil. Campur labu tumbuk dan pasta.", "Tanpa bumbu apa pun. Gunting pasta pendek supaya mudah dimakan anak. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-fish-tofu-choysum-porridge",zh:"魚柳豆腐粥配菜心",idn:"Bubur Ikan Tahu Choy Sum",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:40,level:"好易",season:"完全唔落調味料",desc:"主食白米粥、蛋白質白魚柳同豆腐、蔬菜菜心。魚柳去骨去刺再檢查。",
+ ing:[["白米", "Beras putih", 35, "克", "gram"],["白魚柳（去骨去刺）", "Fillet ikan putih (tanpa tulang dan duri)", 60, "克", "gram"],["新鮮豆腐", "Tahu segar", 50, "克", "gram"],["菜心", "Choy sum", 50, "克", "gram"],["水", "Air", 500, "毫升", "ml"]],
+ stepsZh:["白米洗淨，加水細火煮25分鐘成粥，間中攪拌。豆腐切約1厘米小粒，菜心切細段。", "豆腐同菜心加入粥煮6分鐘到腍。白魚柳蒸10分鐘到全熟，撕成小塊，逐塊用手檢查冇骨冇刺，再拌入粥。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak dengan air, api kecil 25 menit jadi bubur, aduk sesekali. Potong tahu sekitar 1 cm, potong choy sum kecil-kecil.", "Masukkan tahu dan choy sum ke bubur, masak 6 menit sampai lunak. Kukus fillet ikan putih 10 menit sampai matang. Suwir kecil-kecil, periksa satu per satu dengan tangan, pastikan tidak ada tulang dan duri, lalu campur ke bubur.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-chicken-potato-greenbean-stew",zh:"雞肉薯仔燉菜配豆角紅蘿蔔",idn:"Semur Ayam Kentang Buncis Wortel",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:45,level:"好易",season:"完全唔落調味料",desc:"主食薯仔、蛋白質雞髀肉、蔬菜豆角同紅蘿蔔。豆角切細段，燉到腍。",
+ ing:[["薯仔", "Kentang", 110, "克", "gram"],["去皮去骨雞髀肉", "Paha ayam tanpa kulit dan tulang", 50, "克", "gram"],["豆角", "Buncis", 40, "克", "gram"],["紅蘿蔔", "Wortel", 40, "克", "gram"],["水", "Air", 250, "毫升", "ml"]],
+ stepsZh:["雞髀肉切約1厘米小粒，薯仔同紅蘿蔔去皮切小塊，豆角切約1厘米細段。", "雞肉、薯仔、紅蘿蔔、豆角加水細火燉30分鐘，雞肉要全熟、冇粉紅色，豆角同薯仔煮腍。全部再切細，連少少湯汁上碟。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Potong paha ayam sekitar 1 cm. Kupas kentang dan wortel, potong kecil. Potong buncis sekitar 1 cm.", "Semur ayam, kentang, wortel, dan buncis dengan air, api kecil 30 menit. Ayam harus matang, tidak ada warna pink. Buncis dan kentang sampai lunak. Potong semuanya lebih kecil, sajikan dengan sedikit kuah.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-pork-mushroom-spinach-rice",zh:"豬肉蘑菇飯配菠菜",idn:"Nasi Babi Jamur Bayam",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:30,level:"好易",season:"完全唔落調味料",desc:"主食白飯、蛋白質瘦豬肉、蔬菜蘑菇同菠菜。豬肉切細粒煮到全熟。",
+ ing:[["白米", "Beras putih", 40, "克", "gram"],["瘦豬肉片", "Irisan daging babi tanpa lemak", 50, "克", "gram"],["蘑菇", "Jamur kancing", 50, "克", "gram"],["菠菜", "Bayam", 40, "克", "gram"]],
+ stepsZh:["白米洗淨煮成軟飯。豬肉片切約1厘米小粒，蘑菇切薄片，菠菜切細段。", "豬肉同蘑菇隔水蒸12分鐘，豬肉要全熟、冇粉紅色；菠菜最後3分鐘放入蒸到腍，再切細。全部放上白飯拌勻。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Cuci beras, masak jadi nasi lunak. Potong daging babi sekitar 1 cm, iris jamur tipis, potong bayam kecil-kecil.", "Kukus babi dan jamur 12 menit. Babi harus matang, tidak ada warna pink. Masukkan bayam pada 3 menit terakhir, kukus sampai lunak, potong lebih kecil. Letakkan di atas nasi, aduk rata.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-lentil-sweetpotato-broccoli-apple",zh:"紅扁豆番薯配西蘭花蘋果",idn:"Lentil Ubi Jalar Brokoli Apel",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:40,level:"好易",season:"完全唔落調味料",desc:"主食番薯、蛋白質紅扁豆、蔬菜西蘭花、生果蘋果。紅扁豆煮到腍爛。",
+ ing:[["番薯", "Ubi jalar", 110, "克", "gram"],["紅扁豆（乾）", "Lentil merah kering", 30, "克", "gram"],["西蘭花", "Brokoli", 50, "克", "gram"],["蘋果", "Apel", 50, "克", "gram"],["水", "Air", 250, "毫升", "ml"]],
+ stepsZh:["番薯去皮切小塊，蒸20分鐘到腍，再切細。蘋果去皮去芯切薄片，蒸5分鐘到軟。西蘭花切細朵，蒸6分鐘到腍。", "紅扁豆沖洗，加水細火煮20分鐘到腍爛。同番薯、西蘭花、蘋果一齊上碟，全部切細拌勻。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Kupas ubi jalar, potong kecil, kukus 20 menit sampai lunak, potong lebih kecil. Kupas apel, buang bijinya, iris tipis, kukus 5 menit sampai lunak. Potong brokoli kecil-kecil, kukus 6 menit sampai lunak.", "Bilas lentil merah, masak dengan air, api kecil 20 menit, sampai lunak hancur. Sajikan bersama ubi jalar, brokoli, dan apel. Potong semuanya kecil-kecil, aduk rata.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]},
+
+{id:"bb-dinner-egg-corn-millet-cabbage-porridge",zh:"雞蛋粟米小米粥配白菜",idn:"Bubur Millet Telur Jagung Sawi",cats:["baby","baby-dinner"],baby:true,meal:"dinner",time:40,level:"好易",season:"完全唔落調味料",desc:"主食小米、蛋白質雞蛋、蔬菜粟米同白菜。雞蛋煮到全熟，粥身綿滑。",
+ ing:[["小米", "Millet", 35, "克", "gram"],["雞蛋", "Telur", 1, "隻", "butir"],["粟米粒", "Jagung pipil", 40, "克", "gram"],["白菜", "Sawi putih", 60, "克", "gram"],["水", "Air", 450, "毫升", "ml"]],
+ stepsZh:["小米沖洗，加水細火煮25分鐘成粥，間中攪拌。白菜切細條。", "粟米粒同白菜加入粥煮8分鐘到腍，白菜再切細。雞蛋打勻，慢慢倒入粥攪拌，煮3分鐘到蛋花全熟。", "完全唔落調味料。放暖少少先畀小朋友食。"],
+ stepsId:["Bilas millet, masak dengan air, api kecil 25 menit jadi bubur, aduk sesekali. Iris sawi putih kecil-kecil.", "Masukkan jagung dan sawi putih ke bubur, masak 8 menit sampai lunak, potong sawi lebih kecil. Kocok telur, tuang pelan-pelan ke bubur sambil diaduk, masak 3 menit sampai telur matang.", "Tanpa bumbu apa pun. Dinginkan sampai hangat sebelum disajikan."]}
 ];
 var ALL_DISHES=DISHES.concat(BABY_DISHES);
 function isBabyDish(d){return !!(d&&d.baby)}
@@ -1872,6 +2031,8 @@ function ingShort(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][1]:(I
 var GARNISH=["garlic","ginger","scallion","shallot","coriander","chili"];
 /* 順序重要：具體嘅行先（牛肉碎先過牛肉、三文魚先過魚） */
 var KEY_RULES=[
+ ["cauliflower",["椰菜花"]],["avocado",["牛油果"]],["peas",["青豆"]],
+ ["lentil",["紅扁豆","扁豆"]],["edamame",["毛豆"]],["millet",["小米"]],
  ["koreannoodles",["韓式粉絲"]],["ricenoodles",["金邊粉","河粉"]],["tteok",["年糕"]],
  ["gochujang",["韓式辣醬"]],["doenjang",["韓式大醬","大醬"]],["currypaste",["青咖喱醬","咖喱醬"]],["tomyumpaste",["冬陰功醬"]],
  ["fishsauce",["魚露"]],["sesameoil",["麻油","芝麻油"]],["coconutmilk",["椰漿","椰汁"]],
@@ -1896,13 +2057,15 @@ var KEY_RULES=[
  ["wintermelon",["冬瓜"]],["beansprout",["芽菜"]],["chives",["韭菜"]],
  ["lime",["青檸"]],["lemon",["檸檬"]],["mint",["薄荷"]],
  ["basil",["金不換","九層塔"]],["lemongrass",["香茅"]],
- ["rice",["白飯","白米","小米"]],["pasta",["意粉"]],["flour",["麵粉","煎餅粉"]],
+ ["rice",["白飯","白米"]],["pasta",["意粉"]],["flour",["麵粉","煎餅粉"]],
  ["vermicelli",["粉絲"]],["bread",["麵包"]],["noodles",["麵"]],
  ["milk",["牛奶"]],["cheese",["芝士"]],["butter",["牛油"]],
  ["seaweedsoup",["乾海帶","海帶"]],["seaweed",["紫菜"]],["honey",["蜜糖"]],
  ["sesame",["芝麻"]],
  ["shallot",["乾蔥"]],["coriander",["芫荽"]],["chili",["辣椒"]],
- ["garlic",["蒜頭"]],["ginger",["薑"]],["scallion",["蔥"]]
+ ["garlic",["蒜頭"]],["ginger",["薑"]],["scallion",["蔥"]],
+ ["soysauce",["豉油","醬油","生抽"]],["blackpepper",["黑椒","胡椒"]],
+ ["salt",["鹽"]],["sugar",["糖"]],["oil",["油"]]
 ];
 function ingredientKey(zhName){
   for(var i=0;i<KEY_RULES.length;i++){
@@ -2257,10 +2420,12 @@ var STRINGS={
   waPhonePlaceholder:"姐姐電話：9123 4567",waPhoneChangePlaceholder:"輸入新號碼可以更改",waPhoneAria:"姐姐 WhatsApp 電話號碼",
   save:"儲存",change:"更改",deletePhone:"刪除已儲存號碼",
   servingsTitle:"人數",servingsHint:"成人菜式預設 2 人份，材料份量、買餸清單同餐單連結會跟住呢度計。BB餐固定 1 名小朋友份量，唔跟呢度變。",
-  searchTitle:"搜尋餸菜",searchPlaceholder:"搵餸：BB午餐、BB晚餐、泰式、雞、豆腐…",searchAria:"搜尋菜式",search:"搜尋",
-  searchHint:"打完撳「搜尋」，就會返去縮圖顯示結果。",catsTitle:"分類",densityTitle:"圖卡大小",
+  searchTitle:"搜尋材料／菜式",searchPlaceholder:"搜尋材料：雞肉 蕃茄 雞蛋",searchAria:"搜尋材料或菜式",search:"搜尋",
+  searchHint:"可以用空格、逗號或者頓號分隔多樣材料，例如：雞肉，蕃茄、雞蛋。",
+  mainSearchHint:"打屋企有嘅材料，用空格或者逗號分隔；用到最多材料嘅餸排最前。亦可以打菜名。",
+  clearSearch:"清除搜尋",clearSearchText:"清除輸入",catsTitle:"分類",densityTitle:"圖卡大小",
   density2:"大圖 · 一行兩個",density3:"快睇 · 一行三個",
-  drawerNote:"<b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 12 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。",
+  drawerNote:"<b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。",
   back:"← 返去揀餸",pantryTitle:"屋企有咩材料？",
   pantryIntro:"撳選或者打字加入屋企材料，即刻分析邊啲餸<strong>齊晒</strong>、邊啲<strong>差一樣</strong>。鹽、豉油、糖、油唔使揀；魚露、泡菜、韓式辣醬等泰韓材料都可以揀。",
   ingPlaceholder:"打材料名：雞髀、魚露、泡菜、青檸、薯仔…",ingAria:"輸入屋企有嘅材料",addIngredient:"加入材料",
@@ -2270,7 +2435,7 @@ var STRINGS={
   babyIntro:"每道係<strong>完整一餐、1 名小朋友份量</strong>：主食＋蛋白質＋蔬菜／生果。<strong>完全唔落調味料</strong>，只用天然新鮮食材。揀好照樣可以 WhatsApp 傳連結畀姐姐。",
   babySegAria:"BB午餐定晚餐",babyLunch:"BB午餐",babyDinner:"BB晚餐",dishCount:"道",
   clearFilter:"清除，睇全部",today:"今日推介",shuffle:"↻ 換一批",shuffleAria:"換一批今日推介",allDishes:"全部菜式",
-  noResult:"搵唔到呢道餸。撳上面「清除，睇全部」睇返全部菜式，或者開左邊 Menu 再搜尋過。",
+  noResult:"搵唔到符合嘅餸。試下改少一樣材料、換個分類，或者撳上面「清除搜尋」睇返原本分類。",
   menuEmpty:"未揀餸呀。撳上面「返去揀餸」，喺餸右上角撳「＋」；或者開左邊 Menu 撳「幫我配一餐」。",
   noteTitle:"有咩要提姐姐？",customNotePlaceholder:"其他備註（中文寫就得，不過呢句唔會自動翻譯，姐姐嗰版會原句顯示）",
   shopTitle:"買餸清單",shopSub:"跟餐單自動整理，相同材料會合埋一齊計；屋企已有嘅會自動扣減。",
@@ -2297,10 +2462,12 @@ var STRINGS={
   waPhonePlaceholder:"Nomor WhatsApp: 9123 4567",waPhoneChangePlaceholder:"Masukkan nomor baru untuk mengganti",waPhoneAria:"Nomor WhatsApp penerima menu",
   save:"Simpan",change:"Ganti",deletePhone:"Hapus nomor tersimpan",
   servingsTitle:"Jumlah Orang",servingsHint:"Hidangan dewasa awalnya untuk 2 orang. Jumlah bahan, daftar belanja, dan tautan menu mengikuti pilihan ini. Makanan anak tetap untuk 1 anak.",
-  searchTitle:"Cari Hidangan",searchPlaceholder:"Cari: makan siang anak, masakan Thailand, ayam, tahu…",searchAria:"Cari hidangan",search:"Cari",
-  searchHint:"Setelah mengetik, tekan \"Cari\" untuk melihat hasil dalam bentuk foto.",catsTitle:"Kategori",densityTitle:"Ukuran Kartu Foto",
+  searchTitle:"Cari Bahan / Hidangan",searchPlaceholder:"Cari bahan: ayam tomat telur",searchAria:"Cari bahan atau hidangan",search:"Cari",
+  searchHint:"Pisahkan beberapa bahan dengan spasi atau koma, misalnya: ayam, tomat, telur.",
+  mainSearchHint:"Ketik bahan yang ada di rumah, pisahkan dengan spasi atau koma. Hidangan yang memakai bahan terbanyak tampil dulu. Nama hidangan juga bisa dicari.",
+  clearSearch:"Hapus pencarian",clearSearchText:"Hapus teks pencarian",catsTitle:"Kategori",densityTitle:"Ukuran Kartu Foto",
   density2:"Foto besar · 2 per baris",density3:"Cepat lihat · 3 per baris",
-  drawerNote:"<b>Menu Anak (3,5 tahun)</b><br>Makan siang anak dan makan malam anak, masing-masing 12 menu lengkap. Tiap hidangan untuk 1 anak, <b>tanpa bumbu sama sekali</b>, hanya bahan segar alami. Makanan anak tidak muncul di \"Semua / Rekomendasi Hari Ini\" untuk dewasa.<br><b>Masakan Cina / Thailand / Korea / Barat</b><br>Tekan kategori di atas atau di sini untuk melihat hidangannya. Masakan Thailand dan Korea dibuat sedikit pedas; cabai boleh tidak dipakai atau disajikan terpisah.<br><b>Bumbu sesedikit mungkin</b><br>Kecap ikan, kimchi, dan saus cabai Korea dipakai sedikit. Jangan tambah garam lagi. Cicipi sup sebelum menambah bumbu.<br><b>Oven kukus</b>: tekan \"Oven Kukus\". Tiap hidangan mencantumkan mode kukus atau panggang, suhu, waktu, perlu air atau tidak, dan rak yang dipakai.",
+  drawerNote:"<b>Menu Anak (3,5 tahun)</b><br>Makan siang anak dan makan malam anak, masing-masing 24 menu lengkap. Tiap hidangan untuk 1 anak, <b>tanpa bumbu sama sekali</b>, hanya bahan segar alami. Makanan anak tidak muncul di \"Semua / Rekomendasi Hari Ini\" untuk dewasa.<br><b>Masakan Cina / Thailand / Korea / Barat</b><br>Tekan kategori di atas atau di sini untuk melihat hidangannya. Masakan Thailand dan Korea dibuat sedikit pedas; cabai boleh tidak dipakai atau disajikan terpisah.<br><b>Bumbu sesedikit mungkin</b><br>Kecap ikan, kimchi, dan saus cabai Korea dipakai sedikit. Jangan tambah garam lagi. Cicipi sup sebelum menambah bumbu.<br><b>Oven kukus</b>: tekan \"Oven Kukus\". Tiap hidangan mencantumkan mode kukus atau panggang, suhu, waktu, perlu air atau tidak, dan rak yang dipakai.",
   back:"← Kembali pilih hidangan",pantryTitle:"Bahan apa yang ada di rumah?",
   pantryIntro:"Pilih atau ketik bahan yang ada di rumah untuk melihat hidangan yang <strong>bahannya lengkap</strong> dan yang <strong>kurang satu bahan</strong>. Garam, kecap asin, gula, dan minyak tidak perlu dipilih. Kecap ikan, kimchi, saus cabai Korea, dan bumbu Thailand/Korea lain boleh dipilih.",
   ingPlaceholder:"Ketik bahan: paha ayam, kecap ikan, kimchi, jeruk nipis, kentang…",ingAria:"Masukkan bahan yang ada di rumah",addIngredient:"Tambah Bahan",
@@ -2310,7 +2477,7 @@ var STRINGS={
   babyIntro:"Tiap hidangan adalah <strong>makanan lengkap untuk 1 anak</strong>: makanan pokok + protein + sayur / buah. <strong>Tanpa bumbu sama sekali</strong>, hanya bahan segar alami. Setelah dipilih, tautan menu tetap bisa dikirim lewat WhatsApp.",
   babySegAria:"Makan siang atau makan malam anak",babyLunch:"Makan Siang Anak",babyDinner:"Makan Malam Anak",dishCount:"hidangan",
   clearFilter:"Hapus, lihat semua",today:"Rekomendasi Hari Ini",shuffle:"↻ Ganti",shuffleAria:"Ganti rekomendasi hari ini",allDishes:"Semua Hidangan",
-  noResult:"Hidangan tidak ditemukan. Tekan \"Hapus, lihat semua\" di atas untuk melihat semua hidangan, atau buka Menu di kiri dan cari lagi.",
+  noResult:"Tidak ada hidangan yang cocok. Coba kurangi satu bahan, ganti kategori, atau tekan \"Hapus pencarian\" di atas untuk kembali ke kategori semula.",
   menuEmpty:"Belum ada hidangan dipilih. Tekan \"Kembali pilih hidangan\" di atas, lalu tekan \"+\" di kanan atas foto. Atau buka Menu di kiri dan tekan \"Buatkan Satu Menu\".",
   noteTitle:"Catatan untuk yang memasak?",customNotePlaceholder:"Catatan lain (ditulis apa adanya dan tidak diterjemahkan otomatis)",
   shopTitle:"Daftar Belanja",shopSub:"Disusun otomatis dari menu. Bahan yang sama digabungkan, dan bahan yang sudah ada di rumah dikurangi.",
@@ -2363,6 +2530,10 @@ function renderChrome(){
   $("#search").placeholder=t("searchPlaceholder");
   $("#search").setAttribute("aria-label",t("searchAria"));
   setText("#searchBtn","search"); setText("#catsTitle","catsTitle");
+  $("#mainSearch").placeholder=t("searchPlaceholder");
+  $("#mainSearch").setAttribute("aria-label",t("searchAria"));
+  setText("#mainSearchBtn","search"); setText("#mainSearchHint","mainSearchHint");
+  $("#mainSearchClear").setAttribute("aria-label",t("clearSearchText"));
   setText("#densityTitle","densityTitle");
   document.querySelector("[data-density='2']").textContent=t("density2");
   document.querySelector("[data-density='3']").textContent=t("density3");
@@ -2385,9 +2556,9 @@ function renderChrome(){
   document.querySelector(".baby-seg").setAttribute("aria-label",t("babySegAria"));
   Array.prototype.forEach.call(document.querySelectorAll("[data-baby-meal]"),function(b){
     var lunch=b.getAttribute("data-baby-meal")==="lunch";
-    b.innerHTML=escHtml(t(lunch?"babyLunch":"babyDinner"))+"<small>12 "+escHtml(t("dishCount"))+"</small>";
+    b.innerHTML=escHtml(t(lunch?"babyLunch":"babyDinner"))+"<small>"+BABY_DISHES.filter(function(d){return d.meal===(lunch?"lunch":"dinner")}).length+" "+escHtml(t("dishCount"))+"</small>";
   });
-  setText("#clearFilter","clearFilter"); setText("#todayTitle","today");
+  $("#clearFilter").textContent=t(query?"clearSearch":"clearFilter"); setText("#todayTitle","today");
   $("#shuffleToday").textContent=t("shuffle");
   $("#shuffleToday").setAttribute("aria-label",t("shuffleAria"));
   setText("#allTitle","allDishes"); setText("#noResult","noResult");
@@ -2625,7 +2796,12 @@ function babySubAdvice(d,g,idx,key,lang){
       mushroom:["椰菜花、紅蘿蔔或南瓜","kembang kol, wortel, atau labu kuning"],
       wintermelon:["白菜、椰菜花或南瓜","sawi putih, kembang kol, atau labu kuning"],
       greenbean:["椰菜花、紅蘿蔔或西蘭花","kembang kol, wortel, atau brokoli"],
-      cucumber:["煮腍椰菜花、紅蘿蔔或南瓜","kembang kol lunak, wortel, atau labu kuning"]
+      cucumber:["煮腍椰菜花、紅蘿蔔或南瓜","kembang kol lunak, wortel, atau labu kuning"],
+      fuzzymelon:["冬瓜、白菜或椰菜花","kundur, sawi putih, atau kembang kol"],
+      chayote:["冬瓜、節瓜或白菜","kundur, kundur muda, atau sawi putih"],
+      radish:["紅蘿蔔、南瓜或椰菜花","wortel, labu kuning, atau kembang kol"],
+      kailan:["菜心、菠菜或西蘭花","choy sum, bayam, atau brokoli"],
+      shiitake:["蘑菇、椰菜花或紅蘿蔔","jamur kancing, kembang kol, atau wortel"]
     };
     var sw=vegSwap[key];
     if(sw){
@@ -3242,7 +3418,7 @@ var todayIds=pickToday();
 var babyMeal="lunch";
 function isBabyFilter(){return filter==="baby"||filter==="baby-lunch"||filter==="baby-dinner"}
 function setFilter(f){
-  filter=f; query=""; $("#search").value="";
+  filter=f; /* 保留搜尋字，改用新分類做搜尋範圍；清除搜尋先返原本分類 */
   if(f==="baby-lunch")babyMeal="lunch";
   if(f==="baby-dinner")babyMeal="dinner";
   renderFilters(); renderGrid();
@@ -3253,7 +3429,7 @@ function renderFilters(){
   var bar=$("#topFilters"), prevScroll=bar.scrollLeft;
   bar.innerHTML=FILTERS.map(function(f){
     var pressed=f[0]==="baby"?isBabyFilter():(filter===f[0]);
-    return '<button class="chip'+(f[0]==="baby"?" baby-chip":"")+'" data-top-filter="'+f[0]+'" aria-pressed="'+(pressed&&!query)+'">'+escHtml(filterLabel(f))+'</button>';
+    return '<button class="chip'+(f[0]==="baby"?" baby-chip":"")+'" data-top-filter="'+f[0]+'" aria-pressed="'+pressed+'">'+escHtml(filterLabel(f))+'</button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-top-filter]"),function(b){
     b.onclick=function(){
@@ -3283,7 +3459,7 @@ function renderFilters(){
       n=BABY_DISHES.filter(function(d){return d.cats.indexOf(f[0])>=0}).length;
     else n=DISHES.filter(function(d){return d.cats.indexOf(f[0])>=0}).length;
     var sub=(f[0]==="baby-lunch"||f[0]==="baby-dinner")?' class="baby-sub"':"";
-    return '<button'+sub+' data-drawer-filter="'+f[0]+'" aria-pressed="'+(filter===f[0]&&!query)+'"><span>'+escHtml(f.length>2?filterLabel(f):f[1])+'</span><span class="n">'+n+' '+escHtml(t("dishCount"))+'</span></button>';
+    return '<button'+sub+' data-drawer-filter="'+f[0]+'" aria-pressed="'+(filter===f[0])+'"><span>'+escHtml(f.length>2?filterLabel(f):f[1])+'</span><span class="n">'+n+' '+escHtml(t("dishCount"))+'</span></button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-drawer-filter]"),function(b){
     b.onclick=function(){
@@ -3300,38 +3476,242 @@ function renderFilters(){
     };
   });
 }
-function renderGrid(){
-  var babyMode=isBabyFilter()&&!query;
-  var source;
-  if(query) source=ALL_DISHES;               /* 搜尋可以搵到BB菜，卡上有BB標籤 */
-  else if(babyMode) source=BABY_DISHES.filter(function(d){return d.meal===babyMeal});
-  else source=DISHES;                        /* 成人全部／分類唔混入BB菜 */
-  var list=source.filter(function(d){
-    if(!query&&!babyMode&&filter!=="all"&&d.cats.indexOf(filter)<0) return false;
-    if(query){
-      var catWords=FILTERS.filter(function(f){return d.cats.indexOf(f[0])>=0})
-        .map(function(f){return f[1]+" "+f[2]}).join(" ");
-      var babyWords=isBabyDish(d)
-        ?("BB餐單 BB午餐 BB晚餐 小朋友 冇調味 無調味 天然食材 menu anak makan siang anak makan malam anak tanpa bumbu bahan segar alami "+babyMealLabel(d,"zh")+" "+babyMealLabel(d,"id"))
-        :"";
-      var hay=[d.zh,d.idn,d.desc,dishDesc(d,"id"),cuisineLabel(d,"zh"),cuisineLabel(d,"id"),
-        catWords,babyWords,d.ovenZh||"",d.ovenId||"",d.level,levelLabel(d,"id"),
-        d.season,seasonLabel(d,"id"),
-        d.ing.map(function(g){return g[0]+" "+g[1]}).join(" ")].join(" ").toLowerCase();
-      var terms=query.toLowerCase().split(/\s+/).filter(function(x){return x});
-      if(!terms.every(function(term){
-        if(!/^[a-z0-9-]+$/.test(term))return hay.indexOf(term)>=0;
-        var esc=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-        return new RegExp("(^|[^a-z0-9])"+esc+"([^a-z0-9]|$)").test(hay);
-      })) return false;
-    }
-    return true;
+/* ---------- ingredient search (main bar + drawer share one query) ----------
+   材料可以用空格、半形/全形逗號、頓號分隔；結果按用到幾多樣輸入材料排序，
+   用到全部排最前，唔會因為冇一道用晒全部就出零結果。鹽糖油豉油等基本
+   調味搜尋得到，但排序以主要食材為先。搜尋範圍跟目前分類。 */
+var BASIC_SEASONING_KEYS=["salt","sugar","oil","soysauce","blackpepper"];
+var EXTRA_ING_LABELS={
+ cauliflower:["椰菜花","Kembang kol"],peas:["青豆","Kacang polong"],
+ lentil:["紅扁豆","Lentil merah"],edamame:["毛豆","Edamame"],
+ avocado:["牛油果","Alpukat"],millet:["小米","Millet"],
+ salt:["鹽","Garam"],sugar:["糖","Gula"],oil:["油","Minyak"],
+ soysauce:["豉油","Kecap asin"],blackpepper:["黑椒","Lada hitam"],
+ lobster:["龍蝦","Lobster"],crab:["蟹","Kepiting"],scallop:["帶子","Kerang simping"]
+};
+Object.keys(EXTRA_ING_LABELS).forEach(function(k){
+  ING_LABEL[k]=EXTRA_ING_LABELS[k][0]; ING_SHORT[k]=EXTRA_ING_LABELS[k][0];
+  ING_ID[k]=[EXTRA_ING_LABELS[k][1],EXTRA_ING_LABELS[k][1]];
+});
+var SEARCH_SYNONYMS={};
+Object.keys(SYNONYMS).forEach(function(k){SEARCH_SYNONYMS[k]=SYNONYMS[k]});
+Object.assign(SEARCH_SYNONYMS,{
+ "椰菜花":"cauliflower","花椰菜":"cauliflower","kembang kol":"cauliflower",
+ "青豆":"peas","kacang polong":"peas","紅扁豆":"lentil","扁豆":"lentil",
+ "lentil merah":"lentil","lentil":"lentil","毛豆":"edamame","edamame":"edamame",
+ "牛油果":"avocado","alpukat":"avocado","小米":"millet","millet":"millet",
+ "鹽":"salt","garam":"salt","salt":"salt","糖":"sugar","gula":"sugar","sugar":"sugar",
+ "油":"oil","minyak":"oil","oil":"oil",
+ "豉油":"soysauce","醬油":"soysauce","生抽":"soysauce","老抽":"soysauce",
+ "kecap asin":"soysauce","kecap":"soysauce","soy sauce":"soysauce",
+ "黑椒":"blackpepper","胡椒粉":"blackpepper","胡椒":"blackpepper",
+ "lada hitam":"blackpepper","lada":"blackpepper",
+ "西紅柿":"tomato","tomat ceri":"tomato","雞腿肉":"chicken","雞腿":"chicken",
+ "白蘿蔔":"radish","蘿蔔":"radish","洋葱":"onion","蔥花":"scallion",
+ "蒜蓉":"garlic","薑絲":"ginger","薑片":"ginger","新鮮豆腐":"tofu","硬豆腐":"tofu",
+ "瘦豬肉":"pork","瘦牛肉":"beef","牛肉扒":"beef","雞胸肉":"chicken","雞髀肉":"chicken",
+ "龍蝦":"lobster","lobster":"lobster","蟹":"crab","kepiting":"crab",
+ "帶子":"scallop","scallop":"scallop"
+});
+/* 搜尋「雞肉」包括雞翼菜、「豬肉」包括肉碎/排骨、「牛肉」包括牛肉碎、
+   「魚」包括三文魚；但搜尋「雞翼」就只搵雞翼。 */
+var SEARCH_FAMILY={chicken:["chicken","wings"],pork:["pork","porkmince","porkbone"],
+ beef:["beef","beefmince"],fish:["fish","salmon"]};
+var SEARCH_SYNONYM_KEYS=Object.keys(SEARCH_SYNONYMS)
+  .sort(function(a,b){return b.length-a.length});
+var SEARCH_STOPWORDS={};
+["炒","蒸","煮","焗","煎","炆","燉","烤","炸","滾","煲","拌","撈","的","同","和","與","及",
+ "材料","新鮮","天然","dan","dengan","untuk","bahan","segar","masak","tumis",
+ "kukus","rebus","goreng","panggang","yang"].forEach(function(w){SEARCH_STOPWORDS[w]=1});
+var SEARCH_CATEGORY_WORDS={};
+FILTERS.forEach(function(f){
+  [f[1],f[2]].forEach(function(label){
+    label.toLowerCase().split(/[\s,，、]+/).forEach(function(w){
+      if(w)SEARCH_CATEGORY_WORDS[w]=1;
+    });
   });
+});
+["bb","bb餐單","bb午餐","bb晚餐","小朋友","冇調味","無調味","天然食材","蔬菜",
+ "anak","menu","makan","siang","malam","tanpa","bumbu","alami","sayur","sup"]
+ .forEach(function(w){SEARCH_CATEGORY_WORDS[w]=1});
+
+function parseSearchQuery(raw){
+  var text=String(raw||"").toLowerCase().trim();
+  var hadSeparator=/[\s,，、;；+＋\/]/.test(text);
+  var normalized=text.replace(/[,，、;；+＋\/]+/g," ")
+    .replace(/[。．.!！?？:：()（）「」『』"']/g," ")
+    .replace(/\s+/g," ").trim();
+  var claimed=[], found=[];
+  SEARCH_SYNONYM_KEYS.forEach(function(word){
+    var w=word.toLowerCase(), from=0;
+    while(from<normalized.length){
+      var at=normalized.indexOf(w,from);
+      if(at<0)break;
+      var end=at+w.length, ok=true;
+      if(/^[a-z0-9 -]+$/.test(w)){
+        var before=at===0?"":normalized.charAt(at-1);
+        var after=end>=normalized.length?"":normalized.charAt(end);
+        if(/[a-z0-9]/.test(before)||/[a-z0-9]/.test(after))ok=false;
+      }
+      if(ok&&claimed.some(function(span){return at<span[1]&&end>span[0]}))ok=false;
+      if(ok){
+        claimed.push([at,end]);
+        found.push({key:SEARCH_SYNONYMS[word],at:at});
+      }
+      from=at+1;
+    }
+  });
+  found.sort(function(a,b){return a.at-b.at});
+  var keys=[];
+  found.forEach(function(f){if(keys.indexOf(f.key)<0)keys.push(f.key)});
+  var rest=normalized.split("").map(function(ch,i){
+    return claimed.some(function(span){return i>=span[0]&&i<span[1]})?" ":ch;
+  }).join("");
+  var leftover=[];
+  rest.split(/\s+/).forEach(function(tok){
+    tok=tok.trim();
+    if(tok&&!SEARCH_STOPWORDS[tok]&&leftover.indexOf(tok)<0)leftover.push(tok);
+  });
+  var hardTerms=[], unknown=[];
+  leftover.forEach(function(tok){
+    if(!keys.length||SEARCH_CATEGORY_WORDS[tok])hardTerms.push(tok);
+    else if(hadSeparator)unknown.push(tok);
+    /* 冇分隔符嘅剩餘字多數係菜名一部分（例如「蕃茄炒蛋」個「炒」），唔計入材料數 */
+  });
+  return {keys:keys,unknown:unknown,hardTerms:hardTerms,
+    hadSeparator:hadSeparator,normalized:normalized,
+    total:keys.length+unknown.length};
+}
+var searchKeysCache={};
+function dishSearchKeys(d){
+  if(searchKeysCache[d.id])return searchKeysCache[d.id];
+  var keys=[];
+  d.ing.forEach(function(g){
+    if(g[0]==="水"||g[0]==="暖水")return;
+    var k=ingredientKey(g[0]);
+    if(k&&keys.indexOf(k)<0)keys.push(k);
+  });
+  searchKeysCache[d.id]=keys;
+  return keys;
+}
+function searchHay(d){
+  var catWords=FILTERS.filter(function(f){return d.cats.indexOf(f[0])>=0})
+    .map(function(f){return f[1]+" "+f[2]}).join(" ");
+  var babyWords=isBabyDish(d)
+    ?("BB餐單 BB午餐 BB晚餐 小朋友 冇調味 無調味 天然食材 menu anak makan siang anak makan malam anak tanpa bumbu bahan segar alami "
+      +babyMealLabel(d,"zh")+" "+babyMealLabel(d,"id"))
+    :"";
+  return [d.zh,d.idn,d.desc,dishDesc(d,"id"),cuisineLabel(d,"zh"),cuisineLabel(d,"id"),
+    catWords,babyWords,d.ovenZh||"",d.ovenId||"",d.level,levelLabel(d,"id"),
+    d.season,seasonLabel(d,"id"),
+    d.ing.map(function(g){return g[0]+" "+g[1]}).join(" ")].join(" ").toLowerCase();
+}
+function termInHay(hay,term){
+  if(!/^[a-z0-9-]+$/.test(term))return hay.indexOf(term)>=0;
+  var esc=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return new RegExp("(^|[^a-z0-9])"+esc+"([^a-z0-9]|$)").test(hay);
+}
+function runSearch(source,parsed){
+  var results=[];
+  source.forEach(function(d,idx){
+    var dishKeys=dishSearchKeys(d);
+    var matched=parsed.keys.filter(function(k){
+      var fam=SEARCH_FAMILY[k]||[k];
+      return fam.some(function(f){return dishKeys.indexOf(f)>=0});
+    });
+    var noSpace=parsed.normalized.replace(/\s+/g,"");
+    var nameHit=noSpace.length>=2&&(
+      d.zh.toLowerCase().replace(/\s+/g,"").indexOf(noSpace)>=0||
+      d.idn.toLowerCase().indexOf(parsed.normalized)>=0);
+    if(parsed.hardTerms.length){
+      var hay=searchHay(d);
+      if(!parsed.hardTerms.every(function(term){return termInHay(hay,term)}))return;
+    }
+    if(parsed.keys.length&&!matched.length&&!nameHit)return;
+    if(!parsed.keys.length&&!parsed.hardTerms.length)return;
+    var mainMatched=matched.filter(function(k){
+      return BASIC_SEASONING_KEYS.indexOf(k)<0}).length;
+    var coreMatched=matched.filter(function(k){
+      return BASIC_SEASONING_KEYS.indexOf(k)<0&&GARNISH.indexOf(k)<0}).length;
+    results.push({d:d,idx:idx,matched:matched,mainMatched:mainMatched,
+      coreMatched:coreMatched,nameHit:nameHit});
+  });
+  results.sort(function(a,b){
+    if(!parsed.hadSeparator&&a.nameHit!==b.nameHit)return a.nameHit?-1:1;
+    if(b.mainMatched!==a.mainMatched)return b.mainMatched-a.mainMatched;
+    if(b.matched.length!==a.matched.length)return b.matched.length-a.matched.length;
+    if(b.coreMatched!==a.coreMatched)return b.coreMatched-a.coreMatched;
+    if(a.nameHit!==b.nameHit)return a.nameHit?-1:1;
+    if(a.d.time!==b.d.time)return a.d.time-b.d.time;
+    return a.idx-b.idx;
+  });
+  return results;
+}
+function searchBadgeHTML(result,parsed){
+  if(!parsed.keys.length)return "";
+  var id=isIdLang();
+  var matched=result.matched;
+  var missingKeys=parsed.keys.filter(function(k){return matched.indexOf(k)<0});
+  var missing=missingKeys.map(function(k){return ingShort(k)}).concat(parsed.unknown);
+  var all=matched.length===parsed.total&&parsed.total>0;
+  var cls=all?"ready":(missing.length===1?"almost":"part");
+  var head=id
+    ?((all?"✓ Semua bahan terpakai · ":"")+"Memakai "+matched.length+"/"+parsed.total+" bahan"
+      +(matched.length?": "+labels(matched):""))
+    :((all?"✓ 用到全部材料 · ":"")+"用到 "+matched.length+"/"+parsed.total+" 樣"
+      +(matched.length?"："+labels(matched):""));
+  var tail=missing.length
+    ?'<span class="search-missing">'+escHtml(id
+        ?("Belum terpakai: "+missing.join(", "))
+        :("未用到："+missing.join("、")))+"</span>"
+    :"";
+  return '<span class="match-badge '+cls+'">'+escHtml(head)+tail+"</span>";
+}
+function syncSearchInputs(){
+  var main=$("#mainSearch"), drawer=$("#search");
+  if(main&&document.activeElement!==main)main.value=query;
+  if(drawer&&document.activeElement!==drawer)drawer.value=query;
+  var clear=$("#mainSearchClear");
+  if(clear)clear.hidden=!(query||(main&&main.value));
+}
+function searchScopeLabel(){
+  if(isBabyFilter())return babyMealLabel({meal:babyMeal});
+  var f=FILTERS.filter(function(x){return x[0]===filter})[0];
+  if(!f||filter==="all")return isIdLang()?"Semua (dewasa)":"全部（成人）";
+  return filterLabel(f);
+}
+
+function renderGrid(){
+  var babyMode=isBabyFilter();
+  var source;
+  if(babyMode) source=BABY_DISHES.filter(function(d){return d.meal===babyMeal});
+  else if(filter==="all") source=DISHES;   /* 成人全部唔混入BB菜 */
+  else source=DISHES.filter(function(d){return d.cats.indexOf(filter)>=0});
+  var list, badgeById={}, parsed=null, allMatchCount=0;
+  if(query){
+    parsed=parseSearchQuery(query);
+    var results=runSearch(source,parsed);
+    list=results.map(function(r){
+      badgeById[r.d.id]=searchBadgeHTML(r,parsed);
+      if(parsed.total>0&&r.matched.length===parsed.total)allMatchCount++;
+      return r.d;
+    });
+  }else{
+    list=source;
+  }
   $("#babyHead").hidden=!babyMode;
   var bar=$("#activeBar");
-  if(query){ bar.hidden=false; $("#activeText").textContent=isIdLang()
-    ?("Pencarian \""+query+"\" · "+list.length+" "+t("dishCount"))
-    :("搜尋「"+query+"」· "+list.length+" 道"); }
+  $("#clearFilter").textContent=t(query?"clearSearch":"clearFilter");
+  if(query){
+    bar.hidden=false;
+    var allNote=(parsed&&parsed.total>1&&allMatchCount>0)
+      ?(isIdLang()?(" · "+allMatchCount+" memakai semua bahan")
+                  :(" · "+allMatchCount+" 道用到全部材料"))
+      :"";
+    $("#activeText").textContent=isIdLang()
+      ?("Pencarian \""+query+"\" · "+searchScopeLabel()+" · "+list.length+" "+t("dishCount")+allNote)
+      :("搜尋「"+query+"」· "+searchScopeLabel()+" · "+list.length+" 道"+allNote);
+  }
   else if(babyMode){ bar.hidden=true; }
   else if(filter!=="all"){
     var catLabel=filterLabel(FILTERS.filter(function(f){return f[0]===filter})[0]);
@@ -3349,8 +3729,9 @@ function renderGrid(){
     bindCardButtons($("#todayGrid"));
   }
   $("#noResult").hidden=list.length>0;
-  $("#grid").innerHTML=list.map(function(d){return cardHTML(d)}).join("");
+  $("#grid").innerHTML=list.map(function(d){return cardHTML(d,badgeById[d.id])}).join("");
   bindCardButtons($("#grid"));
+  syncSearchInputs();
 }
 $("#shuffleToday").onclick=function(){
   var prev=todayIds.slice().sort().join(",");
@@ -3376,14 +3757,33 @@ function toggleDish(id){
   }
   renderAll();
 }
-function doSearch(){
-  query=$("#search").value.trim(); filter="all";
+function doSearch(input){
+  query=(input?input.value:"").trim();
+  $("#search").value=query; $("#mainSearch").value=query;
   renderFilters(); renderGrid(); switchView("pick");
+  if(input&&input.blur)input.blur();
 }
-$("#searchBtn").onclick=doSearch;
-$("#search").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch()});
+function clearSearch(){
+  query=""; $("#search").value=""; $("#mainSearch").value="";
+  renderFilters(); renderGrid(); /* 保留目前分類／BB午晚餐同已揀菜式 */
+}
+$("#searchBtn").onclick=function(){doSearch($("#search"))};
+$("#search").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch($("#search"))});
+$("#mainSearchForm").addEventListener("submit",function(e){
+  e.preventDefault(); doSearch($("#mainSearch"));
+});
+[$("#mainSearch"),$("#search")].forEach(function(input){
+  input.addEventListener("input",function(){
+    query=input.value.trim();
+    renderGrid(); /* 即打即搵；範圍跟目前分類，唔郁已揀菜式 */
+  });
+});
+$("#mainSearchClear").onclick=function(){
+  clearSearch(); $("#mainSearch").focus();
+};
 $("#clearFilter").onclick=function(){
-  filter="all"; query=""; $("#search").value="";
+  if(query){clearSearch();return}
+  filter="all";
   renderFilters(); renderGrid();
 };
 function randomMeal(){
