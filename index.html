@@ -836,6 +836,49 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
   .main-search-wrap.open{animation:none}
 }
 
+/* ---------- weather + seasonal strip ---------- */
+.wx-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface2);
+  border-radius:18px;padding:11px 14px;margin:2px 0 12px}
+.wx-main{display:flex;align-items:center;gap:11px;flex:1 1 260px;min-width:0}
+.wx-icon{flex:0 0 auto;width:38px;height:40px;display:flex;align-items:center;justify-content:center}
+.wx-icon svg{width:36px;height:38px;display:block}
+.wx-text{min-width:0;line-height:1.45}
+.wx-text b{display:block;font-size:1rem;color:var(--green)}
+.wx-text span{display:block;font-size:.9rem;color:var(--ink)}
+.wx-text small{display:block;font-size:.78rem;color:var(--muted)}
+.wx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.wx-actions button{border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;font-size:.9rem}
+#wxToggle{border:1px solid var(--green);background:var(--surface);color:var(--green)}
+#wxToggle[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+#seasonToggle{border:1px solid #e5b98f;background:var(--warm);color:#9a4a12}
+.season-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.season-head{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.season-head b{font-size:1.08rem;color:var(--green)}
+.season-head span{color:var(--muted);font-size:.9rem}
+.season-months{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.season-months button{border:0;background:var(--chip);border-radius:999px;padding:7px 12px;
+  font-weight:700;min-height:38px;font-size:.9rem;color:var(--muted)}
+.season-months button[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+.season-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.season-group-name{flex:0 0 44px;font-weight:700;color:var(--muted);font-size:.9rem}
+.season-chip{border:1px solid #cfe0c2;background:var(--surface2);color:var(--green);
+  border-radius:999px;padding:8px 14px;font-weight:700;min-height:42px}
+.season-chip small{font-weight:700;opacity:.75;margin-left:6px}
+.season-chip:active{background:#dcebd0}
+.season-foot{color:var(--muted);line-height:1.6;font-size:.88rem;margin:10px 0 0}
+.season-empty{color:var(--muted);line-height:1.6;margin:6px 0}
+.rec-badge{display:block;margin:0 10px 9px;border-radius:10px;padding:5px 8px;
+  background:var(--surface2);color:var(--green);font-weight:700;line-height:1.4;font-size:.78rem}
+body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
+@media(max-width:640px){
+  .wx-strip{padding:10px 12px;gap:9px}
+  .wx-main{flex-basis:100%}
+  .wx-actions{margin-left:0}
+  .wx-actions button{flex:1 1 auto}
+  .season-group-name{flex-basis:38px}
+}
+
 </style>
 </head>
 
@@ -866,6 +909,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
         <button data-drawer-nav="menu"><span id="drawerMenuLabel">今晚餐單</span><span class="drawer-badge" id="navCount" hidden>0</span></button>
         <button data-drawer-nav="pantry"><span id="drawerPantryLabel">我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
         <button id="drawerRandom"><span id="drawerRandomLabel">幫我配一餐</span><span class="n" id="drawerRandomMeta">肉＋菜＋湯</span></button>
+        <button id="drawerWxSeason"><span id="drawerWxSeasonLabel">天氣／當造食材</span><span class="n" id="drawerWxSeasonMeta">今個月</span></button>
         <button data-drawer-nav="home"><span id="drawerHomeLabel">屋企紀錄／常備材料</span><span class="drawer-badge" id="homeCount" hidden>0</span></button>
         <button data-drawer-nav="home" data-home-target="bbRecordPanel"><span id="drawerBbRecordLabel">BB食材紀錄</span><span class="n" id="bbRecordMeta">已試／唔食</span></button>
         <button data-drawer-nav="helper"><span id="drawerHelperLabel">姐姐版（印尼文）</span><span class="n">Masak</span></button>
@@ -975,6 +1019,22 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
       </div>
     </form>
     <nav class="filters filterbar" id="topFilters" aria-label="菜式分類"></nav>
+    <section class="wx-strip" id="wxStrip" aria-label="香港天氣同當造食材">
+      <div class="wx-main">
+        <span class="wx-icon" id="wxIcon" aria-hidden="true"></span>
+        <div class="wx-text"><b id="wxTitle">香港天氣載入緊…</b><span id="wxReason"></span><small id="wxSource"></small></div>
+      </div>
+      <div class="wx-actions">
+        <button type="button" id="wxToggle" aria-pressed="true">跟天氣推介：開</button>
+        <button type="button" id="seasonToggle" aria-expanded="false" aria-controls="seasonPanel">今個月當造</button>
+      </div>
+    </section>
+    <div class="season-panel" id="seasonPanel" hidden>
+      <div class="season-head"><b id="seasonTitle"></b><span id="seasonNote"></span></div>
+      <div class="season-months" id="seasonMonths" role="group" aria-label="月份"></div>
+      <div id="seasonChips"></div>
+      <p class="season-foot" id="seasonFoot"></p>
+    </div>
     <div class="baby-head" id="babyHead" hidden>
       <h2 id="babyTitle">BB餐單 · 3.5歲小朋友</h2>
       <p id="babyIntro">每道係<strong>完整一餐、1 名小朋友份量</strong>：主食＋蛋白質＋蔬菜／生果。<strong>完全唔落調味料</strong>，只用天然新鮮食材。揀好照樣可以 WhatsApp 傳連結畀姐姐。</p>
@@ -2239,14 +2299,444 @@ function stapleOverlap(d){
   if(!homeState.staple.length)return 0;
   return dishKeysOf(d).filter(function(k){return homeState.staple.indexOf(k)>=0}).length;
 }
+/* ---------- weather + seasonal recommendations ----------
+   Hong Kong weather comes from the Hong Kong Observatory open data
+   (current readings + local forecast). No location is requested: the
+   default is Hong Kong. If the live data cannot be loaded, the page
+   says so plainly and falls back to a month-based seasonal guess,
+   never dressed up as live weather. Seasonal ingredients are a
+   Hong Kong month table; tapping one searches dishes using it in the
+   current scope (adult, or the current BB meal). */
+var WX_KEY="meal-picker-weather-v1";
+var weatherOn=true;
+try{
+  if(typeof window!=="undefined"&&window.localStorage){
+    var wxSaved=window.localStorage.getItem(WX_KEY);
+    if(wxSaved==="off")weatherOn=false;
+  }
+}catch(e){}
+function hkNowParts(){
+  try{
+    var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Hong_Kong",
+      year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit",hour12:false})
+      .formatToParts(new Date()), out={};
+    parts.forEach(function(p){out[p.type]=p.value});
+    return {year:+out.year,month:+out.month,day:+out.day,hour:+out.hour%24,minute:out.minute};
+  }catch(e){
+    var d=new Date();
+    return {year:d.getFullYear(),month:d.getMonth()+1,day:d.getDate(),hour:d.getHours(),
+      minute:(d.getMinutes()<10?"0":"")+d.getMinutes()};
+  }
+}
+var seasonMonth=hkNowParts().month;
+var seasonPanelOpen=false, todayTouched=false;
+/* [ingredient key, group v=veg f=fruit s=seafood, suitable for BB dishes] */
+var SEASONAL={
+ 1:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["carrot","v",1],["broccoli","v",1],["cauliflower","v",1],["pear","f",1],["fish","s",1]],
+ 2:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["cabbage","v",1],["carrot","v",1],["broccoli","v",1],["apple","f",1],["fish","s",1]],
+ 3:[["choysum","v",1],["spinach","v",1],["greenbean","v",1],["fuzzymelon","v",1],["cucumber","v",1],["tomato","v",1],["broccoli","v",1],["pear","f",1],["shrimp","s",1]],
+ 4:[["morningglory","v",0],["greenbean","v",1],["fuzzymelon","v",1],["cucumber","v",1],["tomato","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1]],
+ 5:[["morningglory","v",0],["cucumber","v",1],["fuzzymelon","v",1],["wintermelon","v",1],["eggplant","v",0],["corn","v",1],["pineapple","f",0],["squid","s",0]],
+ 6:[["wintermelon","v",1],["fuzzymelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1]],
+ 7:[["wintermelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["pumpkin","v",1],["corn","v",1],["pineapple","f",0],["squid","s",0]],
+ 8:[["wintermelon","v",1],["oldcucumber","v",0],["pumpkin","v",1],["eggplant","v",0],["greenbean","v",1],["papaya","f",0],["pineapple","f",0],["shrimp","s",1]],
+ 9:[["pumpkin","v",1],["lotus","v",0],["choysum","v",1],["greenbean","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["fish","s",1],["shrimp","s",1]],
+ 10:[["choysum","v",1],["kailan","v",0],["lotus","v",0],["pumpkin","v",1],["spinach","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["pear","f",1],["fish","s",1]],
+ 11:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["lotus","v",0],["sweetpotato","v",1],["pear","f",1],["fish","s",1]],
+ 12:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["carrot","v",1],["broccoli","v",1],["cauliflower","v",1],["pear","f",1],["fish","s",1]]
+};
+function seasonalEntries(month){return SEASONAL[month]||[]}
+function seasonalKeysFor(d){
+  var month=hkNowParts().month, keys=dishKeysOf(d), out=[];
+  seasonalEntries(month).forEach(function(en){
+    if(keys.indexOf(en[0])<0)return;
+    if(isBabyDish(d)){
+      if(!en[2])return;
+      if(homeState.bbAvoid.indexOf(en[0])>=0||homeState.bbAllergy.indexOf(en[0])>=0)return;
+    }
+    out.push(en[0]);
+  });
+  return out;
+}
+function seasonalBoost(d){
+  var n=seasonalKeysFor(d).length;
+  return n?Math.min(1+0.35*n,1.7):1;
+}
+/* Month-based fallback modes, used only when live weather is missing. */
+function fallbackModes(month){
+  var m={hot:false,humid:false,cold:false,cool:false,dry:false,rain:false,fallback:true};
+  if(month>=6&&month<=9){m.hot=true;m.humid=true}
+  else if(month===12||month<=2){m.cold=true;m.dry=true}
+  else if(month>=3&&month<=5){m.humid=true}
+  else{m.cool=true;m.dry=true}
+  return m;
+}
+var wxState={status:"loading",temp:null,humidity:null,rainMm:null,icon:null,
+  rainNow:false,rainLikely:false,updated:"",modes:fallbackModes(hkNowParts().month)};
+function classifyWeather(w){
+  var m={hot:false,humid:false,cold:false,cool:false,dry:false,rain:false,fallback:false};
+  if(w.temp!=null){
+    if(w.temp>=28)m.hot=true;
+    else if(w.temp<=16)m.cold=true;
+    else if(w.temp<=20)m.cool=true;
+  }
+  if(w.humidity!=null){
+    if(w.humidity>=82)m.humid=true;
+    if(w.humidity<=55)m.dry=true;
+  }
+  var rainIcons=[53,54,62,63,64,65];
+  if((w.rainMm!=null&&w.rainMm>0)||rainIcons.indexOf(w.icon)>=0||w.rainLikely)m.rain=true;
+  if(w.icon===90)m.hot=true;
+  if(w.icon===92)m.cool=true;
+  if(w.icon===93)m.cold=true;
+  if(w.icon===81)m.dry=true;
+  if(w.icon===82)m.humid=true;
+  return m;
+}
+var MELON_KEYS=["wintermelon","fuzzymelon","oldcucumber","cucumber","chayote"];
+var RICH_WX_KEYS=["cheese","butter","coconutmilk","currypaste","kimchi","gochujang","peanut","cashew"];
+var SPICY_KEYS=["chili","gochujang","currypaste","tomyumpaste"];
+var FRESH_KEYS=["fish","shrimp","squid","salmon","basil","mint","coriander","lemongrass","limeleaf","morningglory","lettuce","beansprout"];
+var PANTRY_KEYS=["tofu","egg","potato","pumpkin","cabbage","carrot","onion","sweetpotato","shiitake","driedcabbage","seaweedsoup","woodear","lentil","millet","rice","pasta"];
+var DRY_KEYS=["pear","apple","papaya","yam","lotus","watercress","driedcabbage"];
+function weatherScore(d,modes){
+  var keys=dishKeysOf(d), cats=d.cats||[], name=d.zh||"";
+  function hasKey(list){return list.some(function(k){return keys.indexOf(k)>=0})}
+  function hasCat(c){return cats.indexOf(c)>=0}
+  var score=1, reasons=[];
+  function add(delta,zh,idn,prio){score+=delta;if(delta>0.12&&zh)reasons.push({p:prio||delta,zh:zh,id:idn})}
+  var soup=hasCat("soup")||/湯|粥/.test(name);
+  var salad=/涼拌|沙律|生菜包/.test(name);
+  var stew=/燉|炆|煲|滷|燜/.test(name);
+  var fried=/煎|炸/.test(name);
+  if(modes.hot||modes.humid){
+    if(hasKey(MELON_KEYS))add(soup?0.75:0.55,soup?"瓜類湯，清淡啲":"瓜類，清淡啲",
+      soup?"Sup kundur, lebih ringan":"Kundur, lebih ringan",0.8);
+    if(salad)add(0.5,"涼拌，熱天啱食","Hidangan dingin, cocok saat panas",0.75);
+    if(hasKey(["fish","salmon"])&&(/蒸/.test(name)||hasCat("steamoven")))
+      add(0.45,"蒸魚，清淡啲","Ikan kukus, lebih ringan",0.7);
+    if(hasCat("veg")&&!hasKey(RICH_WX_KEYS))add(0.22,"蔬菜豆腐蛋，清淡啲","Sayur/tahu/telur, lebih ringan",0.4);
+    if(hasKey(["tomato","lettuce","beansprout","tofu"]))add(0.18,"清淡啲","Lebih ringan",0.3);
+    if(hasKey(RICH_WX_KEYS))score-=0.4;
+    if(hasKey(SPICY_KEYS))score-=0.25;
+    if(fried)score-=0.3;
+  }
+  if(modes.cold||modes.cool){
+    var f=modes.cold?1:0.55;
+    if(soup)add(0.5*f,"熱湯，凍天啱食","Sup panas, cocok saat dingin",0.8);
+    if(stew)add(0.45*f,"燉菜，凍天啱食","Masakan rebus lama, cocok saat dingin",0.75);
+    if(hasCat("steamoven"))add(0.35*f,"蒸焗爐菜，唔使睇火","Oven kukus, tidak perlu dijaga",0.6);
+    if(hasKey(["pumpkin","sweetpotato","potato","porkbone","beef","ginger"]))
+      add(0.2*f,"凍天推介","Cocok saat dingin",0.35);
+    if(salad)score-=0.4*f;
+  }
+  if(modes.rain){
+    var staple=typeof stapleOverlap==="function"?stapleOverlap(d):0;
+    if(staple>=2)add(0.5,"落雨：用到屋企常備材料","Hujan: memakai bahan pokok rumah",0.8);
+    else if(staple===1)add(0.25,"落雨：用到常備材料","Hujan: memakai bahan pokok",0.5);
+    if(!hasKey(FRESH_KEYS)&&hasKey(PANTRY_KEYS))
+      add(0.35,"落雨：唔使買新鮮海鮮／香草","Hujan: tidak perlu beli seafood/rempah segar",0.65);
+    if(hasKey(["fish","shrimp","squid","salmon"]))score-=0.45;
+    if(hasKey(["basil","mint","lemongrass","limeleaf","morningglory"]))score-=0.2;
+  }
+  if(modes.dry){
+    if(soup)add(0.4,"乾燥：湯水排前啲","Kering: sup didahulukan",0.7);
+    if(hasKey(DRY_KEYS))add(0.3,"乾燥：雪梨蘋果類排前啲","Kering: pir/apel didahulukan",0.6);
+    if(hasKey(SPICY_KEYS)||fried)score-=0.15;
+  }
+  score=Math.max(0.5,Math.min(2.3,score));
+  reasons.sort(function(a,b){return b.p-a.p});
+  return {score:score,reason:reasons.length?reasons[0]:null};
+}
+function recBoost(d){
+  var w=weatherOn?weatherScore(d,wxState.modes).score:1;
+  return w*seasonalBoost(d);
+}
+function recReasonText(d){
+  var id=isIdLang(), bits=[];
+  var sKeys=seasonalKeysFor(d);
+  if(sKeys.length)bits.push((id?"Musim: ":"當造：")+ingShort(sKeys[0]));
+  if(weatherOn){
+    var ws=weatherScore(d,wxState.modes);
+    if(ws.reason&&ws.score>=1.18)bits.push(id?ws.reason.id:ws.reason.zh);
+  }
+  return bits.join(" · ");
+}
+function recBadgeHTML(d){
+  var txt=recReasonText(d);
+  if(!txt)return "";
+  return '<span class="rec-badge">'+escHtml(txt)+"</span>";
+}
+var WX_ICON_LABEL={
+ 50:["天晴","Cerah"],51:["間中有陽光","Kadang cerah"],52:["短暫陽光","Cerah sebentar"],
+ 53:["陽光間中有驟雨","Cerah, kadang hujan"],54:["短暫陽光有驟雨","Cerah sebentar, hujan"],
+ 60:["多雲","Berawan"],61:["密雲","Mendung"],62:["微雨","Hujan ringan"],63:["有雨","Hujan"],
+ 64:["大雨","Hujan deras"],65:["雷暴","Badai petir"],70:["天色良好","Cuaca baik"],
+ 71:["天色良好","Cuaca baik"],72:["天色良好","Cuaca baik"],73:["天色良好","Cuaca baik"],
+ 74:["天色良好","Cuaca baik"],75:["天色良好","Cuaca baik"],76:["天色良好","Cuaca baik"],
+ 77:["天色良好","Cuaca baik"],80:["大風","Berangin"],81:["乾燥","Kering"],82:["潮濕","Lembap"],
+ 83:["有霧","Berkabut"],84:["薄霧","Kabut tipis"],85:["煙霞","Berkabut asap"],
+ 90:["酷熱","Sangat panas"],91:["和暖","Hangat"],92:["清涼","Sejuk"],93:["寒冷","Dingin"]
+};
+function wxIconSvg(modes){
+  var sun='<circle cx="17" cy="15" r="6" fill="#f2a93b"/><g stroke="#f2a93b" stroke-width="2.4" stroke-linecap="round"><path d="M17 3v3M17 24v3M5 15h3M26 15h3M8.5 6.5l2 2M23.5 21.5l2 2M25.5 6.5l-2 2M10.5 21.5l-2 2"/></g>';
+  var cloud='<path d="M10 27a6 6 0 1 1 1.2-11.9A8 8 0 0 1 26.6 18 5.5 5.5 0 0 1 25 27z" fill="#b9c8b4"/>';
+  var rain='<g stroke="#4a90c4" stroke-width="2.6" stroke-linecap="round"><path d="M12 30l-1.5 4M19 30l-1.5 4M26 30l-1.5 4"/></g>';
+  var inner;
+  if(modes.rain)inner=cloud+rain;
+  else if(modes.hot)inner=sun;
+  else if(modes.cold||modes.cool)inner=cloud+'<g stroke="#4a90c4" stroke-width="2.2" stroke-linecap="round"><path d="M13 31v5M10.5 33.5h5M23 31v5M20.5 33.5h5"/></g>';
+  else if(modes.dry)inner=sun+cloud;
+  else inner=sun+cloud;
+  return '<svg viewBox="0 0 36 38" aria-hidden="true" focusable="false">'+inner+"</svg>";
+}
+function wxModeReason(){
+  var id=isIdLang(), m=wxState.modes, bits=[];
+  if(m.hot||m.humid)bits.push(id
+    ?"Panas/lembap: hidangan ringan, sup kundur, ikan kukus, dan hidangan dingin didahulukan; gorengan dan bumbu berat di belakang."
+    :"熱同潮濕：清淡啲，瓜類湯、蒸魚、涼拌排前，煎炸濃味排後。");
+  if(m.cold)bits.push(id
+    ?"Dingin: sup panas, masakan rebus, dan oven kukus didahulukan."
+    :"凍：熱湯、燉菜同蒸焗爐菜排前啲。");
+  else if(m.cool)bits.push(id
+    ?"Sejuk: sup panas dan masakan oven kukus didahulukan."
+    :"清涼：熱湯同蒸焗爐菜排前啲。");
+  if(m.rain)bits.push(id
+    ?"Hujan: bahan pokok rumah dan hidangan tanpa seafood/rempah segar didahulukan."
+    :"落雨：優先屋企常備材料，唔使買新鮮海鮮／香草嘅菜排前。");
+  if(m.dry&&!m.cold)bits.push(id
+    ?"Kering: sup dan hidangan pir/apel didahulukan."
+    :"乾燥：湯水同雪梨、蘋果類菜式排前啲。");
+  if(!bits.length)bits.push(id
+    ?"Cuaca sedang: rekomendasi mengikuti bahan musim dan selera rumah."
+    :"天氣溫和：按當造材料同屋企口味推介。");
+  return bits.join(" ");
+}
+function fmtWxUpdated(iso){
+  var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso||"");
+  if(!m)return "";
+  return isIdLang()
+    ?(m[3]+"/"+m[2]+" "+m[4]+":"+m[5])
+    :(parseInt(m[2],10)+"月"+parseInt(m[3],10)+"日 "+m[4]+":"+m[5]);
+}
+function renderWeatherStrip(){
+  var strip=typeof document!=="undefined"?document.querySelector("#wxStrip"):null;
+  if(!strip)return;
+  var id=isIdLang();
+  strip.setAttribute("aria-label",id?"Cuaca Hong Kong dan bahan musim":"香港天氣同當造食材");
+  document.querySelector("#wxIcon").innerHTML=wxIconSvg(wxState.modes);
+  var title="", reason="", source="";
+  if(wxState.status==="live"){
+    var label=WX_ICON_LABEL[wxState.icon];
+    title=(id?"Hong Kong ":"香港 ")
+      +(wxState.temp!=null?Math.round(wxState.temp)+"°C":"")
+      +(wxState.humidity!=null?(id?" · kelembapan ":" · 濕度 ")+Math.round(wxState.humidity)+"%":"")
+      +(label?" · "+(id?label[1]:label[0]):"")
+      +(wxState.rainLikely&&!wxState.rainNow?(id?" · mungkin hujan":" · 預測有雨"):"");
+    source=(id?"Sumber: Hong Kong Observatory":"資料：香港天文台")
+      +(wxState.updated?(id?" · diperbarui ":" · 更新 ")+fmtWxUpdated(wxState.updated):"");
+  }else if(wxState.status==="loading"){
+    title=id?"Memuat cuaca Hong Kong…":"香港天氣載入緊…";
+    source=id?"Sementara memakai rekomendasi musim bulan ini.":"暫時用月份季節推介。";
+  }else{
+    title=id?"Cuaca Hong Kong belum bisa diperbarui":"未能更新香港即時天氣";
+    source=id
+      ?"Memakai rekomendasi musim bulan ini (bukan cuaca langsung)."
+      :"用月份季節推介（唔係即時天氣）。";
+  }
+  reason=weatherOn?wxModeReason()
+    :(id?"Rekomendasi cuaca dimatikan; kembali ke rekomendasi biasa (label musim tetap ada)."
+        :"已關閉跟天氣推介，返原本推介（當造標示保留）。");
+  document.querySelector("#wxTitle").textContent=title;
+  document.querySelector("#wxReason").textContent=reason;
+  document.querySelector("#wxSource").textContent=source;
+  var toggle=document.querySelector("#wxToggle");
+  toggle.setAttribute("aria-pressed",String(weatherOn));
+  toggle.textContent=id
+    ?("Ikuti cuaca: "+(weatherOn?"nyala":"mati"))
+    :("跟天氣推介："+(weatherOn?"開":"關"));
+  var seasonBtn=document.querySelector("#seasonToggle");
+  seasonBtn.setAttribute("aria-expanded",String(seasonPanelOpen));
+  var nowMonth=hkNowParts().month;
+  seasonBtn.textContent=id
+    ?("Bahan musim bulan "+nowMonth+(seasonPanelOpen?" ⌃":" ⌄"))
+    :(nowMonth+"月當造"+(seasonPanelOpen?" ⌃":" ⌄"));
+  renderSeasonalPanel();
+}
+var MONTH_NAMES_ID=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function renderSeasonalPanel(){
+  var panel=typeof document!=="undefined"?document.querySelector("#seasonPanel"):null;
+  if(!panel)return;
+  panel.hidden=!seasonPanelOpen;
+  if(!seasonPanelOpen)return;
+  var id=isIdLang();
+  var babyMode=typeof isBabyFilter==="function"&&isBabyFilter();
+  var nowMonth=hkNowParts().month;
+  document.querySelector("#seasonTitle").textContent=id
+    ?("Bahan musim Hong Kong · bulan "+seasonMonth)
+    :("香港當造食材 · "+seasonMonth+"月");
+  document.querySelector("#seasonNote").textContent=id
+    ?"Tekan bahan untuk mencari hidangan yang memakainya."
+    :"撳材料即刻搜尋用到佢嘅菜式。";
+  document.querySelector("#seasonMonths").innerHTML=
+    [1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){
+      return '<button type="button" data-season-month="'+m+'" aria-pressed="'+(m===seasonMonth)+'">'
+        +(id?MONTH_NAMES_ID[m-1]:(m+"月"))+"</button>";
+    }).join("");
+  Array.prototype.forEach.call(panel.querySelectorAll("[data-season-month]"),function(b){
+    b.onclick=function(){seasonMonth=+b.getAttribute("data-season-month");renderSeasonalPanel()};
+  });
+  var scope=babyMode
+    ?BABY_DISHES.filter(function(d){return d.meal===babyMeal})
+    :DISHES;
+  function scopeCount(key){
+    return scope.filter(function(d){return dishKeysOf(d).indexOf(key)>=0}).length;
+  }
+  var entries=seasonalEntries(seasonMonth).filter(function(en){
+    if(babyMode){
+      if(!en[2])return false;
+      if(homeState.bbAvoid.indexOf(en[0])>=0||homeState.bbAllergy.indexOf(en[0])>=0)return false;
+    }
+    return scopeCount(en[0])>0;
+  });
+  var groups=[["v",id?"Sayur":"蔬菜"],["f",id?"Buah":"生果"],["s",id?"Seafood":"海鮮"]];
+  var html=groups.map(function(g){
+    var items=entries.filter(function(en){return en[1]===g[0]});
+    if(!items.length)return "";
+    return '<div class="season-group"><span class="season-group-name">'+escHtml(g[1])+"</span>"
+      +items.map(function(en){
+        var n=scopeCount(en[0]);
+        return '<button type="button" class="season-chip" data-season-key="'+en[0]+'">'
+          +escHtml(ingShort(en[0]))
+          +'<small>'+n+" "+escHtml(id?"hidangan":"道")+"</small></button>";
+      }).join("")+"</div>";
+  }).join("");
+  document.querySelector("#seasonChips").innerHTML=html
+    ||'<p class="season-empty">'+escHtml(id
+      ?"Tidak ada bahan musim yang dipakai hidangan pada kategori ini."
+      :"目前分類冇菜式用到呢個月嘅當造材料。")+"</p>";
+  Array.prototype.forEach.call(panel.querySelectorAll("[data-season-key]"),function(b){
+    b.onclick=function(){searchSeasonalIngredient(b.getAttribute("data-season-key"))};
+  });
+  document.querySelector("#seasonFoot").textContent=(babyMode
+    ?(id?"Hanya bahan alami yang dipakai makanan anak dan tidak ada di daftar tidak makan/dugaan alergi. Tanpa bumbu sama sekali. "
+        :"只顯示BB菜用到、又唔喺唔食／疑似過敏清單嘅天然材料；完全唔落調味料。")
+    :"")
+    +(id
+      ?"Bahan musim umumnya lebih mudah didapat pada musimnya; ini bukan harga langsung supermarket. Rekomendasi dihitung dari bulan ini ("+nowMonth+"); bulan lain hanya untuk dilihat."
+      :"當造材料一般喺季節內較易買到，唔係超市即時價。推介按今個月（"+nowMonth+"月）計；睇其他月份只係參考。");
+}
+function searchSeasonalIngredient(key){
+  var term=ingShort(key);
+  if(!(typeof isBabyFilter==="function"&&isBabyFilter()))filter="all";
+  query=term;
+  var main=document.querySelector("#mainSearch"), drawer=document.querySelector("#search");
+  if(main)main.value=term;
+  if(drawer)drawer.value=term;
+  seasonPanelOpen=false;
+  renderFilters(); renderGrid(); switchView("pick"); renderWeatherStrip();
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}
+  toast(isIdLang()
+    ?("Mencari hidangan dengan "+term+" · "+searchScopeLabel())
+    :("搜尋用到「"+term+"」嘅菜式 · "+searchScopeLabel()));
+}
+function refreshRecommendations(){
+  if(!todayTouched&&typeof pickToday==="function")todayIds=pickToday();
+  if(typeof pairSlots!=="undefined"&&pairSlots.length&&typeof generatePair==="function")generatePair();
+  if(typeof renderGrid==="function")renderGrid();
+  if(typeof renderPair==="function")renderPair();
+}
+function setWeatherOn(on){
+  weatherOn=!!on;
+  try{window.localStorage.setItem(WX_KEY,weatherOn?"on":"off")}catch(e){}
+  todayTouched=false;
+  refreshRecommendations();
+  renderWeatherStrip();
+  toast(isIdLang()
+    ?(weatherOn?"Rekomendasi mengikuti cuaca Hong Kong.":"Rekomendasi cuaca dimatikan.")
+    :(weatherOn?"已開跟天氣推介。":"已關閉跟天氣推介，返原本推介。"));
+}
+function fetchJsonWithTimeout(url,ms){
+  var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},ms):null;
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    if(timer)clearTimeout(timer);
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  },function(err){if(timer)clearTimeout(timer);throw err});
+}
+function initWeather(){
+  renderWeatherStrip();
+  if(typeof linkMode!=="undefined"&&linkMode)return; /* sister menu link: leave it alone */
+  if(typeof fetch!=="function"){wxState.status="failed";renderWeatherStrip();return}
+  var base="https://data.weather.gov.hk/weatherAPI/opendata/weather.php";
+  var current=fetchJsonWithTimeout(base+"?dataType=rhrread&lang=tc",7000)
+    .catch(function(){return null});
+  var forecast=fetchJsonWithTimeout(base+"?dataType=flw&lang=tc",7000)
+    .catch(function(){return null});
+  Promise.all([current,forecast]).then(function(res){
+    var cur=res[0], flw=res[1];
+    if(!cur||!cur.temperature||!Array.isArray(cur.temperature.data)||!cur.temperature.data.length){
+      wxState.status="failed";
+      wxState.modes=fallbackModes(hkNowParts().month);
+      renderWeatherStrip();
+      return;
+    }
+    var tempRow=cur.temperature.data.filter(function(r){return r.place==="香港天文台"})[0]
+      ||cur.temperature.data[0];
+    var humRow=cur.humidity&&Array.isArray(cur.humidity.data)?cur.humidity.data[0]:null;
+    var rainMax=null;
+    if(cur.rainfall&&Array.isArray(cur.rainfall.data)){
+      cur.rainfall.data.forEach(function(r){
+        if(typeof r.max==="number"&&(rainMax==null||r.max>rainMax))rainMax=r.max;
+      });
+    }
+    var forecastText=flw?String(flw.forecastDesc||""):"";
+    wxState.temp=typeof tempRow.value==="number"?tempRow.value:null;
+    wxState.humidity=humRow&&typeof humRow.value==="number"?humRow.value:null;
+    wxState.rainMm=rainMax;
+    wxState.icon=Array.isArray(cur.icon)&&cur.icon.length?cur.icon[0]:null;
+    wxState.rainNow=rainMax!=null&&rainMax>0;
+    wxState.rainLikely=/雨|雷暴/.test(forecastText)&&!/無雨|冇雨/.test(forecastText);
+    wxState.updated=cur.updateTime||(cur.temperature&&cur.temperature.recordTime)||"";
+    wxState.modes=classifyWeather(wxState);
+    wxState.status="live";
+    renderWeatherStrip();
+    if(weatherOn)refreshRecommendations();
+  }).catch(function(){
+    wxState.status="failed";
+    wxState.modes=fallbackModes(hkNowParts().month);
+    renderWeatherStrip();
+  });
+}
+if(typeof document!=="undefined"&&document.querySelector("#wxToggle")){
+  document.querySelector("#wxToggle").onclick=function(){setWeatherOn(!weatherOn)};
+  document.querySelector("#seasonToggle").onclick=function(){
+    seasonPanelOpen=!seasonPanelOpen;
+    renderWeatherStrip();
+  };
+  var drawerWx=document.querySelector("#drawerWxSeason");
+  if(drawerWx)drawerWx.onclick=function(){
+    seasonPanelOpen=true;
+    seasonMonth=hkNowParts().month;
+    switchView("pick");
+    renderWeatherStrip();
+    setTimeout(function(){
+      var el=document.querySelector("#wxStrip");
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    },60);
+  };
+}
+
 /* Recommendation weight: favourites / helper-cooks-well / staple ingredients
-   get a gentle boost, capped so the same dishes do not always come back. */
+   get a gentle boost, capped so the same dishes do not always come back.
+   Weather (when on) and in-season ingredients multiply in gently. */
 function dishWeight(d){
   var w=1;
   if(homeState.fav.indexOf(d.id)>=0)w+=1.3;
   if(homeState.good.indexOf(d.id)>=0)w+=1.3;
   w+=Math.min(stapleOverlap(d),3)*0.4;
-  return w;
+  return w*recBoost(d);
 }
 function weightedOrder(list,weightFn){
   return list.map(function(d){
@@ -2559,6 +3049,8 @@ function analyze(){
   .sort(function(a,b){
     if(a.missing.length!==b.missing.length) return a.missing.length-b.missing.length;
     if(b.used.length!==a.used.length) return b.used.length-a.used.length;
+    var rb=recBoost(b.d)-recBoost(a.d);
+    if(Math.abs(rb)>0.01) return rb;
     return a.d.time-b.d.time;
   });
 }
@@ -2566,7 +3058,7 @@ function labels(keys,lang){
   return keys.map(function(k){return ingShort(k,lang)}).join(isIdLang(lang)?", ":"、");
 }
 
-function cardHTML(d,badgeHTML){
+function cardHTML(d,badgeHTML,reasonHTML){
   var added=selected.indexOf(d.id)>=0;
   var cuisine=cuisineOf(d);
   var name=dishName(d);
@@ -2579,6 +3071,7 @@ function cardHTML(d,badgeHTML){
     +'<span class="thumb-name">'+escHtml(name)+'</span>'
     +(badgeHTML||"")
     +marksBadgeHTML(d)
+    +(reasonHTML||"")
     +'</button>'
     +'<button class="thumb-add" data-toggle="'+d.id+'" aria-pressed="'+added+'" aria-label="'+escHtml(isIdLang()?((added?"Hapus dari menu":"Tambah ke menu")+": "+name):((added?"拎走":"加入餐單")+"："+name))+'">'+(added?"✓":"＋")+'</button>'
     +'</article>';
@@ -2907,6 +3400,11 @@ function renderChrome(){
   var tpb=$("#todayPairBtn"); if(tpb)tpb.textContent=siteLang==="id"?"Menu Sekali Tekan":"一鍵配餐";
   var brb=$("#babyRecordBtn"); if(brb)brb.textContent=siteLang==="id"?"Catatan Bahan Anak":"BB食材紀錄";
   setText("#drawerRandomMeta","randomMeta"); setText("#drawerHelperLabel","helperPage");
+  var dwl=$("#drawerWxSeasonLabel");
+  if(dwl)dwl.textContent=siteLang==="id"?"Cuaca / Bahan Musim":"天氣／當造食材";
+  var dwm=$("#drawerWxSeasonMeta");
+  if(dwm)dwm.textContent=siteLang==="id"?("bulan "+hkNowParts().month):(hkNowParts().month+"月");
+  if(typeof renderWeatherStrip==="function")renderWeatherStrip();
   setText("#waTitle","waTitle"); setText("#waSavedLabel","waSaved"); setText("#waHint","waHint");
   $("#waPhoneInput").setAttribute("aria-label",t("waPhoneAria"));
   setText("#waDeleteBtn","deletePhone");
@@ -4117,6 +4615,7 @@ function searchScopeLabel(){
 }
 
 function renderGrid(){
+  if(typeof renderSeasonalPanel==="function")renderSeasonalPanel();
   var babyMode=isBabyFilter();
   var source;
   if(babyMode) source=BABY_DISHES.filter(function(d){return d.meal===babyMeal});
@@ -4133,10 +4632,16 @@ function renderGrid(){
     });
   }else{
     list=source;
-    if(babyMode&&homeState.bbAvoid.concat(homeState.bbAllergy).length){
-      list=source.slice().sort(function(a,b){
-        return (bbAvoidHit(a).length?1:0)-(bbAvoidHit(b).length?1:0);
-      });
+    if(babyMode){
+      /* BB推介排序：唔食／疑似過敏永遠排最後，其餘跟天氣同當造排前，
+         但 24 道全部照顯示，唔會少咗 */
+      list=source.map(function(d,i){return {d:d,i:i}}).sort(function(a,b){
+        var av=(bbAvoidHit(a.d).length?1:0)-(bbAvoidHit(b.d).length?1:0);
+        if(av)return av;
+        var rb=recBoost(b.d)-recBoost(a.d);
+        if(Math.abs(rb)>0.01)return rb;
+        return a.i-b.i;
+      }).map(function(x){return x.d});
     }
   }
   var bpb=$("#babyPairBtn");
@@ -4169,15 +4674,16 @@ function renderGrid(){
   $("#todaySection").hidden=!showToday;
   $("#allHead").hidden=!showToday;
   if(showToday){
-    $("#todayGrid").innerHTML=todayIds.map(function(id){return cardHTML(dish(id))}).join("");
+    $("#todayGrid").innerHTML=todayIds.map(function(id){var d=dish(id);return cardHTML(d,"",recBadgeHTML(d))}).join("");
     bindCardButtons($("#todayGrid"));
   }
   $("#noResult").hidden=list.length>0;
-  $("#grid").innerHTML=list.map(function(d){return cardHTML(d,badgeById[d.id])}).join("");
+  $("#grid").innerHTML=list.map(function(d){return cardHTML(d,badgeById[d.id],(babyMode&&!query)?recBadgeHTML(d):"")}).join("");
   bindCardButtons($("#grid"));
   syncSearchInputs();
 }
 $("#shuffleToday").onclick=function(){
+  todayTouched=true;
   var prev=todayIds.slice().sort().join(",");
   for(var i=0;i<12;i++){
     todayIds=pickToday();
@@ -5450,6 +5956,8 @@ function pairDishMeta(d){
     (id?"bumbu sedikit: "+seasonLabel(d):"調味："+d.season)];
   var staple=stapleOverlap(d);
   if(staple)bits.push(id?("memakai "+staple+" bahan pokok rumah"):("用到 "+staple+" 樣常備材料"));
+  var rec=recReasonText(d);
+  if(rec)bits.push(rec);
   if(isRecentDish(d.id))bits.push(lastEatenLabel(d.id));
   return bits.join(" · ");
 }
@@ -6368,6 +6876,7 @@ if(linkMode){
 }
 renderFilters(); renderNotes(); renderAll();
 if(linkMode) enterLinkMode();
+initWeather();
 /* Some shells / in-app browsers deliver the fragment after first
    paint, or update it without reloading. Watch for a menu link
    arriving late and switch to the helper view then. */
