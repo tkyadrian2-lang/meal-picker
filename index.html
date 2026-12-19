@@ -603,6 +603,10 @@ body.density-3 .thumb-cuisine{font-size:.68rem;padding:2px 7px;top:5px;left:5px}
 .baby-badge{display:block;margin:0 10px 10px;border-radius:10px;padding:5px 8px;
   background:var(--warm);color:#9a4a12;font-weight:700;line-height:1.4;font-size:.78rem;text-align:center}
 body.density-3 .baby-badge{margin:0 7px 8px;padding:4px 5px;font-size:.7rem}
+.thumb-cuisine.thai.dessert-chip{background:#f7e3ee;color:#8a2a5b}
+.dessert-badge{display:block;margin:0 10px 10px;border-radius:10px;padding:5px 8px;
+  background:#f7e3ee;color:#8a2a5b;font-weight:700;line-height:1.4;font-size:.78rem;text-align:center}
+body.density-3 .dessert-badge{margin:0 7px 8px;padding:4px 5px;font-size:.7rem}
 .baby-head{background:var(--warm);border:1px solid #f3d9bd;border-radius:18px;
   padding:14px 16px 16px;margin:2px 0 12px}
 .baby-head h2{margin:0 0 4px;font-size:1.25rem;color:#9a4a12}
@@ -752,6 +756,7 @@ body.helper-link .sub-advice{font-size:1.05rem;padding:15px 17px}
 .pair-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pair-btns button{border-radius:999px;padding:8px 14px;font-weight:700;min-height:40px;border:0}
 .pair-swap{background:var(--warm);color:#9a4a12}
+.pair-add-dessert{display:block;width:100%;margin-top:12px;border:2px dashed #d98bb8;background:#fdf3f8;color:#8a2a5b;border-radius:16px;padding:14px;font-weight:700;font-size:1rem;min-height:52px}
 .pair-add{background:var(--green);color:var(--green-ink)}
 .pair-add.added{background:var(--surface2);color:var(--green)}
 .pair-view{background:var(--chip);color:var(--ink)}
@@ -904,7 +909,7 @@ body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
     <div class="drawer-group">
       <h3 id="drawerFeaturesTitle">功能</h3>
       <div class="drawer-nav">
-        <button data-drawer-nav="pick"><span id="drawerPickLabel">揀餸</span><span class="n" id="pickCount">174 道</span></button>
+        <button data-drawer-nav="pick"><span id="drawerPickLabel">揀餸</span><span class="n" id="pickCount">186 道</span></button>
         <button class="baby-entry" id="drawerBaby"><span id="drawerBabyLabel">BB餐單（3.5歲）</span><span class="n" id="babyCount">48 道</span></button>
         <button data-drawer-nav="menu"><span id="drawerMenuLabel">今晚餐單</span><span class="drawer-badge" id="navCount" hidden>0</span></button>
         <button data-drawer-nav="pantry"><span id="drawerPantryLabel">我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
@@ -964,7 +969,7 @@ body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
       </div>
     </div>
 
-    <p class="drawer-note" id="drawerNote"><b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。</p>
+    <p class="drawer-note" id="drawerNote"><b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。泰式入面有12道甜品，撳「泰式甜品」就睇到，飯後食、甜度減咗。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。</p>
   </aside>
 
   <main>
@@ -1071,7 +1076,7 @@ body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
     <div class="view-head">
       <button class="back-btn" data-back>← 返去揀餸</button>
       <h2 id="pairTitle">一鍵配餐</h2>
-      <p id="pairIntro">成人一餐有湯、主菜同蔬菜／豆腐蛋；唔鍾意邊道就換嗰道，其他唔郁。會避開最近 7 日食過嘅菜，優先鍾意、姐姐煮得好同屋企常備材料用得着嘅菜。</p>
+      <p id="pairIntro">成人一餐有湯、主菜同蔬菜／豆腐蛋；泰式甜品係可選飯後甜品，撳掣先加，唔會自動加入。唔鍾意邊道就換嗰道，其他唔郁。會避開最近 7 日食過嘅菜，優先鍾意、姐姐煮得好同屋企常備材料用得着嘅菜。</p>
     </div>
     <div class="pair-seg" id="pairModeSeg" role="group" aria-label="配餐種類">
       <button type="button" data-pair-mode="adult" aria-pressed="true">成人一餐</button>
@@ -1257,6 +1262,7 @@ body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
 <script src="images-16.js"></script>
 <script src="images-17.js"></script>
 <script src="images-18.js"></script>
+<script src="images-19.js"></script>
 <script>
 /* 材料格式: [中文, Bahasa, 份量(3人), 中文單位, Bahasa單位, 是否基本調味]
    基本調味 = 鹽/豉油/糖/油/黑椒，唔入買餸清單 */
@@ -2164,6 +2170,70 @@ var DISHES=[
  ing:[["牛肉（切粒）","Daging sapi potong kotak",520,"克","gram"],["蕃茄","Tomat",3,"個","buah"],["薯仔","Kentang",1.5,"個","buah"],["紅蘿蔔","Wortel",1.5,"條","buah"],["椰菜","Kubis",220,"克","gram"],["洋蔥","Bawang bombai",1.5,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["水","Air",2100,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
  stepsZh:["牛肉切粒，蕃茄、薯仔、紅蘿蔔、洋蔥切塊，椰菜切塊，蒜頭切碎。","鑊落油煎牛肉到變色，落洋蔥、蒜蓉炒2分鐘。","加水同蕃茄，煮滾後細火燉30分鐘，牛肉開始軟。","落薯仔、紅蘿蔔煮15分鐘，再落椰菜煮5分鐘。牛肉要全熟，加鹽、黑椒試味。"],
  stepsId:["Potong sapi kotak-kotak. Potong tomat, kentang, wortel, bawang bombai, dan kubis. Cincang bawang putih.","Panaskan minyak, goreng sapi sampai berubah warna. Masukkan bawang bombai dan bawang putih, tumis 2 menit.","Tambahkan air dan tomat. Didihkan, masak api kecil 30 menit sampai sapi mulai empuk.","Masukkan kentang dan wortel, masak 15 menit. Masukkan kubis, masak 5 menit lagi. Sapi harus matang. Tambahkan garam dan lada hitam, cicipi."]},
+/* ===== 泰式甜品 12道（成人飯後甜品，唔入今日推介主菜／配餐主菜）=====
+   份量跟成人菜式一樣以3人份儲存、顯示按人數縮放（預設2人份）；
+   甜度已減，椰漿、糖、鹽份量寫清楚，唔過甜唔過膩。 */
+{id:"thai-mango-sticky-rice",zh:"泰式芒果糯米飯",idn:"Ketan Mangga Thailand (khao niao mamuang)",cats:["thai","dessert"],time:45,level:"容易",season:"椰漿、椰糖、少少鹽",desc:"泰國最出名嘅甜品。糯米飯暖笠笠、椰香濃，芒果清甜；甜度減咗，飯後食唔膩。暖食或者室溫食，唔好雪凍。糯米要預早浸4小時。",
+ ing:[["糯米","Beras ketan",225,"克","gram"],["芒果","Mangga",1.5,"個","buah"],["椰漿","Santan",300,"毫升","ml"],["椰糖","Gula kelapa",60,"克","gram"],["斑蘭葉","Daun pandan",3,"片","lembar"],["芝麻","Wijen",1.5,"茶匙","sdt"],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["糯米洗淨，浸水至少4小時（最好過夜），瀝乾水。","糯米鋪喺蒸布或者耐熱碟，水滾大火蒸25分鐘，蒸到飯粒透身、軟糯。","椰漿、椰糖、鹽、斑蘭葉細火煮到椰糖溶晒，唔好大滾。留起三分一做淋面汁，其餘趁熱拌入糯米飯，冚蓋焗15分鐘等飯索汁。","芒果去皮起肉，切片或者切粒。糯米飯盛碗，旁邊排芒果，淋上留起嘅椰汁，灑芝麻。","暖食或者室溫食最好，即日食晒。糯米飯雪凍會變硬，食剩要放雪櫃，食之前蒸5分鐘翻熱；椰汁放雪櫃最多2日，翻熱到微滾先用。"],
+ stepsId:["Cuci beras ketan, rendam minimal 4 jam (lebih baik semalaman), tiriskan.","Tata ketan di kain kukus atau piring tahan panas. Setelah air mendidih, kukus api besar 25 menit sampai ketan bening dan lembut.","Masak santan, gula kelapa, garam, dan daun pandan dengan api kecil sampai gula larut. Jangan sampai mendidih besar. Sisihkan sepertiga untuk saus siraman, sisanya campurkan selagi panas ke ketan. Tutup, diamkan 15 menit supaya meresap.","Kupas mangga, ambil dagingnya, iris atau potong kotak. Taruh ketan di mangkuk, tata mangga di sampingnya, siram saus santan yang disisihkan, taburi wijen.","Paling enak dimakan hangat atau suhu ruang, habiskan hari yang sama. Ketan yang didinginkan jadi keras; sisa simpan di kulkas dan kukus 5 menit sebelum dimakan. Saus santan di kulkas maksimal 2 hari, panaskan sampai hampir mendidih sebelum dipakai."]},
+
+{id:"thai-coconut-sago-pudding",zh:"椰汁西米糕",idn:"Puding Sagu Santan Thailand (tako)",cats:["thai","dessert"],time:35,level:"容易",season:"椰漿、糖、少少鹽",desc:"西米糕底煙韌，面頭一層鹹香椰汁，甜鹹平衡，甜度減咗。凍食最啱，整好要雪2小時。",
+ ing:[["西米","Sagu mutiara",90,"克","gram"],["粟米粒","Jagung pipil",90,"克","gram"],["椰漿","Santan",225,"毫升","ml"],["粘米粉","Tepung beras",12,"克","gram"],["水","Air",750,"毫升","ml"],["糖","Gula",52.5,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["水煮滾，落西米，細火煮10分鐘，間中攪下唔好黐底，煮到西米大部分透明、中心剩少少白點。","落粟米粒同糖，再煮3分鐘到糖溶、西米全透明。熄火焗5分鐘。","西米糊趁熱分入小杯，約七分滿，放涼。","椰漿、粘米粉、鹽拌勻，細火煮到濃稠、可以掛匙，唔好大滾。淋喺西米面，鋪滿一層。","放涼後入雪櫃雪至少2小時，凍食。雪櫃保存最多2日，唔好放室溫太耐。"],
+ stepsId:["Didihkan air, masukkan sagu. Masak api kecil 10 menit sambil sesekali diaduk supaya tidak lengket, sampai sagu sebagian besar bening dan tengahnya tinggal titik putih kecil.","Masukkan jagung pipil dan gula, masak 3 menit lagi sampai gula larut dan sagu bening semua. Matikan api, diamkan 5 menit.","Selagi panas, tuang adonan sagu ke cangkir kecil sampai sekitar tiga per empat penuh. Dinginkan.","Campur santan, tepung beras, dan garam, aduk rata. Masak api kecil sampai kental dan melapisi sendok, jangan sampai mendidih besar. Tuang di atas sagu sampai tertutup satu lapis.","Setelah dingin, simpan di kulkas minimal 2 jam. Makan dingin. Di kulkas maksimal 2 hari, jangan lama di suhu ruang."]},
+
+{id:"thai-coconut-pudding-cups",zh:"泰式椰汁糕",idn:"Kue Santan Kukus Thailand (khanom tuay)",cats:["steamoven","thai","dessert"],time:40,level:"容易",season:"椰漿、椰糖、少少鹽",desc:"泰式街頭小食：下層斑蘭椰糖糕、上層鹹香椰汁，兩啖一杯。甜度減咗，暖食或者室溫食都得。",
+ ovenZh:"蒸焗爐：蒸模式 · 水箱加滿水 · 小杯放中層 · 下層蒸8分鐘、上層再蒸8分鐘",ovenId:"Oven kukus: mode kukus (steam) · isi tangki air sampai penuh · cangkir kecil di rak tengah · lapisan bawah kukus 8 menit, lapisan atas kukus 8 menit lagi",
+ ing:[["粘米粉","Tepung beras",75,"克","gram"],["木薯粉","Tepung tapioka",15,"克","gram"],["椰漿","Santan",300,"毫升","ml"],["椰糖","Gula kelapa",52.5,"克","gram"],["斑蘭葉","Daun pandan",3,"片","lembar"],["水","Air",225,"毫升","ml"],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["斑蘭葉加水用手揸出香味，隔走葉。椰糖加斑蘭水細火煮溶，放暖。","粘米粉大半（約三分二）加木薯粉，慢慢倒入椰糖水拌勻，過篩。","粉漿分入小杯約六分滿。水箱加滿水，小杯放蒸焗爐中層，蒸模式蒸8分鐘到凝固。","椰漿、剩低粘米粉、鹽拌勻，淋喺糕面鋪滿，再蒸8分鐘到表面凝固。","放暖少少就食得，暖食或者室溫食。即日食最好；食剩放雪櫃最多1日，食之前蒸3分鐘翻熱，椰汁糕唔好放室溫過夜。"],
+ stepsId:["Remas daun pandan dengan air sampai keluar aromanya, saring daunnya. Masak gula kelapa dengan air pandan api kecil sampai larut, dinginkan sampai hangat.","Campur sebagian besar tepung beras (sekitar dua pertiga) dengan tepung tapioka. Tuang air gula kelapa perlahan sambil diaduk, lalu saring.","Tuang adonan ke cangkir kecil sampai sekitar enam per sepuluh penuh. Isi tangki air sampai penuh, taruh cangkir di rak tengah oven kukus, mode kukus (steam) 8 menit sampai mengeras.","Campur santan, sisa tepung beras, dan garam, aduk rata. Tuang di atas kue sampai tertutup, kukus lagi 8 menit sampai permukaannya mengeras.","Dinginkan sebentar, makan hangat atau suhu ruang. Paling enak hari yang sama; sisa simpan di kulkas maksimal 1 hari, kukus 3 menit sebelum dimakan. Jangan simpan kue santan di suhu ruang semalaman."]},
+
+{id:"thai-pumpkin-custard",zh:"泰式南瓜布甸",idn:"Puding Labu Thailand (sangkhaya fak thong)",cats:["steamoven","thai","dessert"],time:70,level:"容易",season:"椰漿、椰糖、少少鹽",desc:"成個小南瓜蒸椰汁蛋布甸，切件食，南瓜同布甸一齊入口。甜度減咗，雪凍切件最靚。",
+ ovenZh:"蒸焗爐：蒸模式 · 水箱加滿水 · 南瓜放耐熱碟中層 · 蒸35至40分鐘",ovenId:"Oven kukus: mode kukus (steam) · isi tangki air sampai penuh · labu di piring tahan panas rak tengah · kukus 35-40 menit",
+ ing:[["小南瓜","Labu kuning kecil",1.5,"個","buah"],["雞蛋","Telur",4.5,"隻","butir"],["椰漿","Santan",225,"毫升","ml"],["椰糖","Gula kelapa",60,"克","gram"],["斑蘭葉","Daun pandan",1.5,"片","lembar"],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["小南瓜洗淨，喺頂部切開一個蓋，挖走籽同囊，入面抹乾。","椰糖加少少椰漿細火煮溶，放暖。雞蛋打勻，加入椰漿、椰糖水、鹽拌勻，過篩兩次，布甸先滑。","布甸液倒入南瓜，約九分滿，唔好太滿。斑蘭葉放面。","水箱加滿水，南瓜放耐熱碟入蒸焗爐中層，蒸模式蒸35至40分鐘。布甸中心凝固、輕搖唔流動就熟，蛋要全熟。","放涼後入雪櫃雪至少2小時，切件凍食或者室溫食。雪櫃保存最多2日。"],
+ stepsId:["Cuci labu kecil. Potong bagian atasnya sebagai tutup, buang biji dan seratnya, keringkan bagian dalam.","Masak gula kelapa dengan sedikit santan api kecil sampai larut, dinginkan sampai hangat. Kocok telur, tambahkan santan, air gula kelapa, dan garam, aduk rata. Saring dua kali supaya puding lembut.","Tuang adonan puding ke dalam labu sampai sekitar sembilan per sepuluh penuh, jangan terlalu penuh. Taruh daun pandan di atasnya.","Isi tangki air sampai penuh. Taruh labu di piring tahan panas di rak tengah oven kukus, mode kukus (steam) 35-40 menit. Puding matang kalau tengahnya mengeras dan tidak mengalir saat digoyang pelan. Telur harus matang.","Setelah dingin, simpan di kulkas minimal 2 jam. Potong-potong, makan dingin atau suhu ruang. Di kulkas maksimal 2 hari."]},
+
+{id:"thai-banana-coconut",zh:"椰汁香蕉",idn:"Pisang Santan Thailand (kluai buat chi)",cats:["thai","dessert"],time:20,level:"好易",season:"椰漿、糖、少少鹽",desc:"香蕉喺椰汁入面輕輕煮，軟滑香甜，少少鹽吊味。甜度減咗，暖食最舒服。",
+ ing:[["香蕉","Pisang",3,"條","buah"],["椰漿","Santan",375,"毫升","ml"],["水","Air",225,"毫升","ml"],["斑蘭葉","Daun pandan",1.5,"片","lembar"],["糖","Gula",37.5,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["香蕉揀熟但未爛嘅，去皮切大段。太熟一煮就散。","水、椰漿、斑蘭葉、糖、鹽放入煲，細火煮到糖溶、微滾，唔好大滾，椰汁先唔會分層。","落香蕉，細火煮6至8分鐘，香蕉軟身入味就熄火，唔好煮到散。","暖食最好。食剩放雪櫃最多1日，食之前細火翻熱到微滾，唔好大滾。"],
+ stepsId:["Pilih pisang matang tapi belum lembek. Kupas, potong besar-besar. Pisang terlalu matang akan hancur saat dimasak.","Masukkan air, santan, daun pandan, gula, dan garam ke panci. Masak api kecil sampai gula larut dan hampir mendidih. Jangan mendidih besar supaya santan tidak pecah.","Masukkan pisang, masak api kecil 6-8 menit sampai pisang lunak dan meresap. Matikan api, jangan sampai hancur.","Paling enak dimakan hangat. Sisa simpan di kulkas maksimal 1 hari. Panaskan api kecil sampai hampir mendidih sebelum dimakan, jangan mendidih besar."]},
+
+{id:"thai-taro-coconut",zh:"椰汁芋頭",idn:"Talas Santan Thailand",cats:["thai","dessert"],time:30,level:"好易",season:"椰漿、糖、少少鹽",desc:"芋頭煮到粉糯，椰汁香濃但唔膩，甜度減咗。暖食或者雪凍食都得。",
+ ing:[["芋頭","Talas",375,"克","gram"],["椰漿","Santan",375,"毫升","ml"],["水","Air",300,"毫升","ml"],["斑蘭葉","Daun pandan",1.5,"片","lembar"],["糖","Gula",45,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["芋頭去皮切大粒，沖一沖水。處理芋頭戴手套，唔好掂到痕。","芋頭、水、斑蘭葉放入煲，煮滾後細火煮15分鐘，煮到芋頭軟、叉拮得入。","落椰漿、糖、鹽，細火再煮5分鐘，唔好大滾。試味，唔夠甜先逐少加糖。","暖食或者放涼雪凍食。雪櫃保存最多2日，翻熱到微滾先食。"],
+ stepsId:["Kupas talas, potong besar-besar, bilas air. Pakai sarung tangan saat mengupas talas supaya tidak gatal.","Masukkan talas, air, dan daun pandan ke panci. Didihkan, masak api kecil 15 menit sampai talas lunak dan bisa ditusuk garpu.","Tambahkan santan, gula, dan garam. Masak api kecil 5 menit lagi, jangan mendidih besar. Cicipi, tambah gula sedikit demi sedikit hanya kalau kurang manis.","Makan hangat atau dinginkan di kulkas. Di kulkas maksimal 2 hari, panaskan sampai hampir mendidih sebelum dimakan."]},
+
+{id:"thai-corn-coconut",zh:"椰汁粟米",idn:"Jagung Santan Thailand",cats:["thai","dessert"],time:25,level:"好易",season:"椰漿、糖、少少鹽",desc:"粟米粒加西米煮椰汁，香甜煙韌，甜度減咗。暖食似糖水，雪凍食一樣好。",
+ ing:[["粟米粒","Jagung pipil",225,"克","gram"],["西米","Sagu mutiara",60,"克","gram"],["椰漿","Santan",375,"毫升","ml"],["水","Air",450,"毫升","ml"],["斑蘭葉","Daun pandan",1.5,"片","lembar"],["糖","Gula",45,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["水同斑蘭葉煮滾，落西米細火煮8分鐘，間中攪下，煮到西米大部分透明。","落粟米粒再煮3分鐘。","落椰漿、糖、鹽，細火煮到微滾就熄火，唔好大滾。試味先再加糖。","暖食或者雪凍食。雪櫃保存最多2日；西米雪凍會變實，翻熱時加少少水，煮到微滾。"],
+ stepsId:["Didihkan air dan daun pandan. Masukkan sagu, masak api kecil 8 menit sambil sesekali diaduk, sampai sagu sebagian besar bening.","Masukkan jagung pipil, masak 3 menit lagi.","Tambahkan santan, gula, dan garam. Masak api kecil sampai hampir mendidih, lalu matikan api. Jangan mendidih besar. Cicipi sebelum tambah gula.","Makan hangat atau dingin dari kulkas. Di kulkas maksimal 2 hari; sagu yang didinginkan jadi padat, tambahkan sedikit air saat memanaskan sampai hampir mendidih."]},
+
+{id:"thai-grass-jelly-coconut",zh:"椰汁涼粉",idn:"Cincau Santan Thailand",cats:["thai","dessert"],time:15,level:"好易",season:"椰漿、椰糖、少少鹽",desc:"涼粉爽滑，配椰糖椰汁同碎冰，熱天飯後食最清爽。甜度減咗，唔使煮，雪凍就食得。",
+ ing:[["涼粉","Cincau",450,"克","gram"],["椰漿","Santan",300,"毫升","ml"],["椰糖","Gula kelapa",45,"克","gram"],["碎冰","Es serut",300,"克","gram"],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["椰漿、椰糖、鹽細火煮到椰糖溶晒，唔好大滾。放涼，入雪櫃雪凍。","涼粉切粒或者切條，沖一沖凍水，瀝乾。","碗底放碎冰同涼粉，淋上雪凍椰汁即刻食。","凍食。涼粉開封後跟包裝指示放雪櫃；椰汁雪櫃保存最多2日，唔好同涼粉撈定放太耐。"],
+ stepsId:["Masak santan, gula kelapa, dan garam api kecil sampai gula larut. Jangan mendidih besar. Dinginkan, simpan di kulkas sampai dingin.","Potong cincau kotak-kotak atau memanjang. Bilas air dingin, tiriskan.","Taruh es serut dan cincau di mangkuk, siram santan dingin, langsung makan.","Makan dingin. Cincau yang sudah dibuka simpan di kulkas sesuai petunjuk kemasan; santan di kulkas maksimal 2 hari. Jangan campur cincau dan santan terlalu lama sebelum dimakan."]},
+
+{id:"thai-coconut-agar-jelly",zh:"椰汁大菜糕",idn:"Agar-agar Santan Thailand (wun kati)",cats:["thai","dessert"],time:35,level:"容易",season:"椰漿、糖、少少鹽",desc:"下層斑蘭大菜、上層椰汁大菜，切件凍食，爽口唔膩。甜度減咗，整好雪2小時。",
+ ing:[["大菜粉（瓊脂粉）","Bubuk agar-agar",9,"克","gram"],["椰漿","Santan",300,"毫升","ml"],["斑蘭葉","Daun pandan",4.5,"片","lembar"],["水","Air",750,"毫升","ml"],["糖","Gula",75,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["斑蘭葉加水用手揸出香味，隔走葉，斑蘭水留起。","一半大菜粉加斑蘭水同大半糖，煮滾攪到粉完全溶，倒入模，約一半高。放涼到表面凝固。","另一半大菜粉加椰漿、剩低糖同鹽，細火煮到微滾、粉完全溶，唔好大滾。","椰汁液放暖少少，慢慢淋喺斑蘭層面。放涼後入雪櫃雪至少2小時。","脫模切件，凍食。雪櫃保存最多3日。"],
+ stepsId:["Remas daun pandan dengan air sampai keluar aromanya, saring daunnya. Simpan air pandannya.","Campur separuh bubuk agar-agar dengan air pandan dan sebagian besar gula. Didihkan sambil diaduk sampai bubuk larut semua. Tuang ke cetakan sampai sekitar separuh tinggi. Dinginkan sampai permukaannya mengeras.","Campur sisa bubuk agar-agar dengan santan, sisa gula, dan garam. Masak api kecil sampai hampir mendidih dan bubuk larut semua. Jangan mendidih besar.","Dinginkan adonan santan sebentar, tuang perlahan di atas lapisan pandan. Setelah dingin, simpan di kulkas minimal 2 jam.","Keluarkan dari cetakan, potong-potong, makan dingin. Di kulkas maksimal 3 hari."]},
+
+{id:"thai-coconut-rice-balls",zh:"泰式椰汁湯圓",idn:"Bola Ketan Santan Thailand (bua loi)",cats:["thai","dessert"],time:35,level:"容易",season:"椰漿、糖、少少鹽",desc:"細細粒糯米丸子喺椰汁入面，煙韌香甜，甜度減咗。暖食最好，即煮即食。",
+ ing:[["糯米粉","Tepung ketan",150,"克","gram"],["椰漿","Santan",450,"毫升","ml"],["暖水","Air hangat",120,"毫升","ml"],["水","Air",300,"毫升","ml"],["斑蘭葉","Daun pandan",1.5,"片","lembar"],["芝麻","Wijen",1.5,"茶匙","sdt"],["糖","Gula",60,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["糯米粉慢慢加暖水，搓成唔黐手粉糰。搓成細粒丸子，約手指頭大小，唔好太大粒。","水煮滾，落丸子，煮到全部浮起再煮1分鐘，撈起。丸子浮起先算全熟。","椰漿、水、斑蘭葉、糖、鹽細火煮到糖溶、微滾，唔好大滾。","丸子放入椰汁，細火煮2分鐘入味，灑芝麻。","暖食，即日食晒。丸子雪凍會變硬，食剩連汁放雪櫃最多1日，食之前細火翻熱到微滾。"],
+ stepsId:["Tambahkan air hangat perlahan ke tepung ketan, uleni jadi adonan yang tidak lengket di tangan. Bentuk bola-bola kecil seukuran ujung jari, jangan terlalu besar.","Didihkan air, masukkan bola ketan. Masak sampai semua mengapung, lanjutkan 1 menit, lalu angkat. Bola matang setelah mengapung.","Masak santan, air, daun pandan, gula, dan garam api kecil sampai gula larut dan hampir mendidih. Jangan mendidih besar.","Masukkan bola ketan ke santan, masak api kecil 2 menit supaya meresap. Taburi wijen.","Makan hangat, habiskan hari yang sama. Bola yang didinginkan jadi keras; sisa simpan bersama kuahnya di kulkas maksimal 1 hari, panaskan api kecil sampai hampir mendidih sebelum dimakan."]},
+
+{id:"thai-red-bean-coconut",zh:"椰汁紅豆",idn:"Kacang Merah Santan Thailand",cats:["thai","dessert"],time:65,level:"容易",season:"椰漿、糖、少少鹽",desc:"紅豆煮到起沙，配椰汁，似泰式糖水。甜度減咗，暖食或者雪凍食都得。紅豆要預早浸4小時。",
+ ing:[["紅豆","Kacang merah",180,"克","gram"],["椰漿","Santan",300,"毫升","ml"],["水","Air",1200,"毫升","ml"],["斑蘭葉","Daun pandan",1.5,"片","lembar"],["糖","Gula",60,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["紅豆洗淨，浸水至少4小時（最好過夜），倒走浸豆水。","紅豆、水、斑蘭葉放入煲，煮滾後細火煮45分鐘，煮到紅豆軟爛起沙。未軟就加熱水再煮，唔好未軟先落糖。","落椰漿、糖、鹽，細火再煮5分鐘，唔好大滾。試味先再加糖。","暖食或者雪凍食。雪櫃保存最多3日，翻熱要煮到微滾。"],
+ stepsId:["Cuci kacang merah, rendam minimal 4 jam (lebih baik semalaman), buang air rendamannya.","Masukkan kacang merah, air, dan daun pandan ke panci. Didihkan, masak api kecil 45 menit sampai kacang lunak dan mulai hancur. Kalau belum lunak, tambah air panas dan masak lagi. Jangan masukkan gula sebelum kacang lunak.","Tambahkan santan, gula, dan garam. Masak api kecil 5 menit lagi, jangan mendidih besar. Cicipi sebelum tambah gula.","Makan hangat atau dingin dari kulkas. Di kulkas maksimal 3 hari, panaskan sampai hampir mendidih."]},
+
+{id:"thai-ruby-water-chestnut",zh:"泰式紅寶石",idn:"Tub Tim Krob Thailand",cats:["thai","dessert"],time:40,level:"容易",season:"椰漿、糖、少少鹽",desc:"馬蹄粒包木薯粉，煮到晶瑩紅色，配椰汁碎冰，爽脆清甜。甜度減咗，用紅菜頭汁上色，唔用色素。",
+ ing:[["馬蹄","Chestnut air",300,"克","gram"],["木薯粉","Tepung tapioka",120,"克","gram"],["紅菜頭汁","Air bit merah",90,"毫升","ml"],["椰漿","Santan",375,"毫升","ml"],["碎冰","Es serut",300,"克","gram"],["糖","Gula",52.5,"克","gram",1],["鹽","Garam",0.375,"茶匙","sdt",1]],
+ stepsZh:["馬蹄去皮切細粒，浸紅菜頭汁15分鐘上色，瀝乾。","馬蹄粒逐少拌入木薯粉，每粒都要沾滿粉，篩走多餘粉。","水煮滾，落馬蹄粒，煮到浮起、粉皮變透明晶瑩，撈起浸凍水1分鐘，瀝乾。","椰漿、糖、鹽細火煮到糖溶、微滾，唔好大滾。放涼，入雪櫃雪凍。","碗底放碎冰同紅寶石，淋上雪凍椰汁即刻食。","凍食，即整即食口感最好。紅寶石浸喺椰汁放雪櫃最多1日，耐咗粉皮會變實。"],
+ stepsId:["Kupas chestnut air, potong kecil-kecil. Rendam dalam air bit merah 15 menit supaya berwarna, lalu tiriskan.","Campur chestnut air sedikit demi sedikit dengan tepung tapioka sampai semua potongan terlapisi tepung. Ayak kelebihan tepungnya.","Didihkan air, masukkan chestnut air. Masak sampai mengapung dan lapisan tepungnya bening mengkilap. Angkat, rendam air dingin 1 menit, tiriskan.","Masak santan, gula, dan garam api kecil sampai gula larut dan hampir mendidih. Jangan mendidih besar. Dinginkan, simpan di kulkas sampai dingin.","Taruh es serut dan rubi chestnut air di mangkuk, siram santan dingin, langsung makan.","Makan dingin, paling enak langsung setelah dibuat. Rubi yang direndam santan di kulkas maksimal 1 hari; lebih lama lapisan tepungnya jadi padat."]},
 ];
 
 /* ---------- BB餐單：3.5歲小朋友午餐／晚餐 ----------
@@ -2419,6 +2489,7 @@ var BABY_DISHES=[
 ];
 var ALL_DISHES=DISHES.concat(BABY_DISHES);
 function isBabyDish(d){return !!(d&&d.baby)}
+function isDessertDish(d){return !!(d&&d.cats&&d.cats.indexOf("dessert")>=0)}
 function babyMealLabel(d,lang){
   if(!lang) lang=(typeof siteLang!=="undefined"&&siteLang==="id")?"id":"zh";
   if(lang==="id") return d.meal==="lunch"?"Makan siang anak":"Makan malam anak";
@@ -2434,7 +2505,7 @@ function babyMealKind(){
   return Object.keys(meals).length>1?"mixed":b[0].meal;
 }
 
-var FILTERS=[["all","全部","Semua"],["baby","BB餐單","Menu Anak"],["chinese","中式","Masakan Cina"],["thai","泰式","Masakan Thailand"],["korean","韓式","Masakan Korea"],["western","西式","Masakan Barat"],["soup","湯水","Sup"],["steamoven","蒸焗爐","Oven Kukus"],["meat","肉類","Daging"],["seafood","海鮮","Makanan Laut"],["veg","蔬菜豆腐蛋","Sayur, Tahu, Telur"],["main","主食","Makanan Pokok"]];
+var FILTERS=[["all","全部","Semua"],["baby","BB餐單","Menu Anak"],["chinese","中式","Masakan Cina"],["thai","泰式","Masakan Thailand"],["korean","韓式","Masakan Korea"],["western","西式","Masakan Barat"],["dessert","泰式甜品","Pencuci Mulut Thailand"],["soup","湯水","Sup"],["steamoven","蒸焗爐","Oven Kukus"],["meat","肉類","Daging"],["seafood","海鮮","Makanan Laut"],["veg","蔬菜豆腐蛋","Sayur, Tahu, Telur"],["main","主食","Makanan Pokok"]];
 var CUISINES=[["chinese","中式","Masakan Cina"],["thai","泰式","Masakan Thailand"],["korean","韓式","Masakan Korea"],["western","西式","Masakan Barat"]];
 function isIdLang(lang){return (lang||(typeof siteLang!=="undefined"?siteLang:"zh"))==="id"}
 function filterLabel(f,lang){return isIdLang(lang)?f[2]:f[1]}
@@ -2444,8 +2515,9 @@ function cuisineOf(d,lang){
     return [CUISINES[i][0],filterLabel(CUISINES[i],lang)];
   return ["",""];
 }
-function cuisineLabel(d,lang){return cuisineOf(d,lang)[1]}
+function cuisineLabel(d,lang){if(isDessertDish(d))return isIdLang(lang)?"Pencuci mulut Thailand":"泰式甜品";return cuisineOf(d,lang)[1]}
 function cardCuisineLabel(d){
+  if(isDessertDish(d))return isIdLang()?"Pencuci mulut":"泰式甜品";
   if(isBabyDish(d))return isIdLang()?(d.meal==="lunch"?"Anak · Siang":"Anak · Malam"):babyMealLabel(d);
   if(!isIdLang())return cuisineLabel(d);
   var short={chinese:"Cina",thai:"Thailand",korean:"Korea",western:"Barat"};
@@ -2464,7 +2536,7 @@ function seasonLabel(d,lang){
     "韓式辣醬":"saus cabai Korea","芝麻":"wijen","蒜蓉":"bawang putih cincang","蔥花":"daun bawang",
     "冬陰功醬":"pasta tom yum","青咖喱醬":"pasta kari hijau","紅咖喱醬":"pasta kari merah",
     "黃咖喱醬":"pasta kari kuning","椰漿":"santan","羅望子醬":"saus asam jawa","檸檬葉":"daun jeruk",
-    "金不換":"kemangi Thailand","香茅":"serai","胡椒":"lada","蠔油":"saus tiram",
+    "金不換":"kemangi Thailand","香茅":"serai","椰糖":"gula kelapa","斑蘭":"daun pandan","胡椒":"lada","蠔油":"saus tiram",
     "韓式大醬":"pasta kedelai Korea","唔使調味":"tanpa bumbu"};
   return d.season.split("、").map(function(part){
     var note="";
@@ -2591,10 +2663,10 @@ var SEASONAL={
  2:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["cabbage","v",1],["carrot","v",1],["broccoli","v",1],["apple","f",1],["fish","s",1],["greenradish","v",1]],
  3:[["choysum","v",1],["spinach","v",1],["greenbean","v",1],["fuzzymelon","v",1],["cucumber","v",1],["tomato","v",1],["broccoli","v",1],["pear","f",1],["shrimp","s",1]],
  4:[["morningglory","v",0],["greenbean","v",1],["fuzzymelon","v",1],["cucumber","v",1],["tomato","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1]],
- 5:[["morningglory","v",0],["cucumber","v",1],["fuzzymelon","v",1],["wintermelon","v",1],["eggplant","v",0],["corn","v",1],["pineapple","f",0],["squid","s",0],["loofah","v",1],["bittermelon","v",1]],
- 6:[["wintermelon","v",1],["fuzzymelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1],["loofah","v",1],["bittermelon","v",1]],
- 7:[["wintermelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["pumpkin","v",1],["corn","v",1],["pineapple","f",0],["squid","s",0],["loofah","v",1],["bittermelon","v",1]],
- 8:[["wintermelon","v",1],["oldcucumber","v",0],["pumpkin","v",1],["eggplant","v",0],["greenbean","v",1],["papaya","f",0],["pineapple","f",0],["shrimp","s",1],["loofah","v",1],["bittermelon","v",1]],
+ 5:[["morningglory","v",0],["cucumber","v",1],["fuzzymelon","v",1],["wintermelon","v",1],["eggplant","v",0],["corn","v",1],["pineapple","f",0],["mango","f",0],["squid","s",0],["loofah","v",1],["bittermelon","v",1]],
+ 6:[["wintermelon","v",1],["fuzzymelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["corn","v",1],["pineapple","f",0],["mango","f",0],["shrimp","s",1],["loofah","v",1],["bittermelon","v",1]],
+ 7:[["wintermelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["pumpkin","v",1],["corn","v",1],["pineapple","f",0],["mango","f",0],["squid","s",0],["loofah","v",1],["bittermelon","v",1]],
+ 8:[["wintermelon","v",1],["oldcucumber","v",0],["pumpkin","v",1],["eggplant","v",0],["greenbean","v",1],["papaya","f",0],["pineapple","f",0],["mango","f",0],["shrimp","s",1],["loofah","v",1],["bittermelon","v",1]],
  9:[["pumpkin","v",1],["lotus","v",0],["choysum","v",1],["greenbean","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["fish","s",1],["shrimp","s",1],["pomelo","f",1]],
  10:[["choysum","v",1],["kailan","v",0],["lotus","v",0],["pumpkin","v",1],["spinach","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["pear","f",1],["fish","s",1],["pomelo","f",1]],
  11:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["lotus","v",0],["sweetpotato","v",1],["pear","f",1],["fish","s",1],["greenradish","v",1]],
@@ -2665,6 +2737,8 @@ function weatherScore(d,modes){
   var stew=/燉|炆|煲|滷|燜/.test(name);
   var fried=/煎|炸/.test(name);
   if(modes.hot||modes.humid){
+    if(hasCat("dessert")&&/涼粉|紅寶石|大菜糕|西米糕|芒果/.test(name))
+      add(0.55,"凍甜品，熱天啱食","Pencuci mulut dingin, cocok saat panas",0.75);
     if(hasKey(MELON_KEYS))add(soup?0.75:0.55,soup?"瓜類湯，清淡啲":"瓜類，清淡啲",
       soup?"Sup kundur, lebih ringan":"Kundur, lebih ringan",0.8);
     if(salad)add(0.5,"涼拌，熱天啱食","Hidangan dingin, cocok saat panas",0.75);
@@ -2678,6 +2752,8 @@ function weatherScore(d,modes){
   }
   if(modes.cold||modes.cool){
     var f=modes.cold?1:0.55;
+    if(hasCat("dessert")&&/香蕉|芋頭|紅豆|湯圓|南瓜布甸|椰汁粟米/.test(name))
+      add(0.5*f,"暖甜品，凍天啱食","Pencuci mulut hangat, cocok saat dingin",0.75);
     if(soup)add(0.5*f,"熱湯，凍天啱食","Sup panas, cocok saat dingin",0.8);
     if(stew)add(0.45*f,"燉菜，凍天啱食","Masakan rebus lama, cocok saat dingin",0.75);
     if(hasCat("steamoven"))add(0.35*f,"蒸焗爐菜，唔使睇火","Oven kukus, tidak perlu dijaga",0.6);
@@ -3089,7 +3165,9 @@ var ING_GROUPS=[
   ["pineapple","菠蘿","菠蘿"],["lemon","檸檬","檸檬"],["lime","青檸","青檸"],
   ["mint","薄荷","薄荷"],["basil","金不換","金不換"],["lemongrass","香茅","香茅"],
   ["bittermelon","涼瓜／苦瓜","涼瓜"],["loofah","絲瓜","絲瓜"],["celery","芹菜","芹菜"],
-  ["greenradish","青蘿蔔","青蘿蔔"],["pomelo","柚子","柚子"],["zucchini","翠玉瓜","翠玉瓜"]]],
+  ["greenradish","青蘿蔔","青蘿蔔"],["pomelo","柚子","柚子"],["zucchini","翠玉瓜","翠玉瓜"],
+  ["mango","芒果","芒果"],["banana","香蕉","香蕉"],["taro","芋頭","芋頭"],
+  ["waterchestnut","馬蹄","馬蹄"],["pandan","斑蘭葉","斑蘭葉"],["beetroot","紅菜頭","紅菜頭"]]],
  ["主食、奶類、乾貨",[
   ["rice","白飯／米","白飯"],["pasta","意粉","意粉"],["noodles","麵","麵"],
   ["ricenoodles","金邊粉","金邊粉"],["koreannoodles","韓式粉絲","韓式粉絲"],
@@ -3101,7 +3179,10 @@ var ING_GROUPS=[
   ["yam","淮山","淮山"],["goji","杞子","杞子"],["dates","紅棗","紅棗"],
   ["driedcabbage","菜乾","菜乾"],["oyster","蠔豉","蠔豉"],["woodear","木耳","木耳"],
   ["barley","薏米","薏米"],["dumplingwrapper","餃子皮","餃子皮"],
-  ["kidneybeans","紅腰豆（罐頭）","紅腰豆"],["glutinousflour","糯米粉","糯米粉"]]],
+  ["kidneybeans","紅腰豆（罐頭）","紅腰豆"],["glutinousflour","糯米粉","糯米粉"],
+  ["glutinousrice","糯米","糯米"],["sago","西米","西米"],["coconutsugar","椰糖","椰糖"],
+  ["grassjelly","涼粉","涼粉"],["agar","大菜粉（瓊脂粉）","大菜粉"],["redbean","紅豆","紅豆"],
+  ["tapiocaflour","木薯粉","木薯粉"],["riceflour","粘米粉","粘米粉"]]],
  ["泰式、韓式醬料",[
   ["fishsauce","魚露","魚露"],["coconutmilk","椰漿","椰漿"],
   ["currypaste","咖喱醬（青／紅／黃）","咖喱醬"],["tomyumpaste","冬陰功醬","冬陰功醬"],
@@ -3163,7 +3244,14 @@ var ING_ID={
  zucchini:["Zukini","Zukini"],barley:["Jelai (barley)","Jelai"],
  dumplingwrapper:["Kulit pangsit","Kulit pangsit"],
  kidneybeans:["Kacang merah kaleng","Kacang merah"],
- glutinousflour:["Tepung ketan","Tepung ketan"]
+ glutinousflour:["Tepung ketan","Tepung ketan"],
+ mango:["Mangga","Mangga"],banana:["Pisang","Pisang"],taro:["Talas","Talas"],
+ waterchestnut:["Chestnut air","Chestnut air"],pandan:["Daun pandan","Daun pandan"],
+ beetroot:["Bit merah","Bit merah"],glutinousrice:["Beras ketan","Beras ketan"],
+ sago:["Sagu mutiara","Sagu"],coconutsugar:["Gula kelapa","Gula kelapa"],
+ grassjelly:["Cincau","Cincau"],agar:["Bubuk agar-agar","Agar-agar"],
+ redbean:["Kacang merah","Kacang merah"],tapiocaflour:["Tepung tapioka","Tepung tapioka"],
+ riceflour:["Tepung beras","Tepung beras"]
 };
 function ingLabel(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][0]:(ING_LABEL[key]||key)}
 function ingShort(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][1]:(ING_SHORT[key]||key)}
@@ -3174,7 +3262,11 @@ var KEY_RULES=[
  ["bittermelon",["涼瓜","苦瓜"]],["loofah",["絲瓜","勝瓜"]],["celery",["芹菜"]],
  ["greenradish",["青蘿蔔"]],["pomelo",["柚子"]],["zucchini",["翠玉瓜"]],
  ["barley",["薏米"]],["dumplingwrapper",["餃子皮"]],["kidneybeans",["紅腰豆"]],
- ["glutinousflour",["糯米粉"]],
+ ["glutinousflour",["糯米粉"]],["glutinousrice",["糯米"]],["sago",["西米"]],
+ ["coconutsugar",["椰糖"]],["pandan",["斑蘭"]],["mango",["芒果"]],["banana",["香蕉"]],
+ ["taro",["芋頭"]],["grassjelly",["涼粉"]],["agar",["大菜","瓊脂"]],["redbean",["紅豆"]],
+ ["waterchestnut",["馬蹄"]],["tapiocaflour",["木薯粉"]],["riceflour",["粘米粉"]],
+ ["beetroot",["紅菜頭"]],
  ["cauliflower",["椰菜花"]],["avocado",["牛油果"]],["peas",["青豆"]],
  ["lentil",["紅扁豆","扁豆"]],["edamame",["毛豆"]],["millet",["小米"]],
  ["koreannoodles",["韓式粉絲"]],["ricenoodles",["金邊粉","河粉"]],["tteok",["年糕"]],
@@ -3260,7 +3352,12 @@ var SYNONYMS={
  "芹菜":"celery","青蘿蔔":"greenradish","柚子":"pomelo","翠玉瓜":"zucchini","西葫蘆":"zucchini",
  "薏米":"barley","餃子皮":"dumplingwrapper","紅腰豆":"kidneybeans","糯米粉":"glutinousflour",
  "皮蛋":"centuryegg","吞拿魚":"tuna","金槍魚":"tuna","臘腸":"chinesesausage",
- "蜜棗":"dates","牛肋骨":"beef"
+ "蜜棗":"dates","牛肋骨":"beef",
+ "芒果":"mango","香蕉":"banana","大蕉":"banana","芋頭":"taro","芋艿":"taro",
+ "馬蹄":"waterchestnut","荸薺":"waterchestnut","斑蘭葉":"pandan","斑蘭":"pandan","香蘭葉":"pandan",
+ "紅菜頭":"beetroot","糯米":"glutinousrice","西米":"sago","椰糖":"coconutsugar","棕櫚糖":"coconutsugar",
+ "涼粉":"grassjelly","仙草":"grassjelly","大菜粉":"agar","瓊脂粉":"agar","大菜":"agar",
+ "紅豆":"redbean","木薯粉":"tapiocaflour","粘米粉":"riceflour","黏米粉":"riceflour"
 };
 
 /* Indonesian ingredient names for the pantry box (Chinese names above stay usable). */
@@ -3305,7 +3402,12 @@ var SYNONYMS_ID={
  "pare":"bittermelon","oyong":"loofah","seledri":"celery","lobak hijau":"greenradish",
  "jeruk bali":"pomelo","zukini":"zucchini","jelai":"barley","barley":"barley",
  "kulit pangsit":"dumplingwrapper","kacang merah":"kidneybeans","tepung ketan":"glutinousflour",
- "telur pitam":"centuryegg","tuna":"tuna","sosis cina":"chinesesausage","lap cheong":"chinesesausage"
+ "telur pitam":"centuryegg","tuna":"tuna","sosis cina":"chinesesausage","lap cheong":"chinesesausage",
+ "mangga":"mango","pisang":"banana","talas":"taro","chestnut air":"waterchestnut",
+ "daun pandan":"pandan","pandan":"pandan","bit merah":"beetroot","beras ketan":"glutinousrice",
+ "ketan":"glutinousrice","sagu mutiara":"sago","sagu":"sago","gula kelapa":"coconutsugar",
+ "gula aren":"coconutsugar","cincau":"grassjelly","bubuk agar-agar":"agar","agar-agar":"agar",
+ "kacang merah":"redbean","tepung tapioka":"tapiocaflour","tepung beras":"riceflour"
 };
 Object.keys(SYNONYMS_ID).forEach(function(k){SYNONYMS[k]=SYNONYMS_ID[k]});
 var have=homeState.staple.slice(), unknownHave=[], matchFilter="all", showAllMatches=false;
@@ -3347,8 +3449,10 @@ function cardHTML(d,badgeHTML,reasonHTML){
   var name=dishName(d);
   if(isBabyDish(d)&&!badgeHTML)
     badgeHTML='<span class="baby-badge">'+(isIdLang()?"1 anak · tanpa bumbu":"1人份 · 冇調味")+'</span>';
+  if(isDessertDish(d)&&!badgeHTML)
+    badgeHTML='<span class="dessert-badge">'+(isIdLang()?"Pencuci mulut Thailand · setelah makan":"泰式甜品 · 飯後食")+'</span>';
   return '<article class="thumb'+(added?" selected":"")+'">'
-    +'<span class="thumb-cuisine '+cuisine[0]+'">'+escHtml(cardCuisineLabel(d))+'</span>'
+    +'<span class="thumb-cuisine '+cuisine[0]+(isDessertDish(d)?" dessert-chip":"")+'">'+escHtml(cardCuisineLabel(d))+'</span>'
     +'<button class="thumb-main" data-view-dish="'+d.id+'" aria-label="'+escHtml(isIdLang()?("Lihat cara memasak: "+name+" ("+cuisine[1]+")"):("睇做法："+name+"（"+cuisine[1]+"）"))+'">'
     +'<img src="'+dishImg(d)+'" alt="" loading="lazy" decoding="async">'
     +'<span class="thumb-name">'+escHtml(name)+'</span>'
@@ -3527,9 +3631,9 @@ function pairMeal(){
   var veg=best(function(d){return d.cats.indexOf("veg")>=0},picked);
   if(veg)picked.push(veg.d.id);
   var third=best(function(d){return d.cats.indexOf("soup")>=0||d.cats.indexOf("main")>=0},picked)
-    ||best(function(){return true},picked);
+    ||best(function(d){return !isDessertDish(d)},picked);
   if(third)picked.push(third.d.id);
-  results.forEach(function(r){if(picked.length<3&&picked.indexOf(r.d.id)<0)picked.push(r.d.id)});
+  results.forEach(function(r){if(picked.length<3&&picked.indexOf(r.d.id)<0&&!isDessertDish(r.d))picked.push(r.d.id)});
   selected=picked.slice(0,3);
   renderAll();
   var missingAll=[];
@@ -3584,7 +3688,7 @@ var STRINGS={
   collapseSearch:"收起 ⌃",collapseSearchAria:"收起搜尋欄",
   clearSearch:"清除搜尋",clearSearchText:"清除輸入",catsTitle:"分類",densityTitle:"圖卡大小",
   density2:"大圖 · 一行兩個",density3:"快睇 · 一行三個",
-  drawerNote:"<b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。",
+  drawerNote:"<b>BB餐單（3.5歲）</b><br>分 BB午餐同 BB晚餐，各 24 道完整一餐。每道 1 名小朋友份量，<b>完全唔落調味料</b>，只用天然新鮮食材。BB菜唔會出現喺成人「全部／今日推介」。<br><b>中式／泰式／韓式／西式</b><br>頂部或者呢度撳菜系就睇到嗰類餸。泰式、韓式已調到微辣，辣椒可不落或者分開上。泰式入面有12道甜品，撳「泰式甜品」就睇到，飯後食、甜度減咗。<br><b>調味盡量少</b><br>魚露、泡菜、韓式辣醬份量克制，唔好再額外落鹽。湯水煲好先試味。<br><b>蒸焗爐菜</b>撳「蒸焗爐」，每道寫明蒸定焗、溫度、時間、加唔加水同放邊層。",
   back:"← 返去揀餸",pantryTitle:"屋企有咩材料？",
   pantryIntro:"撳選或者打字加入屋企材料，即刻分析邊啲餸<strong>齊晒</strong>、邊啲<strong>差一樣</strong>。鹽、豉油、糖、油唔使揀；魚露、泡菜、韓式辣醬等泰韓材料都可以揀。",
   ingPlaceholder:"打材料名：雞髀、魚露、泡菜、青檸、薯仔…",ingAria:"輸入屋企有嘅材料",addIngredient:"加入材料",
@@ -3628,7 +3732,7 @@ var STRINGS={
   collapseSearch:"Tutup ⌃",collapseSearchAria:"Tutup kolom pencarian",
   clearSearch:"Hapus pencarian",clearSearchText:"Hapus teks pencarian",catsTitle:"Kategori",densityTitle:"Ukuran Kartu Foto",
   density2:"Foto besar · 2 per baris",density3:"Cepat lihat · 3 per baris",
-  drawerNote:"<b>Menu Anak (3,5 tahun)</b><br>Makan siang anak dan makan malam anak, masing-masing 24 menu lengkap. Tiap hidangan untuk 1 anak, <b>tanpa bumbu sama sekali</b>, hanya bahan segar alami. Makanan anak tidak muncul di \"Semua / Rekomendasi Hari Ini\" untuk dewasa.<br><b>Masakan Cina / Thailand / Korea / Barat</b><br>Tekan kategori di atas atau di sini untuk melihat hidangannya. Masakan Thailand dan Korea dibuat sedikit pedas; cabai boleh tidak dipakai atau disajikan terpisah.<br><b>Bumbu sesedikit mungkin</b><br>Kecap ikan, kimchi, dan saus cabai Korea dipakai sedikit. Jangan tambah garam lagi. Cicipi sup sebelum menambah bumbu.<br><b>Oven kukus</b>: tekan \"Oven Kukus\". Tiap hidangan mencantumkan mode kukus atau panggang, suhu, waktu, perlu air atau tidak, dan rak yang dipakai.",
+  drawerNote:"<b>Menu Anak (3,5 tahun)</b><br>Makan siang anak dan makan malam anak, masing-masing 24 menu lengkap. Tiap hidangan untuk 1 anak, <b>tanpa bumbu sama sekali</b>, hanya bahan segar alami. Makanan anak tidak muncul di \"Semua / Rekomendasi Hari Ini\" untuk dewasa.<br><b>Masakan Cina / Thailand / Korea / Barat</b><br>Tekan kategori di atas atau di sini untuk melihat hidangannya. Masakan Thailand dan Korea dibuat sedikit pedas; cabai boleh tidak dipakai atau disajikan terpisah. Di kategori Thailand ada 12 pencuci mulut; tekan \"Pencuci Mulut Thailand\" untuk melihatnya, dimakan setelah makan dengan manis yang dikurangi.<br><b>Bumbu sesedikit mungkin</b><br>Kecap ikan, kimchi, dan saus cabai Korea dipakai sedikit. Jangan tambah garam lagi. Cicipi sup sebelum menambah bumbu.<br><b>Oven kukus</b>: tekan \"Oven Kukus\". Tiap hidangan mencantumkan mode kukus atau panggang, suhu, waktu, perlu air atau tidak, dan rak yang dipakai.",
   back:"← Kembali pilih hidangan",pantryTitle:"Bahan apa yang ada di rumah?",
   pantryIntro:"Pilih atau ketik bahan yang ada di rumah untuk melihat hidangan yang <strong>bahannya lengkap</strong> dan yang <strong>kurang satu bahan</strong>. Garam, kecap asin, gula, dan minyak tidak perlu dipilih. Kecap ikan, kimchi, saus cabai Korea, dan bumbu Thailand/Korea lain boleh dipilih.",
   ingPlaceholder:"Ketik bahan: paha ayam, kecap ikan, kimchi, jeruk nipis, kentang…",ingAria:"Masukkan bahan yang ada di rumah",addIngredient:"Tambah Bahan",
@@ -3815,7 +3919,11 @@ function subKey(name){
     ["bittermelon",["涼瓜","苦瓜"]],["loofah",["絲瓜","勝瓜"]],["celery",["芹菜"]],
     ["greenradish",["青蘿蔔"]],["pomelo",["柚子"]],["zucchini",["翠玉瓜"]],
     ["barley",["薏米"]],["dumplingwrapper",["餃子皮"]],["kidneybeans",["紅腰豆"]],
-    ["glutinousflour",["糯米粉"]],
+    ["glutinousflour",["糯米粉"]],["glutinousrice",["糯米"]],["sago",["西米"]],
+    ["coconutsugar",["椰糖"]],["pandan",["斑蘭"]],["mango",["芒果"]],["banana",["香蕉"]],
+    ["taro",["芋頭"]],["grassjelly",["涼粉"]],["agar",["大菜","瓊脂"]],["redbean",["紅豆"]],
+    ["waterchestnut",["馬蹄"]],["tapiocaflour",["木薯粉"]],["riceflour",["粘米粉"]],
+    ["beetroot",["紅菜頭"]],["ice",["碎冰"]],
     ["limeleaf",["檸檬葉"]],["basil",["金不換","九層塔"]],["lemongrass",["香茅"]],
     ["mint",["薄荷"]],["coriander",["芫荽"]],["chili",["辣椒"]],["shallot",["乾蔥"]],
     ["garlic",["蒜頭"]],["ginger",["薑"]],["onion",["洋蔥"]],["scallion",["蔥"]],
@@ -4365,6 +4473,66 @@ function adultSubAdvice(d,g,idx,key,lang){
           "Roti di steak daging membuat adonan lebih lembut. Boleh tidak pakai, ganti air 2 sdm dan tepung roti 2 sdm. Kalau tidak ada tepung roti, pakai air saja; adonannya lebih padat, jadi goreng pelan-pelan.");
       }
       break;
+    case "mango":
+      core("芒果係呢道甜品主角，冇芒果就唔係芒果糯米飯。可以用熟木瓜或者菠蘿 "+q+" 代替，變成椰汁糯米飯配生果；生果要熟甜，唔好用未熟生果。想食芒果味就買返芒果或者改揀另一道甜品。",
+        "Mangga adalah bintang pencuci mulut ini; tanpa mangga, ini bukan ketan mangga. Bisa ganti pepaya matang atau nanas "+q+", jadi ketan santan dengan buah. Buahnya harus matang dan manis, jangan pakai buah mentah. Kalau ingin rasa mangga, beli mangga atau pilih pencuci mulut lain.");
+      break;
+    case "glutinousrice":
+      core("糯米係糯米飯核心，白米代替唔到煙韌口感。冇糯米唔建議用白米扮糯米飯；可以改揀椰汁湯圓或者其他甜品。想食糯米飯就買返糯米，記得預早浸。",
+        "Beras ketan adalah inti ketan mangga; beras putih tidak bisa menggantikan tekstur kenyalnya. Tanpa beras ketan, jangan meniru dengan beras putih. Pilih bola ketan santan atau pencuci mulut lain. Kalau ingin ketan mangga, beli beras ketan dan rendam lebih awal.");
+      break;
+    case "sago":
+      pair("第一選擇：用小西米或者珍珠西米同等份量 "+q+" 代替，煮嘅時間按大小調整，煮到透明先算熟。冇西米可以用粟米粒加少少粘米粉煮成椰汁粟米糊，但口感會唔同，冇咗煙韌粒粒。",
+        "Pilihan pertama: ganti sagu mutiara kecil atau besar dalam jumlah yang sama "+q+". Sesuaikan waktu masak dengan ukurannya; sagu matang setelah bening. Tanpa sagu, bisa masak jagung pipil dengan sedikit tepung beras jadi bubur jagung santan, tetapi teksturnya berbeda dan tidak kenyal berbutir.");
+      break;
+    case "coconutsugar":
+      pair("第一選擇：用砂糖或者黃糖同等份量 "+q+" 代替，先落八成試味，因為椰糖甜度溫和啲、帶焦香。冇椰糖味道會直白啲，唔好加多糖補，甜度減咗先啱香港人口味。",
+        "Pilihan pertama: ganti gula pasir atau gula cokelat dalam jumlah yang sama "+q+". Masukkan delapan persepuluh dulu lalu cicipi, karena gula kelapa manisnya lebih lembut dan beraroma karamel. Tanpa gula kelapa rasanya lebih sederhana; jangan tambah gula untuk menutupi, manis yang dikurangi lebih cocok.");
+      break;
+    case "pandan":
+      pair("斑蘭葉主要係香味，可以唔落，甜品香味會少啲，但唔影響凝固同口感。唔好用其他香草同等份量代替，味道會唔自然。買到新鮮斑蘭葉先落。",
+        "Daun pandan terutama untuk aroma, jadi boleh tidak pakai. Aroma pencuci mulut berkurang, tetapi kekenyalan dan teksturnya tidak berubah. Jangan ganti rempah daun lain dalam jumlah yang sama karena rasanya tidak alami. Pakai hanya kalau ada daun pandan segar.");
+      break;
+    case "banana":
+      core("香蕉係呢道甜品主角。可以用大蕉或者熟但未爛嘅香蕉 "+q+" 代替，煮嘅時間短啲，唔好煮散。冇香蕉就改揀椰汁芋頭或者椰汁紅豆，唔好用蘋果扮香蕉。",
+        "Pisang adalah bintang pencuci mulut ini. Bisa ganti pisang raja atau pisang matang yang belum lembek "+q+", masak lebih sebentar supaya tidak hancur. Tanpa pisang, pilih talas santan atau kacang merah santan. Jangan ganti apel untuk meniru pisang.");
+      break;
+    case "taro":
+      pair("第一選擇：用番薯或者南瓜 "+q+" 代替，份量照舊，煮到軟身先落椰漿。味道會甜啲、粉糯感唔同，但做法一樣。芋頭要煮到全軟先食，唔好半生。",
+        "Pilihan pertama: ganti ubi jalar atau labu kuning "+q+", jumlahnya sama. Masak sampai lunak sebelum santan masuk. Rasanya lebih manis dan tekstur pulennya berbeda, tetapi cara masaknya sama. Talas harus dimasak sampai benar-benar lunak, jangan setengah matang.");
+      break;
+    case "grassjelly":
+      core("涼粉係呢道甜品主角，冇涼粉就唔係椰汁涼粉。可以用大菜糕切粒 "+q+" 代替，口感爽脆啲、冇涼粉嘅甘香；或者改揀椰汁大菜糕。唔建議用啫喱糖扮涼粉，會太甜。",
+        "Cincau adalah bintang pencuci mulut ini; tanpa cincau, ini bukan cincau santan. Bisa ganti agar-agar santan potong kotak "+q+", teksturnya lebih renyah dan tidak ada aroma khas cincau, atau pilih agar-agar santan. Jangan ganti permen jeli karena terlalu manis.");
+      break;
+    case "agar":
+      core("大菜粉係大菜糕凝固嘅核心，冇大菜粉糕就凝固唔到。可以用大菜條同等凝固力代替，要先浸軟再煮溶；唔好用魚膠粉同等份量代替，凝固時間同口感都唔同，素食亦唔啱。買返大菜粉或者改揀其他甜品。",
+        "Bubuk agar-agar adalah inti yang membuat kue agar mengeras; tanpa itu kuenya tidak akan mengeras. Bisa ganti agar-agar batangan dengan kekuatan yang sama, rendam dulu sampai lunak lalu masak sampai larut. Jangan ganti gelatin dalam jumlah yang sama karena waktu mengeras dan teksturnya berbeda dan tidak cocok untuk vegetarian. Beli bubuk agar-agar atau pilih pencuci mulut lain.");
+      break;
+    case "redbean":
+      pair("第一選擇：用紅腰豆（罐頭，沖淨）或者綠豆 "+q+" 代替。紅腰豆已經熟，煮15分鐘入味就得，唔使浸；綠豆要浸同煮到起沙。味道同口感會唔同，糖份量照舊先試味。",
+        "Pilihan pertama: ganti kacang merah kaleng (bilas bersih) atau kacang hijau "+q+". Kacang kaleng sudah matang, masak 15 menit supaya meresap, tidak perlu direndam; kacang hijau perlu direndam dan dimasak sampai hancur. Rasa dan teksturnya berbeda; gula tetap sama, cicipi dulu.");
+      break;
+    case "waterchestnut":
+      core("馬蹄係紅寶石爽脆嘅核心。可以用沙葛或者蘋果粒 "+q+" 代替，口感冇咁脆、甜味唔同，粉皮一樣要沾滿同煮到透明。想食正宗紅寶石就買返馬蹄。",
+        "Chestnut air adalah inti renyah tub tim krob. Bisa ganti bengkuang atau potongan apel "+q+", teksturnya kurang renyah dan manisnya berbeda; lapisan tepung tetap harus menutupi dan dimasak sampai bening. Kalau ingin tub tim krob asli, beli chestnut air.");
+      break;
+    case "tapiocaflour":
+      pair("第一選擇：用番薯粉同等份量 "+q+" 代替，粉皮一樣晶瑩煙韌。唔好用麵粉或者粘米粉代替，煮出嚟會粉糊糊、唔透明。沾粉之後要篩走多餘粉，先唔會黐埋一嚿。",
+        "Pilihan pertama: ganti tepung ubi jalar dalam jumlah yang sama "+q+"; lapisannya tetap bening dan kenyal. Jangan ganti tepung terigu atau tepung beras karena hasilnya keruh dan tidak bening. Setelah dilapisi tepung, ayak kelebihan tepungnya supaya tidak lengket jadi satu.");
+      break;
+    case "riceflour":
+      pair("粘米粉令椰汁層凝固同糕身企身。可以用粟粉（玉米澱粉）大半份量代替椰汁層嘅粘米粉，口感滑啲；但糕底唔好全用粟粉，會太軟唔企身。冇粘米粉最好買返，或者改揀唔使粉嘅甜品。",
+        "Tepung beras membuat lapisan santan mengeras dan kue tetap tegak. Untuk lapisan santan, bisa ganti tepung maizena sekitar tiga per empat jumlahnya, teksturnya lebih lembut; tetapi lapisan bawah jangan semua maizena karena terlalu lunak. Tanpa tepung beras, lebih baik beli atau pilih pencuci mulut tanpa tepung.");
+      break;
+    case "beetroot":
+      pair("紅菜頭汁只係上色，可以唔落，紅寶石會變白色，味道同口感一樣。唔好用大量食用色素代替；想有紅色就用紅菜頭汁或者洛神花水浸15分鐘。",
+        "Air bit merah hanya untuk warna, jadi boleh tidak pakai; rubinya jadi putih, rasa dan teksturnya sama. Jangan ganti pewarna makanan dalam jumlah besar. Kalau ingin warna merah, rendam dengan air bit merah atau air rosella 15 menit.");
+      break;
+    case "ice":
+      pair("碎冰可以唔落，改用雪凍椰汁，甜品一樣凍食；或者用冰粒代替碎冰。唔好用室溫椰汁配涼粉／紅寶石，口感會差好多。",
+        "Es serut boleh tidak pakai; gunakan santan yang didinginkan di kulkas, pencuci mulut tetap dimakan dingin, atau ganti es batu. Jangan pakai santan suhu ruang untuk cincau / tub tim krob karena teksturnya jauh berbeda.");
+      break;
     default:
       kind="category";
       var proteinSwap={
@@ -4605,10 +4773,10 @@ function pickToday(){
   take(1,function(d){return has(d,"chinese")&&has(d,"soup")});
   take(1,function(d){return has(d,"chinese")&&!has(d,"soup")&&(has(d,"meat")||has(d,"seafood"))});
   take(1,function(d){return has(d,"chinese")&&!has(d,"soup")});
-  take(2,function(d){return has(d,"thai")});
+  take(2,function(d){return has(d,"thai")&&!has(d,"dessert")});
   take(2,function(d){return has(d,"korean")});
   take(2,function(d){return has(d,"western")});
-  take(9-picked.length,function(){return true});
+  take(9-picked.length,function(d){return !has(d,"dessert")});
   return shuffled(picked);
 }
 var todayIds=pickToday();
@@ -5207,6 +5375,7 @@ $("#customNote").addEventListener("input",renderHelper);
 function cookingOrder(){
   function rank(d){
     if(isBabyDish(d)) return d.meal==="lunch"?2:3;
+    if(isDessertDish(d)) return 5;
     var has=function(c){return d.cats.indexOf(c)>=0};
     if(has("soup")&&d.time>=40) return 0;
     if(has("steamoven")) return 1;
@@ -6169,6 +6338,7 @@ function pairRoleLabel(role){
   if(role==="soup")return id?"Sup":"湯";
   if(role==="main")return id?"Hidangan utama":"主菜";
   if(role==="veg")return id?"Sayur / tahu / telur":"蔬菜／豆腐蛋";
+  if(role==="dessert")return id?"Pencuci mulut (pilihan)":"飯後甜品（可選）";
   return id?"Makanan lengkap anak":"BB完整一餐";
 }
 function pairPool(role,exclude){
@@ -6181,6 +6351,8 @@ function pairPool(role,exclude){
   return DISHES.filter(function(d){
     if(exclude.indexOf(d.id)>=0)return false;
     var has=function(c){return d.cats.indexOf(c)>=0};
+    if(role==="dessert")return has("dessert");
+    if(has("dessert"))return false;
     if(role==="soup")return has("soup");
     if(role==="main")return !has("soup")&&(has("meat")||has("seafood")||has("main"));
     return has("veg")&&!has("soup");
@@ -6233,10 +6405,12 @@ function pickPairDish(role,exclude,others){
 }
 function generatePair(){
   if(pairMode==="adult"){
+    var keepDessert=pairSlots.filter(function(x){return x.role==="dessert"})[0];
     var main=pickPairDish("main",[],[]);
     var soup=pickPairDish("soup",[main.id],[main]);
     var veg=pickPairDish("veg",[main.id,soup.id],[main,soup]);
     pairSlots=[{role:"soup",id:soup.id},{role:"main",id:main.id},{role:"veg",id:veg.id}];
+    if(keepDessert)pairSlots.push(keepDessert);
   }else{
     var baby=pickPairDish("baby",[],[]);
     pairSlots=baby?[{role:"baby",id:baby.id}]:[];
@@ -6267,8 +6441,8 @@ function renderPair(){
   var id=isIdLang();
   $("#pairTitle").textContent=id?"Menu Sekali Tekan":"一鍵配餐";
   $("#pairIntro").textContent=id
-    ?"Menu dewasa: sup + hidangan utama + sayur / tahu / telur. Tidak suka satu hidangan? Ganti hidangan itu saja. Menu menghindari hidangan 7 hari terakhir dan mengutamakan kesukaan, masakan pembantu yang enak, dan bahan pokok rumah. Makanan anak tanpa bumbu sama sekali dan menghindari bahan yang anak tidak makan."
-    :"成人一餐有湯、主菜同蔬菜／豆腐蛋；唔鍾意邊道就換嗰道，其他唔郁。會避開最近 7 日食過嘅菜，優先鍾意、姐姐煮得好同屋企常備材料用得着嘅菜。BB餐完全唔落調味料，會避開BB唔食清單材料。";
+    ?"Menu dewasa: sup + hidangan utama + sayur / tahu / telur. Pencuci mulut Thailand bersifat pilihan setelah makan; tekan tombolnya untuk menambah, tidak otomatis. Tidak suka satu hidangan? Ganti hidangan itu saja. Menu menghindari hidangan 7 hari terakhir dan mengutamakan kesukaan, masakan pembantu yang enak, dan bahan pokok rumah. Makanan anak tanpa bumbu sama sekali dan menghindari bahan yang anak tidak makan."
+    :"成人一餐有湯、主菜同蔬菜／豆腐蛋；泰式甜品係可選飯後甜品，撳掣先加，唔會自動加入。唔鍾意邊道就換嗰道，其他唔郁。會避開最近 7 日食過嘅菜，優先鍾意、姐姐煮得好同屋企常備材料用得着嘅菜。BB餐完全唔落調味料，會避開BB唔食清單材料。";
   Array.prototype.forEach.call(document.querySelectorAll("[data-pair-mode]"),function(b){
     var m=b.getAttribute("data-pair-mode");
     b.setAttribute("aria-pressed",String(m===pairMode));
@@ -6286,6 +6460,7 @@ function renderPair(){
     box.innerHTML='<p class="empty">'+escHtml(id?"Tekan \"Ganti Semua\" untuk membuat menu.":"撳「成餐換過」配一餐。")+"</p>";
     return;
   }
+  var hasDessertSlot=pairSlots.some(function(x){return x.role==="dessert"});
   box.innerHTML=pairSlots.map(function(slot,i){
     var d=dish(slot.id); if(!d)return "";
     var added=selected.indexOf(d.id)>=0;
@@ -6300,7 +6475,20 @@ function renderPair(){
       +escHtml(added?(id?"✓ Sudah ditambah":"✓ 已加入"):(id?"＋ Tambah":"＋ 加入"))+"</button>"
       +'<button type="button" class="pair-view" data-pair-view="'+d.id+'">'+escHtml(id?"Lihat cara masak":"睇做法")+"</button>"
       +"</div></div></article>";
-  }).join("");
+  }).join("")
+    +(pairMode==="adult"&&!hasDessertSlot
+      ?'<button type="button" class="pair-add-dessert" id="pairAddDessert">'
+        +escHtml(id?"＋ Tambah pencuci mulut Thailand (pilihan, tidak otomatis)":"＋ 加一道泰式甜品（可選，唔會自動加）")
+        +"</button>"
+      :"");
+  var addDessertBtn=box.querySelector("#pairAddDessert");
+  if(addDessertBtn)addDessertBtn.onclick=function(){
+    var next=pickPairDish("dessert",pairSlots.map(function(x){return x.id}),pairSlots.map(function(x){return dish(x.id)}));
+    if(!next){toast(id?"Belum ada pencuci mulut untuk ditambah.":"暫時冇甜品可以加");return}
+    pairSlots.push({role:"dessert",id:next.id});
+    renderPair();
+    toast(id?("Pencuci mulut ditambah: "+dishName(next)):("加咗甜品「"+next.zh+"」，撳加入先入餐單"));
+  };
   Array.prototype.forEach.call(box.querySelectorAll("[data-pair-swap]"),function(b){
     b.onclick=function(){
       var i=+b.getAttribute("data-pair-swap"), slot=pairSlots[i];
@@ -6657,9 +6845,10 @@ var SHOP_CAT_KEYS={
   dry:["rice","pasta","noodles","ricenoodles","koreannoodles","tteok","flour","bread",
        "vermicelli","seaweed","seaweedsoup","peanut","cashew","sesame","goji","dates",
        "driedcabbage","woodear","lentil","millet","barley","dumplingwrapper",
-       "kidneybeans","glutinousflour"],
+       "kidneybeans","glutinousflour","glutinousrice","sago","grassjelly","agar",
+       "redbean","tapiocaflour","riceflour"],
   season:["fishsauce","coconutmilk","currypaste","tomyumpaste","tamarind","limeleaf",
-          "kimchi","gochujang","doenjang","sesameoil","honey"]
+          "kimchi","gochujang","doenjang","sesameoil","honey","coconutsugar"]
 };
 function shopCategory(key){
   if(!key)return "other";
@@ -6933,7 +7122,7 @@ function timelineItems(ordered,zh){
   /* mains, longer first */
   adults.filter(function(d){
     var has=function(c){return d.cats.indexOf(c)>=0};
-    return !(has("soup")&&d.time>=40)&&!has("steamoven")
+    return !has("dessert")&&!(has("soup")&&d.time>=40)&&!has("steamoven")
       &&!(has("veg")&&!has("meat")&&!has("seafood")&&!has("main"))&&d.time>12;
   }).sort(function(a,b){return b.time-a.time}).forEach(function(d){
     var detail=dishStepText(d,zh,["炒","煎","炆","蒸","煮","tumis","goreng","kukus","masak"]);
@@ -6944,6 +7133,7 @@ function timelineItems(ordered,zh){
   /* quick veg / easily overcooked last */
   adults.filter(function(d){
     var has=function(c){return d.cats.indexOf(c)>=0};
+    if(has("dessert"))return false;
     if(has("soup")&&d.time>=40)return false;
     if(has("steamoven"))return false;
     return (has("veg")&&!has("meat")&&!has("seafood")&&!has("main"))||d.time<=12;
@@ -6952,6 +7142,17 @@ function timelineItems(ordered,zh){
       title:name(d),
       detail:(zh?"最後先煮，唔好煮太耐，保持翠綠爽脆。":"Masak paling akhir, jangan terlalu lama agar tetap segar.")
         +" "+dishStepText(d,zh,["炒","灼","蒸","tumis","rebus","kukus"]),
+      minutes:0});
+  });
+  /* desserts last: chilled ones must be made ahead */
+  adults.filter(isDessertDish).forEach(function(d){
+    var chilled=/雪|凍食|碎冰/.test((d.stepsZh||[]).join(" "));
+    items.push({key:"dessert-"+d.id,phase:zh?"飯後甜品":"Pencuci mulut",baby:false,
+      title:name(d),
+      detail:(chilled
+        ?(zh?"要雪凍嘅甜品提早整定放雪櫃，飯後先拎出嚟。":"Pencuci mulut dingin dibuat lebih awal dan disimpan di kulkas, keluarkan setelah makan.")
+        :(zh?"飯後先上，暖食或者室溫食。":"Sajikan setelah makan, hangat atau suhu ruang."))
+        +" "+dishStepText(d,zh,["蒸","煮","雪","kukus","masak","kulkas"]),
       minutes:0});
   });
   items.push({key:"finish",phase:zh?"完成":"Selesai",baby:babies.length>0,
@@ -7082,6 +7283,9 @@ function closeDrawer(){
 }
 function switchView(name,instant){
   currentView=name;
+  /* 姐姐餐單預設印尼文：開姐姐版自動切印尼文（唔改全站語言，
+     太太可以撳中文對照；姐姐連結本身亦預設印尼文） */
+  if(name==="helper"&&!linkMode){helperLang="id";renderHelper()}
   document.documentElement.lang=siteLang==="id"?"id":"zh-Hant";
   ["pantry","pick","menu","helper","pair","home"].forEach(function(v){
     $("#view-"+v).hidden=v!==name;
