@@ -904,7 +904,7 @@ body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
     <div class="drawer-group">
       <h3 id="drawerFeaturesTitle">功能</h3>
       <div class="drawer-nav">
-        <button data-drawer-nav="pick"><span id="drawerPickLabel">揀餸</span><span class="n" id="pickCount">126 道</span></button>
+        <button data-drawer-nav="pick"><span id="drawerPickLabel">揀餸</span><span class="n" id="pickCount">174 道</span></button>
         <button class="baby-entry" id="drawerBaby"><span id="drawerBabyLabel">BB餐單（3.5歲）</span><span class="n" id="babyCount">48 道</span></button>
         <button data-drawer-nav="menu"><span id="drawerMenuLabel">今晚餐單</span><span class="drawer-badge" id="navCount" hidden>0</span></button>
         <button data-drawer-nav="pantry"><span id="drawerPantryLabel">我有咩材料</span><span class="drawer-badge" id="haveCount" hidden>0</span></button>
@@ -1253,6 +1253,10 @@ body.density-3 .rec-badge{margin:0 7px 8px;padding:4px 6px;font-size:.7rem}
 <script src="images-12.js"></script>
 <script src="images-13.js"></script>
 <script src="images-14.js"></script>
+<script src="images-15.js"></script>
+<script src="images-16.js"></script>
+<script src="images-17.js"></script>
+<script src="images-18.js"></script>
 <script>
 /* 材料格式: [中文, Bahasa, 份量(3人), 中文單位, Bahasa單位, 是否基本調味]
    基本調味 = 鹽/豉油/糖/油/黑椒，唔入買餸清單 */
@@ -1908,7 +1912,258 @@ var DISHES=[
  ing:[["麵包","Roti",6,"片","lembar"],["牛油","Mentega",30,"克","gram"],["蒜頭","Bawang putih",3,"瓣","siung"],["鹽","Garam",0.5,"茶匙","sdt",1]],
  stepsZh:["牛油放軟，加蒜蓉同鹽拌勻，搽喺麵包一面。","蒸焗爐揀焗模式180°C預熱，唔使加水。麵包一層放焗盤，焗盤放中層。","焗8分鐘到邊金黃。麵包易燶，最後2分鐘要睇住。","戴隔熱手套拎出，趁熱食。"],
  stepsId:["Lembutkan mentega, campur bawang putih cincang dan garam. Oleskan ke satu sisi roti.","Panaskan oven kukus mode panggang (oven) 180°C, tidak perlu isi air. Tata roti satu lapis di loyang, taruh di rak tengah.","Panggang 8 menit sampai pinggirnya keemasan. Roti mudah gosong, awasi 2 menit terakhir.","Ambil dengan sarung tangan tahan panas, sajikan selagi panas."]}
+,
+/* ===== 新增菜式 48道：中式12 ===== */
+{id:"bitter-melon-beef",zh:"涼瓜炒牛肉",idn:"Sapi Tumis Pare",cats:["chinese","meat","veg"],time:20,level:"容易",season:"豉油、糖",desc:"涼瓜先用鹽醃一陣去苦，牛肉快炒唔好老。夏天食好清爽，配白飯一流。",
+ ing:[["牛肉片","Irisan daging sapi",450,"克","gram"],["涼瓜","Pare",1.5,"條","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["糖","Gula",0.75,"茶匙","sdt",1],["鹽","Garam",0.75,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["涼瓜切半去籽，切片，加鹽拌勻醃10分鐘，沖水瀝乾，苦味會少啲。","牛肉加豉油、糖同半湯匙油拌勻，醃10分鐘。蒜頭切碎。","鑊落油大火炒牛肉到剛變色，盛起。","原鑊落蒜蓉同涼瓜，炒2分鐘，加少少水冚蓋煮1分鐘。","牛肉倒返入鑊，拌勻30秒，牛肉全熟就上碟。"],
+ stepsId:["Belah pare, buang bijinya, iris. Campur garam, diamkan 10 menit, bilas dan tiriskan supaya tidak terlalu pahit.","Campur sapi dengan kecap asin, gula, dan setengah sdm minyak, diamkan 10 menit. Cincang bawang putih.","Panaskan minyak, tumis sapi api besar sampai baru berubah warna, angkat.","Di wajan yang sama, tumis bawang putih dan pare 2 menit. Tambah sedikit air, tutup 1 menit.","Masukkan sapi kembali, aduk 30 detik. Sajikan setelah sapi matang."]},
 
+{id:"celery-squid",zh:"芹菜炒魷魚",idn:"Cumi Tumis Seledri",cats:["chinese","seafood","veg"],time:15,level:"容易",season:"鹽、胡椒",desc:"魷魚灼一灼再快炒，爽脆唔韌。芹菜香氣夠，少少鹽已經好食。",
+ ing:[["魷魚","Cumi-cumi",600,"克","gram"],["芹菜","Seledri",300,"克","gram"],["紅蘿蔔","Wortel",0.75,"條","buah"],["薑","Jahe",3,"片","iris"],["蒜頭","Bawang putih",3,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["胡椒粉","Lada bubuk",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["魷魚洗淨切件，表面𠝹花。芹菜切段，紅蘿蔔切絲，蒜頭切碎。","滾水落魷魚灼20秒，撈起瀝乾，唔好灼太耐。","鑊落油爆香薑片同蒜蓉，落芹菜同紅蘿蔔絲炒1分鐘。","落魷魚大火炒30秒，加鹽同胡椒粉拌勻上碟。"],
+ stepsId:["Cuci cumi, potong-potong, kerat permukaannya. Potong seledri, iris wortel tipis, cincang bawang putih.","Rebus cumi dalam air mendidih 20 detik, angkat dan tiriskan. Jangan terlalu lama.","Panaskan minyak, tumis jahe dan bawang putih sampai harum. Masukkan seledri dan wortel, tumis 1 menit.","Masukkan cumi, tumis api besar 30 detik. Tambahkan garam dan lada, aduk rata, sajikan."]},
+
+{id:"braised-tofu-shiitake",zh:"冬菇炆豆腐",idn:"Tahu Jamur Shiitake Masak Kecap",cats:["chinese","veg"],time:25,level:"容易",season:"豉油、糖",desc:"豆腐煎香再炆，冬菇索晒汁。唔使肉都好下飯，姐姐好易煮。",
+ ing:[["硬豆腐","Tahu keras",3,"磚","buah"],["乾冬菇","Jamur shiitake kering",12,"隻","buah"],["蔥","Daun bawang",1.5,"棵","batang"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["糖","Gula",1.5,"茶匙","sdt",1],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["冬菇浸軟，浸菇水留起半碗。豆腐切塊，抹乾水。","鑊落油，中火煎豆腐每邊3分鐘到金黃，盛起。","原鑊落冬菇炒1分鐘，加浸菇水、豉油同糖，煮滾。","豆腐倒返入鑊，細火炆8分鐘，間中輕輕推下，唔好整爛。","大火收汁少少，灑蔥花上碟。"],
+ stepsId:["Rendam jamur sampai lunak, simpan setengah mangkuk air rendamannya. Potong tahu, keringkan.","Panaskan minyak, goreng tahu api sedang 3 menit tiap sisi sampai keemasan, angkat.","Di wajan yang sama, tumis jamur 1 menit. Tambahkan air rendaman jamur, kecap asin, dan gula, didihkan.","Masukkan tahu kembali, masak api kecil 8 menit. Geser pelan-pelan, jangan sampai hancur.","Besarkan api sebentar supaya saus berkurang. Taburi daun bawang, sajikan."]},
+
+{id:"fuzzy-melon-vermicelli-pot",zh:"節瓜粉絲蝦米煲",idn:"Kundur Muda Soun Udang Kering",cats:["chinese","veg","seafood"],time:25,level:"容易",season:"鹽、蒜蓉",desc:"節瓜煮到軟甜，粉絲索晒蝦米鮮味。一煲過，唔使點睇火。",
+ ing:[["節瓜","Kundur muda",3,"條","buah"],["粉絲","Soun",75,"克","gram"],["蝦米","Udang kering",3,"湯匙","sdm"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["蔥","Daun bawang",1.5,"棵","batang"],["鹽","Garam",0.75,"茶匙","sdt",1],["油","Minyak",1.5,"湯匙","sdm",1]],
+ stepsZh:["粉絲浸軟剪短，蝦米浸10分鐘。節瓜去皮切件，蒜頭切碎。","鑊落油爆香蒜蓉同蝦米，落節瓜炒2分鐘。","加一碗水，冚蓋中火煮8分鐘到節瓜軟。","落粉絲煮2分鐘，加鹽試味，粉絲索汁就熄火，灑蔥花。"],
+ stepsId:["Rendam soun sampai lunak, potong pendek. Rendam udang kering 10 menit. Kupas kundur muda, potong-potong. Cincang bawang putih.","Panaskan minyak, tumis bawang putih dan udang kering sampai harum. Masukkan kundur, tumis 2 menit.","Tambahkan semangkuk air, tutup wajan, masak api sedang 8 menit sampai kundur lunak.","Masukkan soun, masak 2 menit. Tambahkan garam, cicipi. Matikan api setelah soun menyerap kuah, taburi daun bawang."]},
+
+{id:"green-red-carrot-pork-soup",zh:"青紅蘿蔔豬骨湯",idn:"Sup Tulang Babi Lobak Hijau Wortel",cats:["chinese","soup","meat"],time:90,level:"容易",season:"少少鹽",desc:"香港家常老火湯，青蘿蔔清甜，紅蘿蔔出甜味。煲好先落少少鹽。",
+ ing:[["豬骨","Tulang babi",750,"克","gram"],["青蘿蔔","Lobak hijau",1.5,"條","buah"],["紅蘿蔔","Wortel",1.5,"條","buah"],["蜜棗","Kurma madu",3,"粒","buah"],["薑","Jahe",3,"片","iris"],["水","Air",3000,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1]],
+ stepsZh:["豬骨出水5分鐘，沖淨。青蘿蔔、紅蘿蔔去皮切大塊。","水煮滾，落豬骨、青蘿蔔、紅蘿蔔、蜜棗同薑。","再滾起後轉細火，煲1小時15分鐘。","試味，加少少鹽就飲得。湯渣可以點豉油食。"],
+ stepsId:["Rebus tulang babi 5 menit, bilas bersih. Kupas lobak hijau dan wortel, potong besar.","Didihkan air, masukkan tulang babi, lobak hijau, wortel, kurma madu, dan jahe.","Setelah mendidih lagi, kecilkan api, masak 1 jam 15 menit.","Cicipi, tambahkan sedikit garam. Isi sup bisa dimakan dengan kecap asin."]},
+
+{id:"wintermelon-barley-pork-soup",zh:"冬瓜薏米瘦肉湯",idn:"Sup Kundur Jelai Daging Babi",cats:["chinese","soup","meat"],time:75,level:"容易",season:"少少鹽",desc:"夏天飲最舒服，冬瓜清甜，薏米煙韌。瘦肉唔肥，湯清唔油。",
+ ing:[["瘦肉","Daging babi tanpa lemak",450,"克","gram"],["冬瓜","Kundur",900,"克","gram"],["薏米","Jelai (barley)",75,"克","gram"],["薑","Jahe",3,"片","iris"],["水","Air",2700,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1]],
+ stepsZh:["薏米浸30分鐘。瘦肉切大塊，出水沖淨。冬瓜去皮去籽切大塊。","水煮滾，落薏米、瘦肉同薑，細火煲40分鐘。","落冬瓜，再煲25分鐘到冬瓜軟同半透明。","加少少鹽試味就飲得。"],
+ stepsId:["Rendam jelai 30 menit. Potong daging babi besar-besar, rebus sebentar, bilas. Kupas kundur, buang bijinya, potong besar.","Didihkan air, masukkan jelai, daging babi, dan jahe. Masak api kecil 40 menit.","Masukkan kundur, masak 25 menit lagi sampai kundur lunak dan agak bening.","Tambahkan sedikit garam, cicipi, sajikan."]},
+
+{id:"baked-char-siu",zh:"蜜汁焗叉燒",idn:"Char Siu Panggang Madu",cats:["steamoven","chinese","meat"],time:55,level:"容易",season:"豉油、蜜糖",desc:"用梅頭肉焗，唔肥唔柴。蜜糖最後先掃，焗出嚟亮身又唔燶。",
+ ovenZh:"蒸焗爐：焗模式200°C先預熱 · 唔使加水 · 焗盤放中層 · 焗30分鐘",ovenId:"Oven kukus: mode panggang (oven) 200°C, panaskan dulu · tidak perlu isi air · loyang di rak tengah · panggang 30 menit",
+ ing:[["梅頭豬肉","Daging babi bagian leher",750,"克","gram"],["豉油","Kecap asin",3,"湯匙","sdm",1],["蜜糖","Madu",3,"湯匙","sdm"],["糖","Gula",1.5,"湯匙","sdm",1],["蒜頭","Bawang putih",3,"瓣","siung"]],
+ stepsZh:["梅頭肉切成長條，約3厘米厚。蒜頭切碎。","肉加豉油、糖、蒜蓉同1湯匙蜜糖拌勻，醃最少30分鐘，過夜更入味。","蒸焗爐揀焗模式200°C預熱，唔使加水。焗盤鋪牛油紙，肉放上面，焗盤放中層。","焗15分鐘，反轉再焗12分鐘。掃上剩低蜜糖，再焗3分鐘到表面微焦。","戴隔熱手套拎出，放10分鐘先切件，肉要全熟、冇粉紅色。"],
+ stepsId:["Potong daging babi memanjang, tebal sekitar 3 cm. Cincang bawang putih.","Campur daging dengan kecap asin, gula, bawang putih, dan 1 sdm madu. Diamkan minimal 30 menit, semalaman lebih enak.","Panaskan oven kukus mode panggang (oven) 200°C, tidak perlu isi air. Alasi loyang dengan kertas roti, letakkan daging di atasnya, taruh loyang di rak tengah.","Panggang 15 menit, balik, panggang 12 menit lagi. Olesi sisa madu, panggang 3 menit sampai permukaan agak kecokelatan.","Ambil dengan sarung tangan tahan panas. Diamkan 10 menit sebelum diiris. Daging harus matang, tidak ada warna pink."]},
+
+{id:"steamed-loofah-vermicelli",zh:"蒜蓉粉絲蒸絲瓜",idn:"Oyong Kukus Soun Bawang Putih",cats:["steamoven","chinese","veg"],time:25,level:"好易",season:"豉油、蒜蓉",desc:"絲瓜蒸完好甜，粉絲墊底索汁。蒜蓉唔使落太多，食到絲瓜原味。",
+ ovenZh:"蒸焗爐：蒸模式 · 水箱加滿水 · 耐熱碟放中層 · 蒸12分鐘",ovenId:"Oven kukus: mode kukus (steam) · isi tangki air sampai penuh · piring tahan panas di rak tengah · kukus 12 menit",
+ ing:[["絲瓜","Oyong",3,"條","buah"],["粉絲","Soun",60,"克","gram"],["蒜頭","Bawang putih",6,"瓣","siung"],["辣椒（可不落）","Cabai (boleh tidak pakai)",0.75,"隻","buah"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["油","Minyak",1.5,"湯匙","sdm",1]],
+ stepsZh:["粉絲浸軟剪短，鋪喺耐熱碟底。絲瓜去皮切厚件，排喺粉絲上面。","蒜頭切碎，加豉油同油拌勻，淋喺絲瓜面。辣椒切粒，想辣先落。","水箱加滿水，碟放蒸焗爐中層，揀蒸模式蒸12分鐘。","開門企側少少，等蒸氣散先，戴隔熱手套拎出。絲瓜軟身就食得。"],
+ stepsId:["Rendam soun sampai lunak, potong pendek, tata di dasar piring tahan panas. Kupas oyong, potong tebal, tata di atas soun.","Cincang bawang putih, campur kecap asin dan minyak, siram ke atas oyong. Cabai potong kecil, pakai hanya kalau mau pedas.","Isi tangki air sampai penuh. Taruh piring di rak tengah oven kukus, pilih mode kukus (steam), kukus 12 menit.","Buka pintu sambil berdiri di samping, tunggu uap keluar dulu. Ambil dengan sarung tangan tahan panas. Sajikan setelah oyong lunak."]},
+
+{id:"claypot-chicken-rice",zh:"冬菇臘腸雞肉煲仔飯",idn:"Nasi Ayam Jamur Sosis Cina Claypot",cats:["chinese","main","meat"],time:45,level:"容易",season:"豉油",desc:"一煲過有飯有餸，冬菇同臘腸嘅香味入晒飯。唔使另外煮餸。",
+ ing:[["白米","Beras putih",300,"克","gram"],["雞髀肉","Paha ayam",450,"克","gram"],["乾冬菇","Jamur shiitake kering",9,"隻","buah"],["臘腸","Sosis Cina (lap cheong)",1.5,"條","buah"],["蔥","Daun bawang",1.5,"棵","batang"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["油","Minyak",1.5,"茶匙","sdt",1],["水","Air",390,"毫升","ml"]],
+ stepsZh:["冬菇浸軟切半。雞髀肉切件，加豉油同油醃15分鐘。臘腸切片。","白米洗淨，放入煲加水，中火煮到水面同飯面齊平，見到小洞。","雞件、冬菇、臘腸鋪喺飯面，冚蓋轉最細火煮12分鐘。","熄火焗10分鐘唔好開蓋。開蓋灑蔥花，拌勻食，雞肉要全熟。"],
+ stepsId:["Rendam jamur sampai lunak, potong dua. Potong paha ayam, campur kecap asin dan minyak, diamkan 15 menit. Iris sosis Cina.","Cuci beras, masukkan ke panci tanah liat / panci tebal, tambah air. Masak api sedang sampai air sejajar permukaan nasi dan terlihat lubang kecil.","Tata ayam, jamur, dan sosis di atas nasi. Tutup panci, kecilkan api paling kecil, masak 12 menit.","Matikan api, diamkan 10 menit, jangan buka tutup. Taburi daun bawang, aduk rata. Ayam harus matang."]},
+
+{id:"shrimp-chive-dumplings",zh:"蝦仁韭菜餃",idn:"Pangsit Udang Kucai",cats:["chinese","main","seafood","veg"],time:50,level:"容易",season:"鹽、胡椒",desc:"韭菜同蝦仁好夾，烚熟點少少豉油就得。包多啲可以急凍，下次直接烚。",
+ ing:[["餃子皮","Kulit pangsit",36,"塊","lembar"],["蝦仁","Udang kupas",380,"克","gram"],["韭菜","Kucai",220,"克","gram"],["雞蛋","Telur",1.5,"隻","butir"],["鹽","Garam",0.75,"茶匙","sdt",1],["胡椒粉","Lada bubuk",0.5,"茶匙","sdt",1],["油","Minyak",1.5,"茶匙","sdt",1]],
+ stepsZh:["蝦仁抹乾，切粒，唔好剁太碎。韭菜洗淨切碎，拌油先，唔會出水。","蝦粒、韭菜、雞蛋、鹽、胡椒粉拌勻做餡。","餃子皮邊沾水，放一茶匙餡，對摺捏實邊。","水滾落餃子，輕輕推下唔好黐底。浮起後再煮2分鐘，蝦要全熟，撈起食。"],
+ stepsId:["Keringkan udang, potong kecil-kecil, jangan terlalu halus. Cuci kucai, potong kecil, campur minyak dulu supaya tidak berair.","Campur udang, kucai, telur, garam, dan lada jadi isian.","Basahi pinggir kulit pangsit dengan air. Taruh 1 sdt isian, lipat dua, tekan pinggirnya sampai rapat.","Didihkan air, masukkan pangsit, geser pelan supaya tidak lengket di dasar. Setelah mengapung, masak 2 menit lagi. Udang harus matang, angkat dan sajikan."]},
+
+{id:"century-egg-tofu",zh:"皮蛋豆腐",idn:"Tahu Telur Pitan",cats:["chinese","veg"],time:10,level:"好易",season:"豉油、蔥花",desc:"唔使開火，夏天食好涼快。豆腐用嫩豆腐，淋少少豉油已經夠。",
+ ing:[["嫩豆腐","Tahu sutra",1.5,"盒","kotak"],["皮蛋","Telur pitam (century egg)",3,"隻","butir"],["蔥","Daun bawang",1.5,"棵","batang"],["芫荽","Daun ketumbar",1.5,"棵","batang"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["麻油","Minyak wijen",0.75,"茶匙","sdt"]],
+ stepsZh:["豆腐倒出瀝水，成磚放碟，或者切大塊。","皮蛋剝殼，每隻切4件，排喺豆腐上面。","淋豉油同麻油，灑蔥花同芫荽，食嗰陣輕輕拌下。"],
+ stepsId:["Keluarkan tahu, tiriskan airnya. Taruh utuh di piring atau potong besar.","Kupas telur pitam, potong tiap telur jadi 4, tata di atas tahu.","Siram kecap asin dan minyak wijen. Taburi daun bawang dan ketumbar. Aduk pelan saat dimakan."]},
+
+{id:"wood-ear-cucumber-salad",zh:"涼拌木耳青瓜",idn:"Salad Jamur Kuping Mentimun",cats:["chinese","veg"],time:20,level:"好易",season:"豉油、蒜蓉",desc:"爽脆開胃，唔使煮好耐。木耳一定要煮熟先涼拌，唔好生食。",
+ ing:[["乾木耳","Jamur kuping kering",30,"克","gram"],["青瓜","Mentimun",1.5,"條","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["辣椒（可不落）","Cabai (boleh tidak pakai)",0.75,"隻","buah"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["糖","Gula",0.75,"茶匙","sdt",1],["麻油","Minyak wijen",0.75,"茶匙","sdt"]],
+ stepsZh:["木耳浸軟，去硬蒂撕小塊。滾水煮3分鐘，撈起過冷河瀝乾。","青瓜拍扁切件，加少少鹽醃10分鐘，倒走水。","蒜頭切碎，同豉油、糖、麻油拌成汁。","木耳同青瓜拌汁，辣椒可不落。放雪櫃15分鐘更入味。"],
+ stepsId:["Rendam jamur kuping sampai lunak, buang bagian kerasnya, sobek kecil. Rebus 3 menit, angkat, bilas air dingin, tiriskan.","Memarkan mentimun, potong-potong. Campur sedikit garam, diamkan 10 menit, buang airnya.","Cincang bawang putih, campur kecap asin, gula, dan minyak wijen jadi saus.","Campur jamur dan mentimun dengan saus. Cabai boleh tidak pakai. Simpan di kulkas 15 menit supaya lebih meresap."]},
+
+/* ===== 新增菜式 48道：泰式12 ===== */
+{id:"thai-massaman-beef",zh:"泰式馬沙文燉牛肉",idn:"Kari Massaman Sapi Thailand",cats:["thai","meat","veg"],time:60,level:"容易",season:"黃咖喱醬、椰漿、魚露",desc:"馬沙文係泰式咖喱入面最溫和，唔辣，薯仔同花生燉到入味。配白飯食。",
+ ing:[["牛肉（切粒）","Daging sapi potong kotak",680,"克","gram"],["薯仔","Kentang",3,"個","buah"],["洋蔥","Bawang bombai",1.5,"個","buah"],["黃咖喱醬","Pasta kari kuning",2.25,"湯匙","sdm"],["椰漿","Santan",600,"毫升","ml"],["花生","Kacang tanah",3,"湯匙","sdm"],["魚露","Kecap ikan",1.5,"湯匙","sdm"],["糖","Gula",1.5,"茶匙","sdt",1],["油","Minyak",1.5,"湯匙","sdm",1]],
+ stepsZh:["牛肉切大粒，薯仔、洋蔥切塊。","鑊落油同黃咖喱醬，中火炒1分鐘到香，落牛肉炒到變色。","加椰漿煮滾，轉細火燉35分鐘，牛肉開始軟。","落薯仔、洋蔥、花生，再燉15分鐘到薯仔軟、牛肉全熟。加魚露同糖試味。"],
+ stepsId:["Potong sapi kotak besar. Potong kentang dan bawang bombai.","Panaskan minyak dan pasta kari kuning, tumis api sedang 1 menit sampai harum. Masukkan sapi, tumis sampai berubah warna.","Tambahkan santan, didihkan. Kecilkan api, masak 35 menit sampai sapi mulai empuk.","Masukkan kentang, bawang bombai, dan kacang tanah. Masak 15 menit lagi sampai kentang lunak dan sapi matang. Tambahkan kecap ikan dan gula, cicipi."]},
+
+{id:"thai-basil-pork-rice",zh:"泰式金不換肉碎飯",idn:"Nasi Babi Cincang Kemangi Thailand",cats:["thai","main","meat"],time:20,level:"好易",season:"魚露、金不換",desc:"泰國街頭最常見嘅一碟飯，金不換香氣好出。辣椒可不落，煎蛋鋪面。",
+ ing:[["豬肉碎","Daging babi cincang",450,"克","gram"],["白飯","Nasi putih",3,"碗","mangkuk"],["雞蛋","Telur",3,"隻","butir"],["金不換","Daun basil Thailand",45,"克","gram"],["豆角","Buncis panjang",150,"克","gram"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["辣椒（可不落）","Cabai (boleh tidak pakai)",1.5,"隻","buah"],["魚露","Kecap ikan",2.25,"湯匙","sdm"],["糖","Gula",0.75,"茶匙","sdt",1],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["豆角切粒，蒜頭切碎，金不換摘葉。","鑊落1湯匙油，煎蛋到蛋白全熟，盛起。","原鑊落油爆香蒜蓉，落肉碎大火炒散，炒到全熟。","落豆角炒1分鐘，加魚露同糖。熄火拌入金不換，辣椒可不落。","肉碎鋪喺白飯面，放煎蛋，趁熱食。"],
+ stepsId:["Potong buncis kecil-kecil, cincang bawang putih, petik daun basil Thailand.","Panaskan 1 sdm minyak, goreng telur sampai putihnya matang, angkat.","Di wajan yang sama, tumis bawang putih sampai harum. Masukkan babi cincang, tumis api besar sampai lepas dan matang.","Masukkan buncis, tumis 1 menit. Tambahkan kecap ikan dan gula. Matikan api, aduk daun basil. Cabai boleh tidak pakai.","Taruh babi cincang di atas nasi, beri telur goreng. Sajikan selagi panas."]},
+
+{id:"thai-pomelo-shrimp-salad",zh:"泰式柚子蝦沙律",idn:"Salad Jeruk Bali Udang Thailand",cats:["thai","seafood","veg"],time:25,level:"容易",season:"魚露、青檸",desc:"柚子酸甜多汁，蝦仁爽口，唔使落好多醬。夏天食好開胃。",
+ ing:[["柚子","Jeruk bali",0.75,"個","buah"],["蝦仁","Udang kupas",380,"克","gram"],["乾蔥","Bawang merah",3,"粒","buah"],["薄荷","Daun mint",15,"克","gram"],["花生","Kacang tanah",1.5,"湯匙","sdm"],["青檸","Jeruk nipis",1.5,"個","buah"],["魚露","Kecap ikan",1.5,"湯匙","sdm"],["糖","Gula",1.5,"茶匙","sdt",1]],
+ stepsZh:["柚子剝肉，撕成小塊，唔好有白衣，會苦。","蝦仁滾水灼1分鐘到全熟，撈起過冷河瀝乾。","乾蔥切薄片，薄荷摘葉。青檸汁、魚露、糖拌成汁。","柚子、蝦仁、乾蔥輕輕拌汁，灑花生同薄荷，唔好大力拌，柚子會爛。"],
+ stepsId:["Kupas jeruk bali, sobek dagingnya kecil-kecil. Buang kulit putihnya karena pahit.","Rebus udang dalam air mendidih 1 menit sampai matang. Angkat, bilas air dingin, tiriskan.","Iris bawang merah tipis, petik daun mint. Campur air jeruk nipis, kecap ikan, dan gula jadi saus.","Campur jeruk bali, udang, dan bawang merah dengan saus secara pelan. Taburi kacang tanah dan mint. Jangan aduk keras, jeruk bali mudah hancur."]},
+
+{id:"thai-lemongrass-steamed-chicken",zh:"泰式香茅蒸雞",idn:"Ayam Kukus Serai Thailand",cats:["steamoven","thai","meat"],time:40,level:"容易",season:"魚露、香茅",desc:"香茅同檸檬葉蒸出嚟好香，雞肉滑，唔使落咖喱都好泰式。",
+ ovenZh:"蒸焗爐：蒸模式 · 水箱加滿水 · 耐熱碟放中層 · 蒸25分鐘",ovenId:"Oven kukus: mode kukus (steam) · isi tangki air sampai penuh · piring tahan panas di rak tengah · kukus 25 menit",
+ ing:[["雞髀","Paha ayam",4.5,"隻","buah"],["香茅","Serai",3,"支","batang"],["檸檬葉","Daun jeruk",6,"片","lembar"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["魚露","Kecap ikan",2.25,"湯匙","sdm"],["糖","Gula",0.75,"茶匙","sdt",1],["油","Minyak",1.5,"茶匙","sdt",1]],
+ stepsZh:["香茅拍扁切段，蒜頭切碎，檸檬葉撕開。","雞髀洗淨抹乾，皮面𠝹兩刀，加魚露、糖、油、蒜蓉拌勻，醃15分鐘。","香茅同檸檬葉鋪喺耐熱碟底，雞髀皮向上放面。","水箱加滿水，碟放蒸焗爐中層，揀蒸模式蒸25分鐘。","開門企側少少，等蒸氣散先，戴隔熱手套拎出。雞肉要全熟、冇粉紅色。"],
+ stepsId:["Memarkan serai, potong-potong. Cincang bawang putih, sobek daun jeruk.","Cuci paha ayam, keringkan. Kerat kulitnya dua garis. Campur kecap ikan, gula, minyak, dan bawang putih, diamkan 15 menit.","Tata serai dan daun jeruk di dasar piring tahan panas. Letakkan paha ayam kulit di atas.","Isi tangki air sampai penuh. Taruh piring di rak tengah oven kukus, pilih mode kukus (steam), kukus 25 menit.","Buka pintu sambil berdiri di samping, tunggu uap keluar dulu. Ambil dengan sarung tangan tahan panas. Ayam harus matang, tidak ada warna pink."]},
+
+{id:"thai-tomyum-fried-rice",zh:"泰式冬陰功炒飯",idn:"Nasi Goreng Tom Yum Thailand",cats:["thai","main","seafood"],time:20,level:"容易",season:"冬陰功醬、魚露、青檸",desc:"冬陰功醬只落少量，酸香唔辣。用隔夜飯炒，粒粒分明。",
+ ing:[["白飯","Nasi putih",3,"碗","mangkuk"],["蝦仁","Udang kupas",300,"克","gram"],["雞蛋","Telur",3,"隻","butir"],["洋蔥","Bawang bombai",0.75,"個","buah"],["冬陰功醬","Pasta tom yum",1.5,"湯匙","sdm"],["青檸","Jeruk nipis",0.75,"個","buah"],["魚露","Kecap ikan",1.5,"茶匙","sdt"],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["蝦仁抹乾，洋蔥切粒，雞蛋打勻。白飯用手撥散。","鑊落油炒蛋到半熟盛起。原鑊炒蝦仁到變色盛起。","落洋蔥同冬陰功醬炒香，落白飯大火炒2分鐘，飯要熱透。","蛋同蝦倒返入鑊，加魚露拌勻。熄火唧青檸汁，試味先上碟。"],
+ stepsId:["Keringkan udang, potong bawang bombai kecil, kocok telur. Urai nasi dengan tangan.","Panaskan minyak, tumis telur sampai setengah matang, angkat. Di wajan yang sama, tumis udang sampai berubah warna, angkat.","Tumis bawang bombai dan pasta tom yum sampai harum. Masukkan nasi, tumis api besar 2 menit sampai nasi panas merata.","Masukkan telur dan udang kembali, tambahkan kecap ikan, aduk rata. Matikan api, peras jeruk nipis, cicipi, sajikan."]},
+
+{id:"thai-pad-see-ew",zh:"泰式醬油炒河粉",idn:"Pad See Ew Thailand",cats:["thai","main","meat","veg"],time:20,level:"容易",season:"豉油、糖",desc:"河粉炒到微微焦香，芥蘭爽脆。醬油味為主，唔辣，小朋友都食得。",
+ ing:[["河粉","Kwetiau beras",600,"克","gram"],["雞髀肉","Paha ayam",380,"克","gram"],["芥蘭","Kailan",220,"克","gram"],["雞蛋","Telur",3,"隻","butir"],["蒜頭","Bawang putih",3,"瓣","siung"],["豉油","Kecap asin",3,"湯匙","sdm",1],["糖","Gula",1.5,"茶匙","sdt",1],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["雞髀肉切片，芥蘭切段，莖同葉分開。河粉撥散，蒜頭切碎。","鑊落油炒雞肉到全熟盛起。原鑊炒蛋到半熟盛起。","落蒜蓉同芥蘭莖炒1分鐘，落河粉、豉油、糖，大火炒2分鐘，唔好成日翻，畀河粉微微焦。","雞肉、蛋、芥蘭葉倒返入鑊，拌勻1分鐘上碟。"],
+ stepsId:["Iris paha ayam. Potong kailan, pisahkan batang dan daun. Urai kwetiau, cincang bawang putih.","Panaskan minyak, tumis ayam sampai matang, angkat. Di wajan yang sama, tumis telur setengah matang, angkat.","Tumis bawang putih dan batang kailan 1 menit. Masukkan kwetiau, kecap asin, dan gula. Tumis api besar 2 menit, jangan sering dibalik supaya kwetiau agak kecokelatan.","Masukkan ayam, telur, dan daun kailan kembali. Aduk rata 1 menit, sajikan."]},
+
+{id:"thai-pumpkin-egg",zh:"泰式南瓜炒蛋",idn:"Labu Kuning Tumis Telur Thailand",cats:["thai","veg"],time:20,level:"好易",season:"魚露、蒜蓉",desc:"南瓜炒到軟甜，蛋包住南瓜。泰國家常菜，材料簡單，唔使落糖。",
+ ing:[["南瓜","Labu kuning",600,"克","gram"],["雞蛋","Telur",4.5,"隻","butir"],["金不換","Daun basil Thailand",20,"克","gram"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["魚露","Kecap ikan",1.5,"湯匙","sdm"],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["南瓜去皮去籽，切薄片。蒜頭切碎，雞蛋打勻，金不換摘葉。","鑊落油爆香蒜蓉，落南瓜炒2分鐘，加少少水冚蓋煮4分鐘到軟。","加魚露拌勻，倒蛋液，唔好即刻翻，等蛋半凝固先輕輕推。","蛋全熟就熄火，拌入金不換上碟。"],
+ stepsId:["Kupas labu, buang bijinya, iris tipis. Cincang bawang putih, kocok telur, petik daun basil Thailand.","Panaskan minyak, tumis bawang putih sampai harum. Masukkan labu, tumis 2 menit. Tambah sedikit air, tutup wajan, masak 4 menit sampai lunak.","Tambahkan kecap ikan, aduk rata. Tuang telur, jangan langsung dibalik. Tunggu telur setengah mengeras, lalu geser pelan-pelan.","Setelah telur matang, matikan api. Aduk daun basil, sajikan."]},
+
+{id:"thai-tofu-coconut-soup",zh:"泰式椰汁豆腐湯",idn:"Sup Santan Tahu Thailand",cats:["thai","soup","veg"],time:25,level:"好易",season:"椰漿、香茅、青檸",desc:"椰汁湯底溫和，香茅同檸檬葉提香，唔辣。豆腐同菇吸晒湯汁。",
+ ing:[["硬豆腐","Tahu keras",1.5,"磚","buah"],["草菇","Jamur merang",220,"克","gram"],["椰漿","Santan",600,"毫升","ml"],["香茅","Serai",1.5,"支","batang"],["檸檬葉","Daun jeruk",4.5,"片","lembar"],["青檸","Jeruk nipis",0.75,"個","buah"],["魚露","Kecap ikan",1.5,"湯匙","sdm"],["水","Air",600,"毫升","ml"]],
+ stepsZh:["豆腐切塊，草菇切半。香茅拍扁切段，檸檬葉撕開。","水、香茅、檸檬葉煮滾，細火煮5分鐘出味。","落椰漿、豆腐、草菇，煮5分鐘，唔好大滾，椰漿會分離。","加魚露試味，熄火唧青檸汁。想食素就唔落魚露，改落少少鹽。"],
+ stepsId:["Potong tahu kotak-kotak, belah jamur merang. Memarkan serai, potong-potong, sobek daun jeruk.","Didihkan air, serai, dan daun jeruk. Masak api kecil 5 menit supaya aromanya keluar.","Masukkan santan, tahu, dan jamur. Masak 5 menit, jangan sampai mendidih besar, santan bisa pecah.","Tambahkan kecap ikan, cicipi. Matikan api, peras jeruk nipis. Kalau mau vegetarian, jangan pakai kecap ikan, ganti sedikit garam."]},
+
+{id:"thai-lemongrass-baked-fish",zh:"泰式香茅焗魚柳",idn:"Fillet Ikan Panggang Serai Thailand",cats:["steamoven","thai","seafood"],time:35,level:"容易",season:"魚露、香茅、青檸",desc:"魚柳用香茅同檸檬葉焗，唔腥又香。唔使煎，唔怕散。",
+ ovenZh:"蒸焗爐：焗模式190°C先預熱 · 唔使加水 · 焗盤放中層 · 焗18分鐘",ovenId:"Oven kukus: mode panggang (oven) 190°C, panaskan dulu · tidak perlu isi air · loyang di rak tengah · panggang 18 menit",
+ ing:[["魚柳","Fillet ikan",600,"克","gram"],["香茅","Serai",3,"支","batang"],["檸檬葉","Daun jeruk",6,"片","lembar"],["青檸","Jeruk nipis",1.5,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["魚露","Kecap ikan",1.5,"湯匙","sdm"],["油","Minyak",1.5,"湯匙","sdm",1]],
+ stepsZh:["魚柳抹乾，檢查有冇骨。香茅拍扁切段，蒜頭切碎。","魚柳加魚露、油、蒜蓉拌勻，醃10分鐘。","蒸焗爐揀焗模式190°C預熱，唔使加水。焗盤鋪牛油紙，香茅同檸檬葉墊底，魚柳放面，焗盤放中層。","焗18分鐘到魚肉易散、全熟。戴隔熱手套拎出，唧青檸汁先食。"],
+ stepsId:["Keringkan fillet ikan, periksa durinya. Memarkan serai, potong-potong, cincang bawang putih.","Campur ikan dengan kecap ikan, minyak, dan bawang putih, diamkan 10 menit.","Panaskan oven kukus mode panggang (oven) 190°C, tidak perlu isi air. Alasi loyang dengan kertas roti, tata serai dan daun jeruk di dasar, letakkan ikan di atasnya, taruh loyang di rak tengah.","Panggang 18 menit sampai daging ikan mudah terlepas dan matang. Ambil dengan sarung tangan tahan panas. Peras jeruk nipis sebelum dimakan."]},
+
+{id:"thai-chicken-noodle-soup",zh:"泰式雞肉河粉湯",idn:"Sup Kwetiau Ayam Thailand",cats:["thai","soup","main","meat"],time:35,level:"容易",season:"魚露、青檸",desc:"清湯底加香茅，唔油唔辣。河粉同雞絲一碗過，唔想食飯嗰日啱晒。",
+ ing:[["河粉","Kwetiau beras",450,"克","gram"],["雞胸肉","Dada ayam",380,"克","gram"],["芽菜","Tauge",150,"克","gram"],["香茅","Serai",1.5,"支","batang"],["芫荽","Daun ketumbar",1.5,"棵","batang"],["青檸","Jeruk nipis",0.75,"個","buah"],["魚露","Kecap ikan",2.25,"湯匙","sdm"],["水","Air",1800,"毫升","ml"],["糖","Gula",0.75,"茶匙","sdt",1]],
+ stepsZh:["香茅拍扁切段。水煮滾落香茅同雞胸，細火煮15分鐘，雞肉要全熟。","雞胸撈起撕絲。湯加魚露同糖試味，撈走香茅。","河粉同芽菜用滾水灼1分鐘，撈起放碗。","雞絲鋪面，淋熱湯，灑芫荽，唧青檸汁食。"],
+ stepsId:["Memarkan serai, potong-potong. Didihkan air, masukkan serai dan dada ayam. Masak api kecil 15 menit, ayam harus matang.","Angkat dada ayam, suwir-suwir. Tambahkan kecap ikan dan gula ke sup, cicipi. Buang serai.","Rebus kwetiau dan tauge dalam air mendidih 1 menit, angkat, taruh di mangkuk.","Tata ayam suwir di atasnya, siram sup panas. Taburi ketumbar, peras jeruk nipis, sajikan."]},
+
+{id:"thai-glass-noodle-shrimp-salad",zh:"泰式涼拌粉絲蝦仁",idn:"Salad Soun Udang Thailand",cats:["thai","seafood","veg"],time:25,level:"容易",season:"魚露、青檸",desc:"酸酸地好開胃，粉絲爽滑。辣椒分開上，唔食辣都食得。",
+ ing:[["粉絲","Soun",120,"克","gram"],["蝦仁","Udang kupas",300,"克","gram"],["蕃茄仔","Tomat ceri",12,"粒","buah"],["洋蔥","Bawang bombai",0.75,"個","buah"],["芫荽","Daun ketumbar",1.5,"棵","batang"],["青檸","Jeruk nipis",1.5,"個","buah"],["魚露","Kecap ikan",2.25,"湯匙","sdm"],["糖","Gula",1.5,"茶匙","sdt",1],["辣椒（可不落）","Cabai (boleh tidak pakai)",1.5,"隻","buah"]],
+ stepsZh:["粉絲浸軟，滾水煮1分鐘，撈起過冷河，剪短瀝乾。","蝦仁灼1分鐘到全熟，撈起瀝乾。蕃茄仔切半，洋蔥切薄絲。","青檸汁、魚露、糖拌成汁，先試味，酸鹹平衡就得。","粉絲、蝦仁、蕃茄仔、洋蔥拌汁，灑芫荽。辣椒切粒分開上。"],
+ stepsId:["Rendam soun sampai lunak, rebus 1 menit. Angkat, bilas air dingin, potong pendek, tiriskan.","Rebus udang 1 menit sampai matang, angkat, tiriskan. Belah tomat ceri, iris bawang bombai tipis.","Campur air jeruk nipis, kecap ikan, dan gula jadi saus. Cicipi dulu, asam dan asinnya seimbang.","Campur soun, udang, tomat ceri, dan bawang bombai dengan saus. Taburi ketumbar. Cabai potong kecil, sajikan terpisah."]},
+
+{id:"thai-basil-squid",zh:"泰式金不換炒魷魚",idn:"Cumi Tumis Kemangi Thailand",cats:["thai","seafood","veg"],time:15,level:"容易",season:"魚露、金不換",desc:"魷魚快炒唔韌，金不換最後落先香。配白飯或者就咁食都得。",
+ ing:[["魷魚","Cumi-cumi",600,"克","gram"],["金不換","Daun basil Thailand",45,"克","gram"],["豆角","Buncis panjang",150,"克","gram"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["辣椒（可不落）","Cabai (boleh tidak pakai)",1.5,"隻","buah"],["魚露","Kecap ikan",2.25,"湯匙","sdm"],["糖","Gula",0.75,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["魷魚洗淨切件，表面𠝹花。豆角切段，蒜頭切碎，金不換摘葉。","鑊落油爆香蒜蓉，落豆角炒1分鐘。","落魷魚大火炒1分鐘到捲起全熟，加魚露同糖。","熄火拌入金不換，辣椒可不落，上碟。"],
+ stepsId:["Cuci cumi, potong-potong, kerat permukaannya. Potong buncis, cincang bawang putih, petik daun basil Thailand.","Panaskan minyak, tumis bawang putih sampai harum. Masukkan buncis, tumis 1 menit.","Masukkan cumi, tumis api besar 1 menit sampai menggulung dan matang. Tambahkan kecap ikan dan gula.","Matikan api, aduk daun basil. Cabai boleh tidak pakai. Sajikan."]},
+
+/* ===== 新增菜式 48道：韓式12 ===== */
+{id:"korean-braised-ribs",zh:"韓式燉牛肋骨",idn:"Iga Sapi Rebus Korea",cats:["korean","meat","veg"],time:80,level:"容易",season:"豉油、麻油、芝麻",desc:"牛肋骨燉到軟腍，白蘿蔔同紅蘿蔔索晒汁。唔辣，醬油味溫和。",
+ ing:[["牛肋骨","Iga sapi",900,"克","gram"],["白蘿蔔","Lobak putih",450,"克","gram"],["紅蘿蔔","Wortel",1.5,"條","buah"],["洋蔥","Bawang bombai",1.5,"個","buah"],["蒜頭","Bawang putih",6,"瓣","siung"],["豉油","Kecap asin",4.5,"湯匙","sdm",1],["糖","Gula",1.5,"湯匙","sdm",1],["麻油","Minyak wijen",1.5,"茶匙","sdt"],["芝麻","Biji wijen",1.5,"茶匙","sdt"],["水","Air",1200,"毫升","ml"]],
+ stepsZh:["牛肋骨出水10分鐘，沖淨浮沫。白蘿蔔、紅蘿蔔、洋蔥切大塊，蒜頭切碎。","牛肋骨、水、豉油、糖、蒜蓉放入煲，煮滾後細火燉45分鐘。","落白蘿蔔、紅蘿蔔、洋蔥，再燉25分鐘到肉軟、蘿蔔入味。","大火收汁少少，熄火落麻油，灑芝麻上碟。"],
+ stepsId:["Rebus iga sapi 10 menit, bilas buihnya. Potong lobak putih, wortel, dan bawang bombai besar-besar. Cincang bawang putih.","Masukkan iga sapi, air, kecap asin, gula, dan bawang putih ke panci. Didihkan, lalu masak api kecil 45 menit.","Masukkan lobak putih, wortel, dan bawang bombai. Masak 25 menit lagi sampai daging empuk dan lobak meresap.","Besarkan api sebentar supaya saus berkurang. Matikan api, tambahkan minyak wijen, taburi wijen, sajikan."]},
+
+{id:"korean-chicken-jujube-soup",zh:"韓式紅棗燉雞湯",idn:"Sup Ayam Kurma Merah Korea",cats:["korean","soup","meat"],time:70,level:"容易",season:"少少鹽、蒜蓉",desc:"韓式蔘雞湯嘅家常版，唔用人蔘，用紅棗同蒜頭燉，湯清甜，雞肉軟。",
+ ing:[["雞髀","Paha ayam",6,"隻","buah"],["紅棗","Kurma merah",12,"粒","buah"],["蒜頭","Bawang putih",9,"瓣","siung"],["蔥","Daun bawang",3,"棵","batang"],["水","Air",2400,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1]],
+ stepsZh:["雞髀洗淨，皮面𠝹兩刀。紅棗洗淨，蒜頭去衣。","水煮滾，落雞髀、紅棗、蒜頭，撇走浮沫。","轉細火燉50分鐘，雞肉要全熟、軟腍。","加少少鹽試味，灑蔥花。雞肉可以撕開點少少鹽食。"],
+ stepsId:["Cuci paha ayam, kerat kulitnya dua garis. Cuci kurma merah, kupas bawang putih.","Didihkan air, masukkan paha ayam, kurma merah, dan bawang putih. Buang buihnya.","Kecilkan api, masak 50 menit. Ayam harus matang dan empuk.","Tambahkan sedikit garam, cicipi. Taburi daun bawang. Daging ayam bisa disuwir dan dimakan dengan sedikit garam."]},
+
+{id:"korean-fishcake-soup",zh:"韓式魚糕湯",idn:"Sup Fish Cake Korea",cats:["korean","soup","seafood","veg"],time:25,level:"好易",season:"豉油、蔥花",desc:"白蘿蔔湯底清甜，魚糕煙韌。韓國街頭小食，屋企煮一樣簡單。",
+ ing:[["魚糕","Fish cake Korea",380,"克","gram"],["白蘿蔔","Lobak putih",450,"克","gram"],["蔥","Daun bawang",3,"棵","batang"],["蒜頭","Bawang putih",3,"瓣","siung"],["豉油","Kecap asin",1.5,"湯匙","sdm",1],["水","Air",1800,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1]],
+ stepsZh:["白蘿蔔去皮切薄片，魚糕切件，蔥切段，蒜頭切碎。","水同白蘿蔔煮滾，細火煮12分鐘到蘿蔔軟，湯會清甜。","落魚糕同蒜蓉煮4分鐘，加豉油同鹽試味。","灑蔥段，趁熱飲。"],
+ stepsId:["Kupas lobak putih, iris tipis. Potong fish cake, potong daun bawang, cincang bawang putih.","Didihkan air dan lobak putih. Masak api kecil 12 menit sampai lobak lunak dan supnya manis ringan.","Masukkan fish cake dan bawang putih, masak 4 menit. Tambahkan kecap asin dan garam, cicipi.","Taburi daun bawang, sajikan selagi panas."]},
+
+{id:"korean-braised-chicken",zh:"韓式醬燉雞",idn:"Ayam Rebus Kecap Korea",cats:["korean","meat","veg"],time:45,level:"容易",season:"豉油、麻油",desc:"醬油燉雞加薯仔紅蘿蔔，韓式粉絲索汁。唔辣，一煲過好下飯。",
+ ing:[["雞髀肉","Paha ayam",750,"克","gram"],["薯仔","Kentang",3,"個","buah"],["紅蘿蔔","Wortel",1.5,"條","buah"],["洋蔥","Bawang bombai",1.5,"個","buah"],["韓式粉絲","Soun Korea",120,"克","gram"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["豉油","Kecap asin",4.5,"湯匙","sdm",1],["糖","Gula",1.5,"湯匙","sdm",1],["麻油","Minyak wijen",1.5,"茶匙","sdt"],["水","Air",900,"毫升","ml"]],
+ stepsZh:["韓式粉絲浸軟。雞髀肉切件，薯仔、紅蘿蔔、洋蔥切塊，蒜頭切碎。","雞件、水、豉油、糖、蒜蓉放入鑊，煮滾後中火煮15分鐘。","落薯仔、紅蘿蔔、洋蔥，煮15分鐘到薯仔軟、雞肉全熟。","落韓式粉絲煮4分鐘索汁，熄火落麻油拌勻。"],
+ stepsId:["Rendam soun Korea sampai lunak. Potong paha ayam, kentang, wortel, dan bawang bombai. Cincang bawang putih.","Masukkan ayam, air, kecap asin, gula, dan bawang putih ke wajan. Didihkan, masak api sedang 15 menit.","Masukkan kentang, wortel, dan bawang bombai. Masak 15 menit sampai kentang lunak dan ayam matang.","Masukkan soun Korea, masak 4 menit sampai menyerap saus. Matikan api, tambahkan minyak wijen, aduk rata."]},
+
+{id:"korean-panfried-tofu",zh:"韓式煎豆腐",idn:"Tahu Goreng Korea",cats:["korean","veg"],time:20,level:"好易",season:"豉油、麻油、蔥花",desc:"豆腐煎到金黃，淋醬油麻油汁。簡單到唔使點煮，配飯一流。",
+ ing:[["硬豆腐","Tahu keras",3,"磚","buah"],["蔥","Daun bawang",1.5,"棵","batang"],["蒜頭","Bawang putih",1.5,"瓣","siung"],["豉油","Kecap asin",3,"湯匙","sdm",1],["麻油","Minyak wijen",1.5,"茶匙","sdt"],["芝麻","Biji wijen",0.75,"茶匙","sdt"],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["豆腐切厚片，抹乾水，唔乾會彈油。","鑊落油，中火煎豆腐每邊4分鐘到金黃，唔好成日翻。","蒜頭切碎，同豉油、麻油、芝麻拌成汁。","豆腐上碟，淋汁，灑蔥花。"],
+ stepsId:["Potong tahu tebal-tebal, keringkan. Kalau basah, minyaknya meletup.","Panaskan minyak, goreng tahu api sedang 4 menit tiap sisi sampai keemasan. Jangan sering dibalik.","Cincang bawang putih, campur kecap asin, minyak wijen, dan wijen jadi saus.","Tata tahu di piring, siram saus, taburi daun bawang."]},
+
+{id:"korean-cucumber-salad",zh:"韓式涼拌青瓜",idn:"Salad Mentimun Korea",cats:["korean","veg"],time:20,level:"好易",season:"麻油、蒜蓉、芝麻",desc:"青瓜爽脆，麻油蒜香。唔落辣醬都好食，係韓式小菜入面最易整嘅。",
+ ing:[["青瓜","Mentimun",3,"條","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["蔥","Daun bawang",1.5,"棵","batang"],["麻油","Minyak wijen",1.5,"湯匙","sdm"],["芝麻","Biji wijen",1.5,"茶匙","sdt"],["鹽","Garam",0.75,"茶匙","sdt",1],["糖","Gula",0.75,"茶匙","sdt",1]],
+ stepsZh:["青瓜切薄片，加鹽拌勻醃15分鐘，揸乾水。","蒜頭切碎，蔥切粒。","青瓜加蒜蓉、蔥、麻油、芝麻、糖，拌勻試味。","即刻食最爽脆，唔好放太耐。"],
+ stepsId:["Iris mentimun tipis. Campur garam, diamkan 15 menit, peras airnya.","Cincang bawang putih, iris daun bawang kecil.","Campur mentimun dengan bawang putih, daun bawang, minyak wijen, wijen, dan gula. Aduk rata, cicipi.","Makan segera supaya tetap renyah. Jangan disimpan terlalu lama."]},
+
+{id:"korean-chicken-porridge",zh:"韓式雞肉粥",idn:"Bubur Ayam Korea",cats:["korean","main","meat"],time:50,level:"容易",season:"麻油、鹽",desc:"雞肉撕絲，粥底綿滑，麻油提香。唔舒服或者想食清淡啲嗰陣啱晒。",
+ ing:[["白米","Beras putih",180,"克","gram"],["雞胸肉","Dada ayam",380,"克","gram"],["紅蘿蔔","Wortel",0.75,"條","buah"],["蔥","Daun bawang",1.5,"棵","batang"],["麻油","Minyak wijen",1.5,"茶匙","sdt"],["水","Air",2100,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1]],
+ stepsZh:["白米洗淨浸30分鐘。雞胸用水煮15分鐘到全熟，撈起撕絲，煮雞水留起。","紅蘿蔔切細粒。米同煮雞水放入煲，煮滾後細火煮25分鐘，間中攪下唔好黐底。","落雞絲同紅蘿蔔粒，再煮8分鐘到粥綿。","加鹽試味，熄火落麻油，灑蔥花。"],
+ stepsId:["Cuci beras, rendam 30 menit. Rebus dada ayam 15 menit sampai matang, angkat, suwir-suwir. Simpan air rebusannya.","Potong wortel kecil-kecil. Masukkan beras dan air rebusan ayam ke panci. Didihkan, masak api kecil 25 menit sambil sesekali diaduk supaya tidak lengket.","Masukkan ayam suwir dan wortel, masak 8 menit lagi sampai bubur lembut.","Tambahkan garam, cicipi. Matikan api, tambahkan minyak wijen, taburi daun bawang."]},
+
+{id:"korean-kimchi-pancake",zh:"韓式泡菜煎餅",idn:"Pancake Kimchi Korea",cats:["korean","main","veg"],time:25,level:"容易",season:"泡菜、蔥花",desc:"泡菜本身夠味，唔使再落鹽。煎到邊脆心軟，點少少豉油食。",
+ ing:[["泡菜","Kimchi",380,"克","gram"],["麵粉","Tepung terigu",220,"克","gram"],["雞蛋","Telur",1.5,"隻","butir"],["蔥","Daun bawang",3,"棵","batang"],["水","Air",270,"毫升","ml"],["油","Minyak",4.5,"湯匙","sdm",1]],
+ stepsZh:["泡菜切碎，泡菜汁留起。蔥切段。","麵粉、雞蛋、水、2湯匙泡菜汁拌成粉漿，落泡菜同蔥拌勻。","鑊落油燒熱，倒一半粉漿攤薄，中火煎3分鐘到邊脆。","反轉再煎3分鐘，兩邊金黃、全熟。重複煎埋另一半，切件食。"],
+ stepsId:["Cincang kimchi, simpan air kimchinya. Potong daun bawang.","Campur tepung, telur, air, dan 2 sdm air kimchi jadi adonan. Masukkan kimchi dan daun bawang, aduk rata.","Panaskan minyak, tuang separuh adonan, ratakan tipis. Goreng api sedang 3 menit sampai pinggirnya renyah.","Balik, goreng 3 menit lagi sampai kedua sisi keemasan dan matang. Ulangi untuk separuh adonan lagi. Potong-potong, sajikan."]},
+
+{id:"korean-steamed-fish",zh:"韓式蒸魚",idn:"Ikan Kukus Korea",cats:["steamoven","korean","seafood"],time:35,level:"容易",season:"豉油、麻油",desc:"醬油麻油蒸魚，薑蔥去腥。蒸焗爐蒸唔使睇火，魚肉滑。",
+ ovenZh:"蒸焗爐：蒸模式 · 水箱加滿水 · 耐熱碟放中層 · 蒸18分鐘",ovenId:"Oven kukus: mode kukus (steam) · isi tangki air sampai penuh · piring tahan panas di rak tengah · kukus 18 menit",
+ ing:[["鮮魚","Ikan segar utuh",1.5,"條","ekor"],["薑","Jahe",6,"片","iris"],["蔥","Daun bawang",3,"棵","batang"],["豉油","Kecap asin",3,"湯匙","sdm",1],["麻油","Minyak wijen",1.5,"茶匙","sdt"],["糖","Gula",0.75,"茶匙","sdt",1]],
+ stepsZh:["魚洗淨抹乾，兩邊各𠝹兩刀。薑切絲，蔥切段。","薑絲鋪喺魚面，魚放耐熱碟。豉油同糖拌勻淋面。","水箱加滿水，碟放蒸焗爐中層，揀蒸模式蒸18分鐘，魚大條就加3分鐘。","開門企側少少，等蒸氣散先，戴隔熱手套拎出。落麻油同蔥段，魚肉要全熟、易散。"],
+ stepsId:["Cuci ikan, keringkan. Kerat kedua sisinya masing-masing dua garis. Iris jahe tipis, potong daun bawang.","Taburi jahe di atas ikan, letakkan ikan di piring tahan panas. Campur kecap asin dan gula, siram ke atasnya.","Isi tangki air sampai penuh. Taruh piring di rak tengah oven kukus, pilih mode kukus (steam), kukus 18 menit. Kalau ikan besar, tambah 3 menit.","Buka pintu sambil berdiri di samping, tunggu uap keluar dulu. Ambil dengan sarung tangan tahan panas. Tambahkan minyak wijen dan daun bawang. Ikan harus matang dan mudah terlepas."]},
+
+{id:"korean-ricecake-soup",zh:"韓式年糕湯",idn:"Sup Tteok Korea",cats:["korean","soup","main","meat"],time:35,level:"容易",season:"豉油、麻油、蔥花",desc:"韓國新年食嘅年糕湯，平時煮都得。牛肉湯底清，年糕煙韌，唔辣。",
+ ing:[["年糕","Tteok (kue beras Korea)",600,"克","gram"],["牛肉片","Irisan daging sapi",300,"克","gram"],["雞蛋","Telur",3,"隻","butir"],["紫菜","Rumput laut",3,"片","lembar"],["蔥","Daun bawang",1.5,"棵","batang"],["蒜頭","Bawang putih",3,"瓣","siung"],["豉油","Kecap asin",2.25,"湯匙","sdm",1],["麻油","Minyak wijen",1.5,"茶匙","sdt"],["水","Air",1800,"毫升","ml"]],
+ stepsZh:["年糕浸水15分鐘，瀝乾。雞蛋打勻煎成薄蛋皮，切絲。紫菜剪碎。","水煮滾，落牛肉同蒜蓉，撇浮沫，細火煮10分鐘。","落年糕煮5分鐘到軟浮起，加豉油試味。牛肉要全熟。","熄火落麻油，碗面放蛋絲、紫菜、蔥花。"],
+ stepsId:["Rendam tteok 15 menit, tiriskan. Kocok telur, goreng jadi dadar tipis, iris tipis. Gunting rumput laut kecil-kecil.","Didihkan air, masukkan sapi dan bawang putih cincang. Buang buihnya, masak api kecil 10 menit.","Masukkan tteok, masak 5 menit sampai lunak dan mengapung. Tambahkan kecap asin, cicipi. Sapi harus matang.","Matikan api, tambahkan minyak wijen. Taruh telur iris, rumput laut, dan daun bawang di atas mangkuk."]},
+
+{id:"korean-mixed-noodles",zh:"韓式涼拌麵",idn:"Mi Campur Dingin Korea",cats:["korean","main","veg"],time:25,level:"容易",season:"豉油、麻油、芝麻",desc:"醬油麻油拌麵，唔落辣醬都好香。青瓜絲同蛋令成碗麵清爽。",
+ ing:[["麵","Mi",450,"克","gram"],["青瓜","Mentimun",1.5,"條","buah"],["雞蛋","Telur",3,"隻","butir"],["泡菜","Kimchi",150,"克","gram"],["豉油","Kecap asin",3,"湯匙","sdm",1],["麻油","Minyak wijen",1.5,"湯匙","sdm"],["芝麻","Biji wijen",1.5,"茶匙","sdt"],["糖","Gula",1.5,"茶匙","sdt",1]],
+ stepsZh:["雞蛋烚8分鐘到全熟，剝殼切半。青瓜切絲，泡菜切碎。","麵煮熟，撈起過冷河，瀝乾水，唔好黐埋一嚿。","豉油、麻油、芝麻、糖拌成汁，同麵拌勻。","面頭放青瓜絲、泡菜、蛋，食嗰陣拌勻。想辣可以加少少韓式辣醬。"],
+ stepsId:["Rebus telur 8 menit sampai matang, kupas, belah dua. Iris mentimun tipis, cincang kimchi.","Rebus mi sampai matang, angkat, bilas air dingin, tiriskan supaya tidak lengket.","Campur kecap asin, minyak wijen, wijen, dan gula jadi saus. Campur dengan mi.","Taruh mentimun iris, kimchi, dan telur di atasnya. Aduk saat dimakan. Kalau mau pedas, tambah sedikit saus cabai Korea."]},
+
+{id:"korean-pumpkin-porridge",zh:"韓式南瓜粥",idn:"Bubur Labu Kuning Korea",cats:["korean","soup","veg","main"],time:40,level:"好易",season:"唔使調味",desc:"南瓜本身夠甜，唔使落糖。加糯米粉小丸子，煙韌又飽肚。",
+ ing:[["南瓜","Labu kuning",900,"克","gram"],["糯米粉","Tepung ketan",90,"克","gram"],["水","Air",1350,"毫升","ml"],["鹽","Garam",0.5,"茶匙","sdt",1]],
+ stepsZh:["南瓜去皮去籽切塊，加水煮20分鐘到軟爛。","糯米粉加少少暖水搓成粉糰，搓成小丸子。","南瓜用匙壓爛，煮滾後落小丸子，煮到浮起、全熟。","加少少鹽吊味就食得，唔使落糖。"],
+ stepsId:["Kupas labu, buang bijinya, potong-potong. Tambah air, masak 20 menit sampai sangat lunak.","Campur tepung ketan dengan sedikit air hangat, uleni jadi adonan, bentuk bola-bola kecil.","Hancurkan labu dengan sendok. Didihkan, masukkan bola ketan, masak sampai mengapung dan matang.","Tambahkan sedikit garam saja, tidak perlu gula. Sajikan."]},
+
+/* ===== 新增菜式 48道：西式12 ===== */
+{id:"western-tomato-braised-chicken",zh:"蕃茄燉雞髀",idn:"Paha Ayam Rebus Tomat",cats:["western","meat","veg"],time:50,level:"容易",season:"鹽、黑椒",desc:"蕃茄燉到出汁，紅蘿蔔同洋蔥甜。唔使忌廉，汁已經好濃，配飯配麵包都得。",
+ ing:[["雞髀","Paha ayam",6,"隻","buah"],["蕃茄","Tomat",4.5,"個","buah"],["紅蘿蔔","Wortel",1.5,"條","buah"],["洋蔥","Bawang bombai",1.5,"個","buah"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.75,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["雞髀洗淨抹乾，灑鹽同黑椒。蕃茄切件，紅蘿蔔、洋蔥切塊，蒜頭切碎。","鑊落油，中火煎雞髀皮向下5分鐘到金黃，反轉煎2分鐘，盛起。","原鑊落洋蔥、紅蘿蔔、蒜蓉炒3分鐘，落蕃茄炒到出汁。","雞髀倒返入鑊，加半杯水，冚蓋細火燉25分鐘，雞肉要全熟、冇粉紅色。試味先上碟。"],
+ stepsId:["Cuci paha ayam, keringkan, taburi garam dan lada hitam. Potong tomat, wortel, dan bawang bombai. Cincang bawang putih.","Panaskan minyak, goreng paha ayam kulit di bawah api sedang 5 menit sampai keemasan. Balik, goreng 2 menit, angkat.","Di wajan yang sama, tumis bawang bombai, wortel, dan bawang putih 3 menit. Masukkan tomat, tumis sampai keluar air.","Masukkan ayam kembali, tambah setengah gelas air. Tutup wajan, masak api kecil 25 menit. Ayam harus matang, tidak ada warna pink. Cicipi, sajikan."]},
+
+{id:"baked-herb-chicken-zucchini",zh:"香草焗雞胸翠玉瓜",idn:"Dada Ayam Panggang Zukini Herba",cats:["steamoven","western","meat","veg"],time:40,level:"容易",season:"鹽、黑椒",desc:"一盤過焗，翠玉瓜同檸檬令雞胸唔乾。唔使醬汁，香草同蒜已經夠。",
+ ovenZh:"蒸焗爐：焗模式200°C先預熱 · 唔使加水 · 焗盤放中層 · 焗22分鐘",ovenId:"Oven kukus: mode panggang (oven) 200°C, panaskan dulu · tidak perlu isi air · loyang di rak tengah · panggang 22 menit",
+ ing:[["雞胸肉","Dada ayam",3,"塊","potong"],["翠玉瓜","Zukini",1.5,"條","buah"],["檸檬","Lemon",0.75,"個","buah"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.75,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["雞胸抹乾，厚身嗰邊𠝹兩刀，灑鹽、黑椒，拌油同蒜蓉，醃10分鐘。翠玉瓜切厚片，檸檬切片。","蒸焗爐揀焗模式200°C預熱，唔使加水。焗盤鋪牛油紙，翠玉瓜鋪底，雞胸放面，檸檬片放雞面，焗盤放中層。","焗22分鐘，雞胸最厚位置要全熟、冇粉紅色，汁水清澈。","戴隔熱手套拎出，放5分鐘先切，肉汁唔會流走。"],
+ stepsId:["Keringkan dada ayam, kerat bagian tebalnya dua garis. Taburi garam dan lada hitam, campur minyak dan bawang putih cincang, diamkan 10 menit. Iris zukini tebal, iris lemon.","Panaskan oven kukus mode panggang (oven) 200°C, tidak perlu isi air. Alasi loyang dengan kertas roti, tata zukini di dasar, letakkan dada ayam di atasnya, beri irisan lemon. Taruh loyang di rak tengah.","Panggang 22 menit. Bagian dada ayam paling tebal harus matang, tidak ada warna pink, airnya jernih.","Ambil dengan sarung tangan tahan panas. Diamkan 5 menit sebelum diiris supaya air daging tidak keluar."]},
+
+{id:"pan-fried-fish-lemon",zh:"香煎魚柳配檸檬",idn:"Fillet Ikan Goreng Lemon",cats:["western","seafood"],time:20,level:"容易",season:"鹽、黑椒",desc:"魚柳抹乾先煎，皮脆肉滑。檸檬汁最後唧，清爽唔腥，唔使牛油。",
+ ing:[["魚柳","Fillet ikan",600,"克","gram"],["檸檬","Lemon",0.75,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.75,"茶匙","sdt",1],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["魚柳抹到好乾，檢查有冇骨，灑鹽同黑椒。蒜頭切片。","鑊落油燒熱，魚柳皮向下中火煎4分鐘，唔好郁佢，煎到皮脆。","反轉煎2分鐘，落蒜片煎香。魚肉易散、全熟就上碟。","唧檸檬汁，趁熱食。"],
+ stepsId:["Keringkan fillet ikan sampai benar-benar kering, periksa durinya. Taburi garam dan lada hitam. Iris bawang putih.","Panaskan minyak, goreng ikan kulit di bawah api sedang 4 menit. Jangan digerakkan supaya kulitnya renyah.","Balik, goreng 2 menit. Masukkan irisan bawang putih, goreng sampai harum. Sajikan setelah ikan matang dan mudah terlepas.","Peras lemon, sajikan selagi panas."]},
+
+{id:"shrimp-avocado-salad",zh:"蝦仁牛油果沙律",idn:"Salad Udang Alpukat",cats:["western","seafood","veg"],time:20,level:"好易",season:"鹽、黑椒",desc:"蝦仁爽，牛油果滑，生菜脆。檸檬汁做汁，唔使沙律醬都好食。",
+ ing:[["蝦仁","Udang kupas",380,"克","gram"],["牛油果","Alpukat",1.5,"個","buah"],["生菜","Selada",220,"克","gram"],["蕃茄仔","Tomat ceri",12,"粒","buah"],["檸檬","Lemon",0.75,"個","buah"],["鹽","Garam",0.5,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",1.5,"湯匙","sdm",1]],
+ stepsZh:["蝦仁滾水灼1分鐘到全熟，撈起過冷河瀝乾。","生菜撕小塊，蕃茄仔切半。牛油果去核切件，最後先切，唔會變黑。","檸檬汁、油、鹽、黑椒拌成汁。","生菜、蕃茄仔、蝦仁、牛油果輕輕拌汁，即刻食。"],
+ stepsId:["Rebus udang dalam air mendidih 1 menit sampai matang. Angkat, bilas air dingin, tiriskan.","Sobek selada kecil-kecil, belah tomat ceri. Buang biji alpukat, potong-potong. Potong alpukat terakhir supaya tidak hitam.","Campur air lemon, minyak, garam, dan lada hitam jadi saus.","Campur selada, tomat ceri, udang, dan alpukat dengan saus secara pelan. Makan segera."]},
+
+{id:"minestrone",zh:"意式蔬菜湯",idn:"Sup Sayur Minestrone Italia",cats:["western","soup","veg"],time:45,level:"容易",season:"鹽、黑椒、蒜蓉",desc:"蕃茄湯底加豆同蔬菜，一碗好飽肚。唔使肉，味道一樣豐富。",
+ ing:[["蕃茄","Tomat",4.5,"個","buah"],["紅腰豆（罐頭）","Kacang merah kaleng",300,"克","gram"],["薯仔","Kentang",1.5,"個","buah"],["紅蘿蔔","Wortel",1.5,"條","buah"],["椰菜","Kubis",220,"克","gram"],["洋蔥","Bawang bombai",1.5,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["水","Air",1800,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["蕃茄、薯仔、紅蘿蔔、洋蔥切粒，椰菜切塊，蒜頭切碎。紅腰豆倒走罐水，沖淨。","鑊落油炒洋蔥、紅蘿蔔、蒜蓉3分鐘，落蕃茄炒到出汁。","加水、薯仔，煮滾後細火煮20分鐘。","落椰菜同紅腰豆，再煮10分鐘到薯仔軟。加鹽、黑椒試味。"],
+ stepsId:["Potong tomat, kentang, wortel, dan bawang bombai kecil-kecil. Potong kubis, cincang bawang putih. Buang air kacang merah kaleng, bilas bersih.","Panaskan minyak, tumis bawang bombai, wortel, dan bawang putih 3 menit. Masukkan tomat, tumis sampai keluar air.","Tambahkan air dan kentang. Didihkan, masak api kecil 20 menit.","Masukkan kubis dan kacang merah, masak 10 menit lagi sampai kentang lunak. Tambahkan garam dan lada hitam, cicipi."]},
+
+{id:"corn-potato-chowder",zh:"粟米薯仔濃湯",idn:"Sup Kental Jagung Kentang",cats:["western","soup","veg"],time:35,level:"好易",season:"鹽、黑椒",desc:"薯仔壓爛令湯變濃，唔使忌廉。粟米甜，牛奶香，清淡版濃湯。",
+ ing:[["粟米粒","Jagung pipil",450,"克","gram"],["薯仔","Kentang",3,"個","buah"],["洋蔥","Bawang bombai",1.5,"個","buah"],["牛奶","Susu",600,"毫升","ml"],["水","Air",900,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",1.5,"湯匙","sdm",1]],
+ stepsZh:["薯仔、洋蔥切粒。","鑊落油炒洋蔥2分鐘，落薯仔同水，煮15分鐘到薯仔軟。","用匙壓爛一半薯仔，湯會變濃。落粟米粒煮5分鐘。","加牛奶，細火煮到熱，唔好大滾。加鹽、黑椒試味。"],
+ stepsId:["Potong kentang dan bawang bombai kecil-kecil.","Panaskan minyak, tumis bawang bombai 2 menit. Masukkan kentang dan air, masak 15 menit sampai kentang lunak.","Hancurkan separuh kentang dengan sendok supaya sup mengental. Masukkan jagung pipil, masak 5 menit.","Tambahkan susu, masak api kecil sampai panas, jangan sampai mendidih besar. Tambahkan garam dan lada hitam, cicipi."]},
+
+{id:"baked-potato-wedges",zh:"香草焗薯角",idn:"Kentang Panggang Herba",cats:["steamoven","western","veg","main"],time:45,level:"好易",season:"鹽、黑椒、蒜蓉",desc:"薯仔連皮焗，外脆內軟。唔使炸，一樣香口，配主菜或者做小食。",
+ ovenZh:"蒸焗爐：焗模式200°C先預熱 · 唔使加水 · 焗盤放中層 · 焗35分鐘",ovenId:"Oven kukus: mode panggang (oven) 200°C, panaskan dulu · tidak perlu isi air · loyang di rak tengah · panggang 35 menit",
+ ing:[["薯仔","Kentang",900,"克","gram"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.75,"茶匙","sdt",1],["油","Minyak",3,"湯匙","sdm",1]],
+ stepsZh:["薯仔連皮洗淨，切成角，浸水10分鐘去澱粉，抹到好乾。蒜頭切碎。","薯角加油、鹽、黑椒、蒜蓉拌勻，每件都要沾到油。","蒸焗爐揀焗模式200°C預熱，唔使加水。焗盤鋪牛油紙，薯角唔好重疊，焗盤放中層。","焗35分鐘，中途反一次，焗到金黃脆邊。戴隔熱手套拎出。"],
+ stepsId:["Cuci kentang dengan kulitnya, potong jadi wedges. Rendam 10 menit, keringkan sampai benar-benar kering. Cincang bawang putih.","Campur kentang dengan minyak, garam, lada hitam, dan bawang putih. Pastikan semua potongan kena minyak.","Panaskan oven kukus mode panggang (oven) 200°C, tidak perlu isi air. Alasi loyang dengan kertas roti, tata kentang jangan bertumpuk. Taruh loyang di rak tengah.","Panggang 35 menit, balik sekali di tengah, sampai keemasan dan renyah pinggirnya. Ambil dengan sarung tangan tahan panas."]},
+
+{id:"tuna-tomato-pasta",zh:"蕃茄吞拿魚意粉",idn:"Pasta Tomat Tuna",cats:["western","main","seafood"],time:25,level:"好易",season:"鹽、黑椒、蒜蓉",desc:"罐頭吞拿魚加蕃茄，屋企常備材料就煮到。唔使忌廉，清爽唔膩。",
+ ing:[["意粉","Pasta",300,"克","gram"],["吞拿魚（罐頭）","Tuna kaleng",1.5,"罐","kaleng"],["蕃茄","Tomat",3,"個","buah"],["洋蔥","Bawang bombai",0.75,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["意粉用鹽水煮到包裝時間減1分鐘，留起半碗煮麵水，瀝乾。","蕃茄、洋蔥切粒，蒜頭切碎。吞拿魚倒走罐入面嘅水或者油。","鑊落油炒洋蔥、蒜蓉，落蕃茄炒到出汁做醬。","落意粉、吞拿魚、少少煮麵水，拌勻煮1分鐘。加鹽、黑椒試味。"],
+ stepsId:["Rebus pasta dalam air garam sampai 1 menit kurang dari waktu di kemasan. Simpan setengah mangkuk air rebusannya, tiriskan.","Potong tomat dan bawang bombai kecil-kecil, cincang bawang putih. Buang air atau minyak dari tuna kaleng.","Panaskan minyak, tumis bawang bombai dan bawang putih. Masukkan tomat, tumis sampai keluar air jadi saus.","Masukkan pasta, tuna, dan sedikit air rebusan pasta. Aduk rata, masak 1 menit. Tambahkan garam dan lada hitam, cicipi."]},
+
+{id:"apple-braised-pork",zh:"蘋果燉豬扒",idn:"Pork Chop Rebus Apel",cats:["western","meat","veg"],time:40,level:"容易",season:"鹽、黑椒",desc:"蘋果同洋蔥燉出甜味，豬扒唔柴。唔使落糖，果甜已經夠。",
+ ing:[["豬扒","Pork chop",3,"塊","potong"],["蘋果","Apel",1.5,"個","buah"],["洋蔥","Bawang bombai",1.5,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.75,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["豬扒用刀背輕輕拍鬆，灑鹽同黑椒。蘋果、洋蔥切片，蒜頭切碎。","鑊落油，中火煎豬扒每邊3分鐘到金黃，盛起。","原鑊落洋蔥、蘋果、蒜蓉炒3分鐘到軟。","豬扒倒返入鑊，加半杯水，冚蓋細火燉15分鐘，豬扒要全熟。試味上碟。"],
+ stepsId:["Pukul pork chop pelan dengan punggung pisau supaya empuk. Taburi garam dan lada hitam. Iris apel dan bawang bombai, cincang bawang putih.","Panaskan minyak, goreng pork chop api sedang 3 menit tiap sisi sampai keemasan, angkat.","Di wajan yang sama, tumis bawang bombai, apel, dan bawang putih 3 menit sampai lunak.","Masukkan pork chop kembali, tambah setengah gelas air. Tutup wajan, masak api kecil 15 menit. Pork chop harus matang. Cicipi, sajikan."]},
+
+{id:"baked-seafood-rice",zh:"西式海鮮焗飯",idn:"Nasi Panggang Makanan Laut Barat",cats:["steamoven","western","main","seafood"],time:55,level:"容易",season:"鹽、黑椒、蒜蓉",desc:"蝦、魷魚、青豆一盤焗飯，蕃茄令飯有色有味。唔使用藏紅花，一樣好食。",
+ ovenZh:"蒸焗爐：焗模式190°C先預熱 · 唔使加水 · 焗盤放中層 · 焗25分鐘",ovenId:"Oven kukus: mode panggang (oven) 190°C, panaskan dulu · tidak perlu isi air · loyang di rak tengah · panggang 25 menit",
+ ing:[["白米","Beras putih",300,"克","gram"],["蝦仁","Udang kupas",300,"克","gram"],["魷魚","Cumi-cumi",220,"克","gram"],["青豆","Kacang polong",150,"克","gram"],["蕃茄","Tomat",3,"個","buah"],["洋蔥","Bawang bombai",0.75,"個","buah"],["蒜頭","Bawang putih",4.5,"瓣","siung"],["水","Air",520,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["白米洗淨瀝乾。蕃茄、洋蔥切粒，蒜頭切碎，魷魚切件。","鑊落油炒洋蔥、蒜蓉，落蕃茄炒到出汁。落白米炒1分鐘，加水、鹽、黑椒，煮滾。","成鑊飯倒入焗盤，鋪平。蝦仁、魷魚、青豆排喺面。","蒸焗爐揀焗模式190°C預熱，唔使加水，焗盤放中層，焗25分鐘到飯熟、海鮮全熟。","戴隔熱手套拎出，焗10分鐘先食，飯會更香。"],
+ stepsId:["Cuci beras, tiriskan. Potong tomat dan bawang bombai kecil-kecil, cincang bawang putih, potong cumi.","Panaskan minyak, tumis bawang bombai dan bawang putih. Masukkan tomat, tumis sampai keluar air. Masukkan beras, tumis 1 menit. Tambahkan air, garam, dan lada hitam, didihkan.","Tuang nasi ke loyang, ratakan. Tata udang, cumi, dan kacang polong di atasnya.","Panaskan oven kukus mode panggang (oven) 190°C, tidak perlu isi air. Taruh loyang di rak tengah, panggang 25 menit sampai nasi matang dan makanan laut matang.","Ambil dengan sarung tangan tahan panas. Diamkan 10 menit sebelum dimakan supaya lebih harum."]},
+
+{id:"potato-egg-salad",zh:"薯仔雞蛋沙律",idn:"Salad Kentang Telur",cats:["western","veg"],time:35,level:"好易",season:"鹽、黑椒",desc:"唔用沙律醬，用檸檬汁同少少油拌，清爽唔膩。青瓜令口感脆啲。",
+ ing:[["薯仔","Kentang",750,"克","gram"],["雞蛋","Telur",4.5,"隻","butir"],["青瓜","Mentimun",1.5,"條","buah"],["檸檬","Lemon",0.75,"個","buah"],["蔥","Daun bawang",1.5,"棵","batang"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["薯仔連皮烚20分鐘到軟，剝皮切塊。雞蛋烚9分鐘到全熟，剝殼切件。","青瓜切粒，加少少鹽醃10分鐘，倒走水。","檸檬汁、油、鹽、黑椒拌成汁。","薯仔趁暖拌汁，入味啲。加蛋同青瓜輕輕拌，灑蔥花。"],
+ stepsId:["Rebus kentang dengan kulitnya 20 menit sampai lunak, kupas, potong-potong. Rebus telur 9 menit sampai matang, kupas, potong-potong.","Potong mentimun kecil-kecil, campur sedikit garam, diamkan 10 menit, buang airnya.","Campur air lemon, minyak, garam, dan lada hitam jadi saus.","Campur kentang selagi hangat dengan saus supaya meresap. Tambahkan telur dan mentimun, aduk pelan. Taburi daun bawang."]},
+
+{id:"beef-vegetable-soup",zh:"牛肉蔬菜湯",idn:"Sup Sapi Sayur Barat",cats:["western","soup","meat","veg"],time:60,level:"容易",season:"鹽、黑椒、蒜蓉",desc:"牛肉同蔬菜一煲過，蕃茄湯底酸甜。一碗有肉有菜，配麵包就一餐。",
+ ing:[["牛肉（切粒）","Daging sapi potong kotak",520,"克","gram"],["蕃茄","Tomat",3,"個","buah"],["薯仔","Kentang",1.5,"個","buah"],["紅蘿蔔","Wortel",1.5,"條","buah"],["椰菜","Kubis",220,"克","gram"],["洋蔥","Bawang bombai",1.5,"個","buah"],["蒜頭","Bawang putih",3,"瓣","siung"],["水","Air",2100,"毫升","ml"],["鹽","Garam",0.75,"茶匙","sdt",1],["黑椒","Lada hitam",0.5,"茶匙","sdt",1],["油","Minyak",2.25,"湯匙","sdm",1]],
+ stepsZh:["牛肉切粒，蕃茄、薯仔、紅蘿蔔、洋蔥切塊，椰菜切塊，蒜頭切碎。","鑊落油煎牛肉到變色，落洋蔥、蒜蓉炒2分鐘。","加水同蕃茄，煮滾後細火燉30分鐘，牛肉開始軟。","落薯仔、紅蘿蔔煮15分鐘，再落椰菜煮5分鐘。牛肉要全熟，加鹽、黑椒試味。"],
+ stepsId:["Potong sapi kotak-kotak. Potong tomat, kentang, wortel, bawang bombai, dan kubis. Cincang bawang putih.","Panaskan minyak, goreng sapi sampai berubah warna. Masukkan bawang bombai dan bawang putih, tumis 2 menit.","Tambahkan air dan tomat. Didihkan, masak api kecil 30 menit sampai sapi mulai empuk.","Masukkan kentang dan wortel, masak 15 menit. Masukkan kubis, masak 5 menit lagi. Sapi harus matang. Tambahkan garam dan lada hitam, cicipi."]},
 ];
 
 /* ---------- BB餐單：3.5歲小朋友午餐／晚餐 ----------
@@ -2332,18 +2587,18 @@ var seasonMonth=hkNowParts().month;
 var seasonPanelOpen=false, todayTouched=false;
 /* [ingredient key, group v=veg f=fruit s=seafood, suitable for BB dishes] */
 var SEASONAL={
- 1:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["carrot","v",1],["broccoli","v",1],["cauliflower","v",1],["pear","f",1],["fish","s",1]],
- 2:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["cabbage","v",1],["carrot","v",1],["broccoli","v",1],["apple","f",1],["fish","s",1]],
+ 1:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["carrot","v",1],["broccoli","v",1],["cauliflower","v",1],["pear","f",1],["fish","s",1],["greenradish","v",1]],
+ 2:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["cabbage","v",1],["carrot","v",1],["broccoli","v",1],["apple","f",1],["fish","s",1],["greenradish","v",1]],
  3:[["choysum","v",1],["spinach","v",1],["greenbean","v",1],["fuzzymelon","v",1],["cucumber","v",1],["tomato","v",1],["broccoli","v",1],["pear","f",1],["shrimp","s",1]],
  4:[["morningglory","v",0],["greenbean","v",1],["fuzzymelon","v",1],["cucumber","v",1],["tomato","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1]],
- 5:[["morningglory","v",0],["cucumber","v",1],["fuzzymelon","v",1],["wintermelon","v",1],["eggplant","v",0],["corn","v",1],["pineapple","f",0],["squid","s",0]],
- 6:[["wintermelon","v",1],["fuzzymelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1]],
- 7:[["wintermelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["pumpkin","v",1],["corn","v",1],["pineapple","f",0],["squid","s",0]],
- 8:[["wintermelon","v",1],["oldcucumber","v",0],["pumpkin","v",1],["eggplant","v",0],["greenbean","v",1],["papaya","f",0],["pineapple","f",0],["shrimp","s",1]],
- 9:[["pumpkin","v",1],["lotus","v",0],["choysum","v",1],["greenbean","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["fish","s",1],["shrimp","s",1]],
- 10:[["choysum","v",1],["kailan","v",0],["lotus","v",0],["pumpkin","v",1],["spinach","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["pear","f",1],["fish","s",1]],
- 11:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["lotus","v",0],["sweetpotato","v",1],["pear","f",1],["fish","s",1]],
- 12:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["carrot","v",1],["broccoli","v",1],["cauliflower","v",1],["pear","f",1],["fish","s",1]]
+ 5:[["morningglory","v",0],["cucumber","v",1],["fuzzymelon","v",1],["wintermelon","v",1],["eggplant","v",0],["corn","v",1],["pineapple","f",0],["squid","s",0],["loofah","v",1],["bittermelon","v",1]],
+ 6:[["wintermelon","v",1],["fuzzymelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["corn","v",1],["pineapple","f",0],["shrimp","s",1],["loofah","v",1],["bittermelon","v",1]],
+ 7:[["wintermelon","v",1],["oldcucumber","v",0],["eggplant","v",0],["greenbean","v",1],["pumpkin","v",1],["corn","v",1],["pineapple","f",0],["squid","s",0],["loofah","v",1],["bittermelon","v",1]],
+ 8:[["wintermelon","v",1],["oldcucumber","v",0],["pumpkin","v",1],["eggplant","v",0],["greenbean","v",1],["papaya","f",0],["pineapple","f",0],["shrimp","s",1],["loofah","v",1],["bittermelon","v",1]],
+ 9:[["pumpkin","v",1],["lotus","v",0],["choysum","v",1],["greenbean","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["fish","s",1],["shrimp","s",1],["pomelo","f",1]],
+ 10:[["choysum","v",1],["kailan","v",0],["lotus","v",0],["pumpkin","v",1],["spinach","v",1],["sweetpotato","v",1],["mushroom","v",1],["apple","f",1],["pear","f",1],["fish","s",1],["pomelo","f",1]],
+ 11:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["lotus","v",0],["sweetpotato","v",1],["pear","f",1],["fish","s",1],["greenradish","v",1]],
+ 12:[["choysum","v",1],["kailan","v",0],["spinach","v",1],["radish","v",0],["watercress","v",0],["carrot","v",1],["broccoli","v",1],["cauliflower","v",1],["pear","f",1],["fish","s",1],["greenradish","v",1]]
 };
 function seasonalEntries(month){return SEASONAL[month]||[]}
 function seasonalKeysFor(d){
@@ -2393,11 +2648,11 @@ function classifyWeather(w){
   if(w.icon===82)m.humid=true;
   return m;
 }
-var MELON_KEYS=["wintermelon","fuzzymelon","oldcucumber","cucumber","chayote"];
+var MELON_KEYS=["wintermelon","fuzzymelon","oldcucumber","cucumber","chayote","bittermelon","loofah","zucchini"];
 var RICH_WX_KEYS=["cheese","butter","coconutmilk","currypaste","kimchi","gochujang","peanut","cashew"];
 var SPICY_KEYS=["chili","gochujang","currypaste","tomyumpaste"];
-var FRESH_KEYS=["fish","shrimp","squid","salmon","basil","mint","coriander","lemongrass","limeleaf","morningglory","lettuce","beansprout"];
-var PANTRY_KEYS=["tofu","egg","potato","pumpkin","cabbage","carrot","onion","sweetpotato","shiitake","driedcabbage","seaweedsoup","woodear","lentil","millet","rice","pasta"];
+var FRESH_KEYS=["fish","shrimp","squid","salmon","basil","mint","coriander","lemongrass","limeleaf","morningglory","lettuce","beansprout","celery","pomelo"];
+var PANTRY_KEYS=["tofu","egg","potato","pumpkin","cabbage","carrot","onion","sweetpotato","shiitake","driedcabbage","seaweedsoup","woodear","lentil","millet","rice","pasta","tuna","kidneybeans","barley","chinesesausage"];
 var DRY_KEYS=["pear","apple","papaya","yam","lotus","watercress","driedcabbage"];
 function weatherScore(d,modes){
   var keys=dishKeysOf(d), cats=d.cats||[], name=d.zh||"";
@@ -2746,7 +3001,8 @@ function weightedOrder(list,weightFn){
 }
 var PROTEIN_FAMILY={chicken:"chicken",wings:"chicken",pork:"pork",porkmince:"pork",
   porkbone:"pork",beef:"beef",beefmince:"beef",fish:"fish",salmon:"fish",
-  shrimp:"shrimp",squid:"squid",fishcake:"fish",egg:"egg",saltedegg:"egg",tofu:"tofu"};
+  shrimp:"shrimp",squid:"squid",fishcake:"fish",egg:"egg",saltedegg:"egg",tofu:"tofu",
+  tuna:"fish",centuryegg:"egg",chinesesausage:"pork"};
 function dishProteins(d){
   var out=[];
   dishKeysOf(d).forEach(function(k){
@@ -2817,7 +3073,8 @@ var ING_GROUPS=[
   ["porkbone","豬骨／排骨","豬骨"],
   ["fish","魚","魚"],["shrimp","蝦／蝦仁","蝦"],["salmon","三文魚","三文魚"],
   ["squid","魷魚","魷魚"],["fishcake","韓式魚糕","魚糕"],
-  ["egg","雞蛋","雞蛋"],["saltedegg","鹹蛋","鹹蛋"],["tofu","豆腐","豆腐"]]],
+  ["egg","雞蛋","雞蛋"],["saltedegg","鹹蛋","鹹蛋"],["centuryegg","皮蛋","皮蛋"],["tofu","豆腐","豆腐"],
+  ["tuna","吞拿魚（罐頭）","吞拿魚"],["chinesesausage","臘腸","臘腸"]]],
  ["蔬菜、生果、香草",[
   ["tomato","蕃茄","蕃茄"],["potato","薯仔","薯仔"],["onion","洋蔥","洋蔥"],
   ["carrot","紅蘿蔔","紅蘿蔔"],["corn","粟米","粟米"],["broccoli","西蘭花","西蘭花"],
@@ -2830,7 +3087,9 @@ var ING_GROUPS=[
   ["chayote","合掌瓜","合掌瓜"],["fuzzymelon","節瓜","節瓜"],["oldcucumber","老黃瓜","老黃瓜"],
   ["apple","蘋果","蘋果"],["pear","雪梨","雪梨"],["papaya","木瓜／青木瓜","木瓜／青木瓜"],
   ["pineapple","菠蘿","菠蘿"],["lemon","檸檬","檸檬"],["lime","青檸","青檸"],
-  ["mint","薄荷","薄荷"],["basil","金不換","金不換"],["lemongrass","香茅","香茅"]]],
+  ["mint","薄荷","薄荷"],["basil","金不換","金不換"],["lemongrass","香茅","香茅"],
+  ["bittermelon","涼瓜／苦瓜","涼瓜"],["loofah","絲瓜","絲瓜"],["celery","芹菜","芹菜"],
+  ["greenradish","青蘿蔔","青蘿蔔"],["pomelo","柚子","柚子"],["zucchini","翠玉瓜","翠玉瓜"]]],
  ["主食、奶類、乾貨",[
   ["rice","白飯／米","白飯"],["pasta","意粉","意粉"],["noodles","麵","麵"],
   ["ricenoodles","金邊粉","金邊粉"],["koreannoodles","韓式粉絲","韓式粉絲"],
@@ -2840,7 +3099,9 @@ var ING_GROUPS=[
   ["seaweedsoup","乾海帶","乾海帶"],["honey","蜜糖","蜜糖"],["peanut","花生","花生"],
   ["cashew","腰果","腰果"],["driedshrimp","蝦米","蝦米"],["sesame","芝麻","芝麻"],
   ["yam","淮山","淮山"],["goji","杞子","杞子"],["dates","紅棗","紅棗"],
-  ["driedcabbage","菜乾","菜乾"],["oyster","蠔豉","蠔豉"],["woodear","木耳","木耳"]]],
+  ["driedcabbage","菜乾","菜乾"],["oyster","蠔豉","蠔豉"],["woodear","木耳","木耳"],
+  ["barley","薏米","薏米"],["dumplingwrapper","餃子皮","餃子皮"],
+  ["kidneybeans","紅腰豆（罐頭）","紅腰豆"],["glutinousflour","糯米粉","糯米粉"]]],
  ["泰式、韓式醬料",[
   ["fishsauce","魚露","魚露"],["coconutmilk","椰漿","椰漿"],
   ["currypaste","咖喱醬（青／紅／黃）","咖喱醬"],["tomyumpaste","冬陰功醬","冬陰功醬"],
@@ -2894,13 +3155,26 @@ var ING_ID={
  gochujang:["Saus cabai Korea","Saus cabai Korea"],doenjang:["Pasta kedelai Korea","Pasta kedelai"],
  sesameoil:["Minyak wijen","Minyak wijen"],garlic:["Bawang putih","Bawang putih"],
  ginger:["Jahe","Jahe"],scallion:["Daun bawang","Daun bawang"],shallot:["Bawang merah","Bawang merah"],
- coriander:["Daun ketumbar","Daun ketumbar"],chili:["Cabai (boleh tidak pakai)","Cabai"]
+ coriander:["Daun ketumbar","Daun ketumbar"],chili:["Cabai (boleh tidak pakai)","Cabai"],
+ centuryegg:["Telur pitam","Telur pitam"],tuna:["Tuna kaleng","Tuna"],
+ chinesesausage:["Sosis Cina (lap cheong)","Sosis Cina"],
+ bittermelon:["Pare","Pare"],loofah:["Oyong","Oyong"],celery:["Seledri","Seledri"],
+ greenradish:["Lobak hijau","Lobak hijau"],pomelo:["Jeruk bali","Jeruk bali"],
+ zucchini:["Zukini","Zukini"],barley:["Jelai (barley)","Jelai"],
+ dumplingwrapper:["Kulit pangsit","Kulit pangsit"],
+ kidneybeans:["Kacang merah kaleng","Kacang merah"],
+ glutinousflour:["Tepung ketan","Tepung ketan"]
 };
 function ingLabel(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][0]:(ING_LABEL[key]||key)}
 function ingShort(key,lang){return isIdLang(lang)&&ING_ID[key]?ING_ID[key][1]:(ING_SHORT[key]||key)}
 var GARNISH=["garlic","ginger","scallion","shallot","coriander","chili"];
 /* 順序重要：具體嘅行先（牛肉碎先過牛肉、三文魚先過魚） */
 var KEY_RULES=[
+ ["centuryegg",["皮蛋"]],["chinesesausage",["臘腸"]],["tuna",["吞拿魚"]],
+ ["bittermelon",["涼瓜","苦瓜"]],["loofah",["絲瓜","勝瓜"]],["celery",["芹菜"]],
+ ["greenradish",["青蘿蔔"]],["pomelo",["柚子"]],["zucchini",["翠玉瓜"]],
+ ["barley",["薏米"]],["dumplingwrapper",["餃子皮"]],["kidneybeans",["紅腰豆"]],
+ ["glutinousflour",["糯米粉"]],
  ["cauliflower",["椰菜花"]],["avocado",["牛油果"]],["peas",["青豆"]],
  ["lentil",["紅扁豆","扁豆"]],["edamame",["毛豆"]],["millet",["小米"]],
  ["koreannoodles",["韓式粉絲"]],["ricenoodles",["金邊粉","河粉"]],["tteok",["年糕"]],
@@ -2909,14 +3183,14 @@ var KEY_RULES=[
  ["tamarind",["羅望子"]],["limeleaf",["檸檬葉"]],["kimchi",["泡菜"]],
  ["beefmince",["牛肉碎"]],["porkmince",["豬肉碎"]],["porkbone",["豬骨","排骨"]],
  ["salmon",["三文魚"]],["wings",["雞翼"]],["chicken",["雞髀","雞胸","雞肉","雞扒"]],
- ["pork",["豬頸肉","豬扒","豬肉","瘦肉"]],["beef",["牛肉","牛扒"]],
+ ["pork",["豬頸肉","豬扒","豬肉","瘦肉"]],["beef",["牛肉","牛扒","牛肋骨"]],
  ["driedshrimp",["蝦米"]],["shrimp",["蝦"]],["squid",["魷魚"]],["fishcake",["魚糕"]],
  ["fish",["鮮魚","魚柳","魚肉","魚"]],
  ["saltedegg",["鹹蛋"]],["egg",["雞蛋"]],["tofu",["豆腐"]],
  ["driedcabbage",["菜乾"]],["oldcucumber",["老黃瓜"]],["fuzzymelon",["節瓜"]],
  ["lotus",["蓮藕"]],["watercress",["西洋菜"]],["chayote",["合掌瓜"]],
  ["apple",["蘋果"]],["pear",["雪梨"]],["papaya",["青木瓜","木瓜"]],["pineapple",["菠蘿"]],
- ["peanut",["花生"]],["cashew",["腰果"]],["yam",["淮山"]],["goji",["杞子"]],["dates",["紅棗"]],
+ ["peanut",["花生"]],["cashew",["腰果"]],["yam",["淮山"]],["goji",["杞子"]],["dates",["紅棗","蜜棗"]],
  ["oyster",["蠔豉"]],["woodear",["木耳"]],
  ["tomato",["蕃茄"]],["potato",["薯仔"]],["onion",["洋蔥"]],["carrot",["紅蘿蔔"]],
  ["corn",["粟米"]],["broccoli",["西蘭花"]],["choysum",["菜心"]],
@@ -2981,7 +3255,12 @@ var SYNONYMS={
  "辣椒":"chili","指天椒":"chili","韭菜":"chives","魷魚":"squid","魚糕":"fishcake",
  "麵粉":"flour","煎餅粉":"flour","乾海帶":"seaweedsoup","海帶":"seaweedsoup",
  "腰果":"cashew","蝦米":"driedshrimp","芝麻":"sesame","椰菜":"cabbage","包菜":"cabbage",
- "豬頸肉":"pork","青木瓜":"papaya","草菇":"mushroom"
+ "豬頸肉":"pork","青木瓜":"papaya","草菇":"mushroom",
+ "涼瓜":"bittermelon","苦瓜":"bittermelon","絲瓜":"loofah","勝瓜":"loofah",
+ "芹菜":"celery","青蘿蔔":"greenradish","柚子":"pomelo","翠玉瓜":"zucchini","西葫蘆":"zucchini",
+ "薏米":"barley","餃子皮":"dumplingwrapper","紅腰豆":"kidneybeans","糯米粉":"glutinousflour",
+ "皮蛋":"centuryegg","吞拿魚":"tuna","金槍魚":"tuna","臘腸":"chinesesausage",
+ "蜜棗":"dates","牛肋骨":"beef"
 };
 
 /* Indonesian ingredient names for the pantry box (Chinese names above stay usable). */
@@ -3022,7 +3301,11 @@ var SYNONYMS_ID={
  "daun jeruk":"limeleaf","kimchi":"kimchi","saus cabai korea":"gochujang",
  "gochujang":"gochujang","pasta kedelai korea":"doenjang","doenjang":"doenjang",
  "minyak wijen":"sesameoil","bawang putih":"garlic","jahe":"ginger","daun bawang":"scallion",
- "bawang merah":"shallot","daun ketumbar":"coriander","ketumbar":"coriander","cabai":"chili","cabe":"chili"
+ "bawang merah":"shallot","daun ketumbar":"coriander","ketumbar":"coriander","cabai":"chili","cabe":"chili",
+ "pare":"bittermelon","oyong":"loofah","seledri":"celery","lobak hijau":"greenradish",
+ "jeruk bali":"pomelo","zukini":"zucchini","jelai":"barley","barley":"barley",
+ "kulit pangsit":"dumplingwrapper","kacang merah":"kidneybeans","tepung ketan":"glutinousflour",
+ "telur pitam":"centuryegg","tuna":"tuna","sosis cina":"chinesesausage","lap cheong":"chinesesausage"
 };
 Object.keys(SYNONYMS_ID).forEach(function(k){SYNONYMS[k]=SYNONYMS_ID[k]});
 var have=homeState.staple.slice(), unknownHave=[], matchFilter="all", showAllMatches=false;
@@ -3528,6 +3811,11 @@ function subKey(name){
   };
   if(exact[n])return exact[n];
   var rules=[
+    ["centuryegg",["皮蛋"]],["chinesesausage",["臘腸"]],["tuna",["吞拿魚"]],
+    ["bittermelon",["涼瓜","苦瓜"]],["loofah",["絲瓜","勝瓜"]],["celery",["芹菜"]],
+    ["greenradish",["青蘿蔔"]],["pomelo",["柚子"]],["zucchini",["翠玉瓜"]],
+    ["barley",["薏米"]],["dumplingwrapper",["餃子皮"]],["kidneybeans",["紅腰豆"]],
+    ["glutinousflour",["糯米粉"]],
     ["limeleaf",["檸檬葉"]],["basil",["金不換","九層塔"]],["lemongrass",["香茅"]],
     ["mint",["薄荷"]],["coriander",["芫荽"]],["chili",["辣椒"]],["shallot",["乾蔥"]],
     ["garlic",["蒜頭"]],["ginger",["薑"]],["onion",["洋蔥"]],["scallion",["蔥"]],
@@ -3537,7 +3825,7 @@ function subKey(name){
     ["flour",["麵粉","煎餅粉"]],["millet",["小米"]],["rawrice",["白米"]],["cookedrice",["白飯"]],
     ["noodles",["麵"]],["cheese",["芝士"]],["avocado",["牛油果"]],["milk",["牛奶"]],
     ["butter",["牛油"]],["shiitake",["冬菇"]],["woodear",["木耳"]],["driedcabbage",["菜乾"]],
-    ["driedoyster",["蠔豉"]],["goji",["杞子"]],["dates",["紅棗"]],["yam",["淮山"]],
+    ["driedoyster",["蠔豉"]],["goji",["杞子"]],["dates",["紅棗","蜜棗"]],["yam",["淮山"]],
     ["lotus",["蓮藕"]],["saltedegg",["鹹蛋"]],["egg",["雞蛋"]],
     ["tofu",["豆腐"]],["lentil",["紅扁豆","扁豆"]],["edamame",["毛豆"]],
     ["peas",["青豆"]],["greenbean",["豆角"]],["peanut",["花生"]],["cashew",["腰果"]],
@@ -3546,7 +3834,7 @@ function subKey(name){
     ["chickenthigh",["雞髀","雞肉"]],["porkneck",["豬頸肉"]],["porkbone",["豬骨"]],
     ["ribs",["排骨"]],["porkchop",["豬扒"]],["porkmince",["豬肉碎"]],
     ["porkslice",["豬肉","瘦肉"]],["beefmince",["牛肉碎"]],["beefsteak",["牛肉扒","牛扒"]],
-    ["beefcube",["牛肉（切粒）"]],["beefslice",["牛肉","瘦牛肉"]],
+    ["beefcube",["牛肉（切粒）","牛肋骨"]],["beefslice",["牛肉","瘦牛肉"]],
     ["salmon",["三文魚"]],["fishmince",["鯪魚肉","魚肉碎"]],["fishcake",["魚糕"]],
     ["fishfillet",["魚片","魚柳"]],["fishmeat",["魚肉"]],["wholefish",["鮮魚","魚"]],
     ["shrimp",["蝦"]],["squid",["魷魚"]],
@@ -4100,7 +4388,10 @@ function adultSubAdvice(d,g,idx,key,lang){
         fishmince:["蝦仁剁碎或硬豆腐壓碎","udang cincang atau tahu keras hancur"],
         salmon:["白魚柳、雞髀扒或硬豆腐","fillet ikan putih, paha ayam fillet, atau tahu keras"],
         shrimp:["魷魚、雞肉或硬豆腐","cumi-cumi, ayam, atau tahu keras"],
-        squid:["蝦仁、雞肉或蘑菇","udang kupas, ayam, atau jamur"]
+        squid:["蝦仁、雞肉或蘑菇","udang kupas, ayam, atau jamur"],
+        tuna:["蝦仁、雞胸肉或硬豆腐","udang kupas, dada ayam, atau tahu keras"],
+        centuryegg:["烚雞蛋或鹹蛋","telur rebus atau telur asin"],
+        chinesesausage:["豬肉片或冬菇，味道會淡啲","irisan daging babi atau jamur shiitake, rasanya lebih ringan"]
       };
       var vegSwap={
         tomato:["紅椒加紅蘿蔔，或者青瓜（沙律）","paprika merah ditambah wortel, atau mentimun untuk salad"],
@@ -4140,7 +4431,17 @@ function adultSubAdvice(d,g,idx,key,lang){
         cherrytomato:["蕃茄切件","tomat potong-potong"],
         cauliflower:["西蘭花、白菜或菠菜","brokoli, sawi putih, atau bayam"],
         peas:["粟米粒或紅蘿蔔粒","jagung pipil atau wortel potong kecil"],
-        avocado:["南瓜蓉或番薯蓉","labu kuning tumbuk atau ubi jalar tumbuk"]
+        avocado:["南瓜蓉或番薯蓉","labu kuning tumbuk atau ubi jalar tumbuk"],
+        bittermelon:["青瓜、節瓜或翠玉瓜，苦味會冇咗","mentimun, kundur muda, atau zukini, rasa pahitnya hilang"],
+        loofah:["節瓜、冬瓜或翠玉瓜","kundur muda, kundur, atau zukini"],
+        celery:["蔥段、芥蘭莖或青瓜","daun bawang, batang kailan, atau mentimun"],
+        greenradish:["白蘿蔔加紅蘿蔔","lobak putih ditambah wortel"],
+        pomelo:["橙肉或者菠蘿，酸甜味會唔同","daging jeruk atau nanas, rasa asam manisnya berbeda"],
+        zucchini:["茄子、青瓜或節瓜","terong, mentimun, atau kundur muda"],
+        barley:["白米或者小米，口感會唔同","beras putih atau millet, teksturnya berbeda"],
+        dumplingwrapper:["雲吞皮或者春卷皮，包法要輕手啲","kulit pangsit wonton atau kulit lumpia, bungkus lebih pelan"],
+        kidneybeans:["青豆或者粟米粒","kacang polong atau jagung pipil"],
+        glutinousflour:["麵粉，口感會冇咁煙韌","tepung terigu, teksturnya kurang kenyal"]
       };
       if(proteinSwap[key]){
         var ps=proteinSwap[key];
@@ -6350,12 +6651,13 @@ var SHOP_CATS=[
   ["other","其他","Lainnya"]
 ];
 var SHOP_CAT_KEYS={
-  meat:["chicken","wings","pork","porkmince","beef","beefmince","porkbone"],
-  seafood:["fish","shrimp","salmon","squid","fishcake","driedshrimp","oyster"],
-  dairy:["egg","saltedegg","tofu","milk","cheese","butter"],
+  meat:["chicken","wings","pork","porkmince","beef","beefmince","porkbone","chinesesausage"],
+  seafood:["fish","shrimp","salmon","squid","fishcake","driedshrimp","oyster","tuna"],
+  dairy:["egg","saltedegg","centuryegg","tofu","milk","cheese","butter"],
   dry:["rice","pasta","noodles","ricenoodles","koreannoodles","tteok","flour","bread",
        "vermicelli","seaweed","seaweedsoup","peanut","cashew","sesame","goji","dates",
-       "driedcabbage","woodear","lentil","millet"],
+       "driedcabbage","woodear","lentil","millet","barley","dumplingwrapper",
+       "kidneybeans","glutinousflour"],
   season:["fishsauce","coconutmilk","currypaste","tomyumpaste","tamarind","limeleaf",
           "kimchi","gochujang","doenjang","sesameoil","honey"]
 };
